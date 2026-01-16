@@ -1,57 +1,57 @@
 "use client";
 import React from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function LoginPage() {
+  const router = useRouter();
+
+  const handleLogin = (e: React.FormEvent) => {
+    e.preventDefault();
+    // After login, send user to the Property Selection (Explore) page
+    router.push('/explore');
+  };
+
   return (
-    <div className="relative min-h-screen w-full flex items-center justify-center font-sans overflow-hidden">
-      {/* 1. THE BACKGROUND IMAGE */}
-      <div 
-        className="absolute inset-0 z-0 bg-cover bg-center bg-no-repeat"
-        style={{ backgroundImage: "url('/legal-bg.jpg')" }}
-      >
-        <div className="absolute inset-0 bg-white/20 backdrop-blur-[2px]"></div>
+    <div style={{ position: 'relative', minHeight: '100vh', width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'sans-serif', overflow: 'hidden' }}>
+      
+      {/* 1. SHARED LEGAL BACKGROUND */}
+      <div style={{ position: 'absolute', inset: 0, zIndex: 0, backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', backgroundPosition: 'center' }}>
+        <div style={{ position: 'absolute', inset: 0, backgroundColor: 'rgba(255, 255, 255, 0.2)', backdropFilter: 'blur(2px)' }}></div>
       </div>
 
-      {/* 2. THE FLOATING WHITE CARD */}
-      <div className="relative z-10 bg-white w-[420px] rounded-lg shadow-[0_20px_50px_rgba(0,0,0,0.25)] border border-gray-200 overflow-hidden">
-        <div className="py-6 border-b border-gray-100">
-          <h1 className="text-[22px] font-semibold text-[#337ab7] text-center">
-            Login to LegalDoc Assist
-          </h1>
-        </div>
+      {/* 2. LOGIN CARD */}
+      <div style={{ position: 'relative', zIndex: 10, backgroundColor: 'white', width: '450px', borderRadius: '12px', boxShadow: '0 25px 60px rgba(0,0,0,0.2)', padding: '50px 40px', boxSizing: 'border-box' }}>
+        
+        <h1 style={{ fontSize: '28px', fontWeight: 'bold', color: '#333', textAlign: 'center', marginBottom: '10px' }}>Welcome Back</h1>
+        <p style={{ textAlign: 'center', color: '#666', marginBottom: '30px', fontSize: '14px' }}>Please login to your account</p>
 
-        <div className="p-10 space-y-6">
-          <div className="space-y-1 text-left">
-            <label className="block text-sm font-bold text-gray-700">Username</label>
-            <input 
-              type="text" 
-              placeholder="Username" 
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:border-[#337ab7] focus:ring-1 focus:ring-[#337ab7] outline-none text-black"
-            />
+        <form onSubmit={handleLogin} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div>
+            <label style={{ display: 'block', fontSize: '14px', marginBottom: '8px', color: '#333', fontWeight: '500' }}>Email Address</label>
+            <input type="email" placeholder="Enter your email" required style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd', outline: 'none', fontSize: '15px' }} />
           </div>
 
-          <div className="space-y-1 text-left">
-            <label className="block text-sm font-bold text-gray-700">Password</label>
-            <input 
-              type="password" 
-              placeholder="Password" 
-              className="w-full px-3 py-2 border border-gray-300 rounded focus:border-[#337ab7] focus:ring-1 focus:ring-[#337ab7] outline-none text-black"
-            />
+          <div>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '8px' }}>
+              <label style={{ fontSize: '14px', color: '#333', fontWeight: '500' }}>Password</label>
+              <Link href="#" style={{ fontSize: '12px', color: '#337ab7', textDecoration: 'none' }}>Forgot Password?</Link>
+            </div>
+            <input type="password" placeholder="••••••••" required style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd', outline: 'none', fontSize: '15px' }} />
           </div>
 
-          <Link href="/welcome" className="block pt-2">
-            <button className="w-full bg-[#337ab7] hover:bg-[#286090] text-white py-2.5 rounded font-bold shadow-md transition-all active:scale-[0.98]">
-              Login
-            </button>
+          <button type="submit" style={{ width: '100%', backgroundColor: '#337ab7', color: 'white', padding: '14px', borderRadius: '8px', border: 'none', fontSize: '16px', fontWeight: 'bold', cursor: 'pointer', marginTop: '10px' }}>
+            Login
+          </button>
+        </form>
+
+        {/* THE DEPTH: LINKING BACK TO SIGNUP */}
+        <p style={{ textAlign: 'center', marginTop: '25px', fontSize: '14px', color: '#666' }}>
+          Don't have an account? 
+          <Link href="/signup" style={{ color: '#337ab7', textDecoration: 'none', fontWeight: 'bold', marginLeft: '5px' }}>
+            Sign Up
           </Link>
-
-          <div className="text-center pt-2">
-            <button className="text-[#337ab7] text-sm font-medium hover:underline">
-              Forgot Password?
-            </button>
-          </div>
-        </div>
+        </p>
       </div>
     </div>
   );
