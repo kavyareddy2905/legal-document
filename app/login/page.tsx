@@ -10,11 +10,14 @@ export default function LoginPage() {
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
     
-    // Logic for authentication goes here
+    // Logic for authentication
     console.log("Logging in with:", email);
 
+    // CRITICAL: Store the email so the sidebar can display it dynamically
+    // This allows whoever logins to see their own Email ID
+    localStorage.setItem('userEmail', email);
+
     // FIX: Redirect specifically to the Welcome Dashboard
-    // This ensures you see the two-card dashboard first, not the explore page.
     router.push('/welcome');
   };
 
