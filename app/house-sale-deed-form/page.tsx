@@ -4,113 +4,120 @@ import { useRouter } from 'next/navigation';
 
 export default function HouseSaleDeedForm() {
   const router = useRouter();
-  const [lang, setLang] = useState('English');
 
-  // Complete state for all 27+ blanks identified in the document 
+  // Mapped to every blank in SALE DEED HOUSE PROOF..1.doc [cite: 1-27]
   const [formData, setFormData] = useState({
-    vName: '', vRel: 'S/O', vRelName: '', vAge: '', vOcc: '', vAdd: '', vAadhar: '',
-    eName: '', eRel: 'S/O', eRelName: '', eAge: '', eOcc: '', eAdd: '', eAadhar: '',
-    hNo: '', assessNo: '', sqYards: '', price: '',
-    north: '', south: '', east: '', west: ''
+    // Page 1 & 2: Parties 
+    vName: '', vRelation: 'S/O', vRelationName: '', vAge: '', vOcc: '', vAddress: '', vAadhar: '',
+    pName: '', pRelation: 'S/O', pRelationName: '', pAge: '', pOcc: '', pAddress: '', pAadhar: '',
+    // Page 2: Property Core & History [cite: 5, 6, 8]
+    hNo: '', assessNo: '', consistOf: '', sqYards: '', sqMtrs: '', roofArea: '', 
+    price: '', priceWords: '', docNo: '', regYear: '', sroOffice: 'Bhongir',
+    // Page 3 & 4: Boundaries & Annexure-IA [cite: 19, 20, 22]
+    north: '', south: '', east: '', west: '',
+    roofType: 'R.C.C', structureType: 'Pillars', buildAge: '', municipalTax: '',
+    marketValue: ''
   });
 
   useEffect(() => {
-    const savedLang = localStorage.getItem('selectedLanguage');
-    if (savedLang) setLang(savedLang);
+    const saved = localStorage.getItem('houseDeedData');
+    if (saved) setFormData(JSON.parse(saved));
   }, []);
 
-  // Comprehensive UI Translations
-  const ui: any = {
-    English: {
-      title: "Complete All Document Blanks",
-      vendor: "Vendor Details (Seller)",
-      vendee: "Vendee Details (Buyer)",
-      property: "Property Schedule & Boundaries",
-      next: "Next: View Draft",
-      name: "Full Name", relName: "Relation Name", age: "Age", occ: "Occupation", add: "Full Address", price: "Price (Rs)"
-    },
-    Hindi: {
-      title: "दस्तावेज़ के सभी रिक्त स्थान भरें",
-      vendor: "विक्रेता का विवरण (विक्रेता)",
-      vendee: "क्रेता का विवरण (खरीदार)",
-      property: "संपत्ति अनुसूची और सीमाएं",
-      next: "अगला: ड्राफ्ट देखें",
-      name: "पूरा नाम", relName: "संबंधी का नाम", age: "आयु", occ: "व्यवसाय", add: "पूरा पता", price: "कीमत (रुपये)"
-    },
-    Telugu: {
-      title: "వివరాలను నింపండి",
-      vendor: "విక్రయదారుని వివరాలు (Seller)",
-      vendee: "కొనుగోలుదారుని వివరాలు (Buyer)",
-      property: "ఆస్తి షెడ్యూల్ మరియు సరిహద్దులు",
-      next: "తదుపరి: డ్రాఫ్ట్ చూడండి",
-      name: "పూర్తి పేరు", relName: "సంబంధిత వ్యక్తి పేరు", age: "వయస్సు", occ: "వృత్తి", add: "పూర్తి చిరునామా", price: "ధర (రూ)"
-    }
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    const { name, value } = e.target;
+    const updated = { ...formData, [name]: value };
+    setFormData(updated);
+    localStorage.setItem('houseDeedData', JSON.stringify(updated));
   };
-
-  const t = ui[lang] || ui['English'];
-
-  const handleNext = (e: React.FormEvent) => {
-    e.preventDefault();
-    localStorage.setItem('fullDocData', JSON.stringify(formData));
-    router.push('/house-sale-deed-draft');
-  };
-
-  const aadharInput = (key: string) => (
-    <div style={{ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px', border: '1px solid #ccc', borderRadius: '6px', backgroundColor: 'white' }}>
-      <span style={{ color: '#999', fontWeight: 'bold' }}>XXXX XXXX</span>
-      <input type="text" maxLength={4} placeholder="0000" required onChange={(e) => setFormData({...formData, [key]: e.target.value})} style={{ flex: 1, border: 'none', outline: 'none', fontWeight: 'bold' }} />
-    </div>
-  );
 
   return (
-    <div style={{ minHeight: '100vh', backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', padding: '50px 0', display: 'flex', justifyContent: 'center' }}>
-      <div style={{ backgroundColor: 'white', width: '1000px', borderRadius: '15px', padding: '40px', boxShadow: '0 25px 60px rgba(0,0,0,0.3)' }}>
-        <h1 style={{ textAlign: 'center', marginBottom: '40px', color: '#333' }}>{t.title}</h1>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', padding: '20px' }}>
+      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '40px', borderRadius: '32px', width: '100%', maxWidth: '1200px', boxShadow: '0 20px 70px rgba(0,0,0,0.2)' }}>
         
-        <form onSubmit={handleNext} style={{ display: 'flex', flexDirection: 'column', gap: '30px' }}>
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
-            
-            {/* VENDOR */}
-            <div style={{ backgroundColor: '#f9f9f9', padding: '25px', borderRadius: '10px', border: '1px solid #eee' }}>
-              <h3 style={{ color: '#337ab7', marginBottom: '20px' }}>{t.vendor}</h3>
-              <input placeholder={t.name} required onChange={(e)=>setFormData({...formData, vName: e.target.value})} style={{ width: '100%', padding: '12px', marginBottom: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              <div style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
-                <select style={{ padding: '10px', borderRadius: '6px', border: '1px solid #ccc' }}><option>S/O</option><option>D/O</option><option>W/O</option></select>
-                <input placeholder={t.relName} required onChange={(e)=>setFormData({...formData, vRelName: e.target.value})} style={{ flex: 1, padding: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              </div>
-              <input placeholder={t.add} required onChange={(e)=>setFormData({...formData, vAdd: e.target.value})} style={{ width: '100%', padding: '12px', marginBottom: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              {aadharInput('vAadhar')}
-            </div>
+        <div style={{ display: 'flex', alignItems: 'center', marginBottom: '25px' }}>
+          <button onClick={() => router.push('/house-sale-deed-info')} style={{ border: 'none', background: 'none', color: '#3b82f6', cursor: 'pointer', fontWeight: 'bold', fontSize: '16px' }}>← Back to Preview</button>
+          <h1 style={{ flexGrow: 1, textAlign: 'center', color: '#1e293b', fontSize: '28px', fontWeight: '800', marginRight: '120px' }}>Complete All Document Blanks</h1>
+        </div>
 
-            {/* VENDEE */}
-            <div style={{ backgroundColor: '#f9f9f9', padding: '25px', borderRadius: '10px', border: '1px solid #eee' }}>
-              <h3 style={{ color: '#337ab7', marginBottom: '20px' }}>{t.vendee}</h3>
-              <input placeholder={t.name} required onChange={(e)=>setFormData({...formData, eName: e.target.value})} style={{ width: '100%', padding: '12px', marginBottom: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              <div style={{ display: 'flex', gap: '10px', marginBottom: '12px' }}>
-                <select style={{ padding: '10px', borderRadius: '6px', border: '1px solid #ccc' }}><option>S/O</option><option>D/O</option><option>W/O</option></select>
-                <input placeholder={t.relName} required onChange={(e)=>setFormData({...formData, eRelName: e.target.value})} style={{ flex: 1, padding: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              </div>
-              <input placeholder={t.add} required onChange={(e)=>setFormData({...formData, eAdd: e.target.value})} style={{ width: '100%', padding: '12px', marginBottom: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              {aadharInput('eAadhar')}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '20px' }}>
+          {/* VENDOR DETAILS [cite: 1, 2] */}
+          <div style={sectionBox}>
+            <h3 style={sectionTitle}>Vendor (Seller) Details</h3>
+            <input name="vName" value={formData.vName} onChange={handleChange} placeholder="Full Name" style={inputStyle} />
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <select name="vRelation" value={formData.vRelation} onChange={handleChange} style={{ ...inputStyle, width: '90px' }}><option>S/O</option><option>D/O</option><option>W/O</option></select>
+              <input name="vRelationName" value={formData.vRelationName} onChange={handleChange} placeholder="Father/Husband Name" style={inputStyle} />
             </div>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="vAge" value={formData.vAge} onChange={handleChange} placeholder="Age (Years)" style={inputStyle} />
+              <input name="vOcc" value={formData.vOcc} onChange={handleChange} placeholder="Occupation" style={inputStyle} />
+            </div>
+            <input name="vAddress" value={formData.vAddress} onChange={handleChange} placeholder="Full Address (R/O H.No.)" style={inputStyle} />
+            <input name="vAadhar" value={formData.vAadhar} onChange={handleChange} placeholder="AADHAR NO." style={inputStyle} />
           </div>
 
-          {/* PROPERTY SCHEDULE */}
-          <div style={{ backgroundColor: '#f0f7ff', padding: '25px', borderRadius: '10px', border: '1px solid #d0e3ff' }}>
-            <h3 style={{ color: '#337ab7', marginBottom: '20px' }}>{t.property}</h3>
-            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr 1fr', gap: '15px' }}>
-              <input placeholder="House No." required onChange={(e)=>setFormData({...formData, hNo: e.target.value})} style={{ padding: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              <input placeholder="Assessment No." required onChange={(e)=>setFormData({...formData, assessNo: e.target.value})} style={{ padding: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              <input placeholder="Sq.Yards" required onChange={(e)=>setFormData({...formData, sqYards: e.target.value})} style={{ padding: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
-              <input placeholder={t.price} required onChange={(e)=>setFormData({...formData, price: e.target.value})} style={{ padding: '12px', borderRadius: '6px', border: '1px solid #ccc' }} />
+          {/* VENDEE DETAILS [cite: 3, 4] */}
+          <div style={sectionBox}>
+            <h3 style={sectionTitle}>Vendee (Buyer) Details</h3>
+            <input name="pName" value={formData.pName} onChange={handleChange} placeholder="Full Name" style={inputStyle} />
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <select name="pRelation" value={formData.pRelation} onChange={handleChange} style={{ ...inputStyle, width: '90px' }}><option>S/O</option><option>D/O</option><option>W/O</option></select>
+              <input name="pRelationName" value={formData.pRelationName} onChange={handleChange} placeholder="Father/Husband Name" style={inputStyle} />
+            </div>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="pAge" value={formData.pAge} onChange={handleChange} placeholder="Age (Years)" style={inputStyle} />
+              <input name="pOcc" value={formData.pOcc} onChange={handleChange} placeholder="Occupation" style={inputStyle} />
+            </div>
+            <input name="pAddress" value={formData.pAddress} onChange={handleChange} placeholder="Full Address (R/O H.No.)" style={inputStyle} />
+            <input name="pAadhar" value={formData.pAadhar} onChange={handleChange} placeholder="AADHAR NO." style={inputStyle} />
+          </div>
+        </div>
+
+        {/* PROPERTY HISTORY & CORE [cite: 5, 6, 8] */}
+        <div style={{ ...sectionBox, marginTop: '20px', backgroundColor: '#f0f9ff' }}>
+          <h3 style={{ ...sectionTitle, color: '#0369a1' }}>Property Details & Purchase History</h3>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '15px' }}>
+            <input name="hNo" value={formData.hNo} onChange={handleChange} placeholder="House No." style={inputStyle} />
+            <input name="assessNo" value={formData.assessNo} onChange={handleChange} placeholder="Assessment No." style={inputStyle} />
+            <input name="consistOf" value={formData.consistOf} onChange={handleChange} placeholder="Consisting of (Structure)" style={inputStyle} />
+            <input name="sqYards" value={formData.sqYards} onChange={handleChange} placeholder="Area (Sq.Yards)" style={inputStyle} />
+          </div>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '15px', marginTop: '10px' }}>
+            <input name="docNo" value={formData.docNo} onChange={handleChange} placeholder="Prev. Deed Doc No." style={inputStyle} />
+            <input name="regYear" value={formData.regYear} onChange={handleChange} placeholder="Year of Registration" style={inputStyle} />
+            <input name="price" value={formData.price} onChange={handleChange} placeholder="Total Price (Rs)" style={inputStyle} />
+            <input name="priceWords" value={formData.priceWords} onChange={handleChange} placeholder="Price in Words" style={inputStyle} />
+          </div>
+        </div>
+
+        {/* BOUNDARIES & ANNEXURE [cite: 20, 22] */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1.5fr 1fr', gap: '20px', marginTop: '20px' }}>
+          <div style={{ ...sectionBox, backgroundColor: '#fdf4ff' }}>
+            <h3 style={{ ...sectionTitle, color: '#86198f' }}>Boundaries (North, South, East, West)</h3>
+            <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
+              <input name="north" value={formData.north} onChange={handleChange} placeholder="North Boundary" style={inputStyle} />
+              <input name="south" value={formData.south} onChange={handleChange} placeholder="South Boundary" style={inputStyle} />
+              <input name="east" value={formData.east} onChange={handleChange} placeholder="East Boundary" style={inputStyle} />
+              <input name="west" value={formData.west} onChange={handleChange} placeholder="West Boundary" style={inputStyle} />
             </div>
           </div>
+          <div style={{ ...sectionBox, backgroundColor: '#fff7ed' }}>
+            <h3 style={{ ...sectionTitle, color: '#9a3412' }}>Annexure-IA: Building Specifics</h3>
+            <input name="buildAge" value={formData.buildAge} onChange={handleChange} placeholder="Age of Building (Years)" style={inputStyle} />
+            <input name="municipalTax" value={formData.municipalTax} onChange={handleChange} placeholder="Municipal Tax (Rs/Annum)" style={inputStyle} />
+            <select name="roofType" value={formData.roofType} onChange={handleChange} style={inputStyle}><option>R.C.C Roof</option><option>Non Roof</option></select>
+          </div>
+        </div>
 
-          <button type="submit" style={{ alignSelf: 'center', width: '400px', padding: '18px', backgroundColor: '#337ab7', color: 'white', border: 'none', borderRadius: '10px', fontSize: '18px', fontWeight: 'bold', cursor: 'pointer' }}>
-            {t.next}
-          </button>
-        </form>
+        <button onClick={() => router.push('/house-sale-deed-draft')} style={{ width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '12px', fontSize: '20px', fontWeight: 'bold', cursor: 'pointer', marginTop: '20px' }}>
+          Next: Generate Final Document
+        </button>
       </div>
     </div>
   );
 }
+
+const sectionBox = { padding: '20px', backgroundColor: '#f8fafc', borderRadius: '15px', border: '1px solid #e2e8f0' };
+const sectionTitle = { fontSize: '16px', color: '#3b82f6', marginBottom: '15px', fontWeight: 'bold' };
+const inputStyle = { width: '100%', padding: '12px', marginBottom: '8px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '14px' };
