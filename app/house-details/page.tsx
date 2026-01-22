@@ -8,7 +8,7 @@ export default function HouseDocumentsPage() {
     { title: "Residential Rental Agreement", desc: "Legal contract between landlord and tenant.", path: "#" },
     { title: "House Construction Contract", desc: "Agreement for building residential property.", path: "#" },
     { title: "Gift Deed for House", desc: "Legal document for gifting house property.", path: "#" },
-    { title: "House Lease Agreement", desc: "Long-term residential leasing contract.", path: "#" },
+    { title: "Agreement of Sale Plot", desc: "Long-term residential leasing contract.", path: "#" },
     { title: "Occupancy Certificate", desc: "Official permission to occupy the building.", path: "#" }
   ];
 
