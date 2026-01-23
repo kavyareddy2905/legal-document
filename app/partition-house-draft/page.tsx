@@ -2,46 +2,64 @@
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 
-export default function PartitionHouseDraft() {
+interface PartitionData {
+  day?: string; month?: string; year?: string; place?: string;
+  partyAName?: string; partyAAge?: string; partyAAddress?: string;
+  plotNo?: string; surveyNo?: string; totalArea?: string; sroOffice?: string;
+  north?: string; south?: string; east?: string; west?: string;
+}
+
+export default function PartitionPlotDraft() {
   const router = useRouter();
-  const [data, setData] = useState<any>(null);
+  const [data, setData] = useState<PartitionData | null>(null);
 
   useEffect(() => {
-    const savedData = localStorage.getItem('partitionHouseData');
-    if (savedData) setData(JSON.parse(savedData));
+    const saved = localStorage.getItem('partitionPlotData');
+    if (saved) setData(JSON.parse(saved));
   }, []);
 
-  const actionBtn = { padding: '10px 20px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' };
-  const paperStyle: React.CSSProperties = { backgroundColor: 'white', width: '210mm', minHeight: '297mm', padding: '25mm', margin: '0 auto', boxShadow: '0 0 10px rgba(0,0,0,0.5)', fontFamily: 'serif' };
-  const contentStyle: React.CSSProperties = { lineHeight: '2.0', textAlign: 'justify', fontSize: '14px', marginTop: '30px' };
-
-  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Partition Data...</div>;
+  if (!data) return <div style={{ textAlign: 'center', padding: '50px' }}>Loading Final Partition Draft...</div>;
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#525659', padding: '40px 20px' }}>
-      <div style={{ maxWidth: '850px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' }}>
-        <button onClick={() => router.back()} style={actionBtn}>← Edit Details</button>
-        <button onClick={() => window.print()} style={{ ...actionBtn, backgroundColor: '#22c55e' }}>Print Partition Deed</button>
-      </div>
+    <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
+      {/* RAW BACKGROUND */}
+      <div style={{ position: 'fixed', inset: 0, zIndex: -1, backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover' }}></div>
 
-      <div id="print-area" style={paperStyle}>
-        <h1 style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '20px' }}>DEED OF PARTITION</h1>
-        <div style={contentStyle}>
-          <p>THIS DEED OF PARTITION is made and executed on this day at **{data.execPlace}** by and between:-</p>
-          <p>1. **{data.p1Name}**, {data.p1RelType} **{data.p1RelName}**, Aged **{data.p1Age}** Years, Occ: **{data.p1Occ}**, R/o **{data.p1Add}**. (FIRST PARTY)</p>
-          <p>2. **{data.p2Name}**, {data.p2RelType} **{data.p2RelName}**, Aged **{data.p2Age}** Years, Occ: **{data.p2Occ}**, R/o **{data.p2Add}**. (SECOND PARTY)</p>
-          <p>3. **{data.p3Name}**, {data.p3RelType} **{data.p3RelName}**, Aged **{data.p3Age}** Years, Occ: **{data.p3Occ}**, R/o **{data.p3Add}**. (THIRD PARTY)</p>
+      <div style={docSheetStyle}>
+        <h1 style={{ textAlign: 'center', textDecoration: 'underline' }}>PARTITION DEED (PLOT)</h1>
+        
+        <div style={legalBodyStyle}>
+          <p>
+            THIS PARTITION DEED is executed on this <strong>{data.day}</strong> day of 
+            <strong> {data.month}</strong>, <strong>{data.year}</strong>, at <strong>{data.place}</strong>, BY AND BETWEEN:-
+          </p>
           
-          <p><strong>WHEREAS</strong> the parties jointly owned House No.**{data.hNo}** at **{data.situatedAt}** and have mutually settled their disputes to partition the property into Schedule A, B, and C.</p>
-          <p><strong>NOW THIS DEED WITNESSETH:</strong> That Party 1 is allotted Schedule A, Party 2 is allotted Schedule B, and Party 3 is allotted Schedule C.</p>
-          
-          <div style={{ marginTop: '80px' }}>
-            <p>Signature 1: ________________ (First Party)</p>
-            <p>Signature 2: ________________ (Second Party)</p>
-            <p>Signature 3: ________________ (Third Party)</p>
-          </div>
+          <p>
+            <strong>{data.partyAName}</strong>, AGED <strong>{data.partyAAge}</strong> YEARS, 
+            residing at <strong>{data.partyAAddress}</strong> (The FIRST PARTY).
+          </p>
+
+          <p>
+            <strong>WHEREAS:</strong> The parties are the absolute joint owners of Plot No. 
+            <strong> {data.plotNo}</strong>, Survey No. <strong>{data.surveyNo}</strong>, 
+            measuring <strong>{data.totalArea}</strong> Sq.Yards, situated at <strong>{data.sroOffice}</strong>.
+          </p>
+
+          <p>
+            <strong>NOW THIS DEED WITNESSETH:</strong> That the parties have mutually agreed to partition the property 
+            so as to avoid future disputes and hold their respective shares as absolute owners.
+          </p>
+
+          <p><strong>SCHEDULE OF PROPERTY:</strong> Plot No. <strong>{data.plotNo}</strong>, situated at <strong>{data.sroOffice}</strong>.</p>
+          <p><strong>BOUNDARIES:</strong> NORTH: <strong>{data.north}</strong>, SOUTH: <strong>{data.south}</strong>, EAST: <strong>{data.east}</strong>, WEST: <strong>{data.west}</strong>.</p>
         </div>
+
+        <button onClick={() => window.print()} style={printBtn}>Print Final Partition Deed</button>
       </div>
     </div>
   );
 }
+
+const docSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', fontFamily: "'Times New Roman', serif", boxShadow: '0 10px 40px rgba(0,0,0,0.2)' };
+const legalBodyStyle = { lineHeight: '2.0', textAlign: 'justify' as const, color: '#000', fontSize: '16px' };
+const printBtn = { marginTop: '40px', width: '100%', padding: '15px', backgroundColor: '#10b981', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold' };
