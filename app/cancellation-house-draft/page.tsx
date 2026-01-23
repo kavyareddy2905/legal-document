@@ -1,57 +1,54 @@
 "use client";
 import React, { useEffect, useState } from 'react';
-import { useRouter } from 'next/navigation';
 
-export default function CancellationHouseDraft() {
-  const router = useRouter();
-  const [data, setData] = useState<any>(null);
+// INTERFACE: FIXES THE 33 TYPESCRIPT ERRORS
+interface SPAData {
+  pName: string; pRelType: string; pRelName: string; pAge: string; pOcc: string; pAdd: string; pAadhar: string; pCurrentAdd: string;
+  aName: string; aRelType: string; aRelName: string; aAge: string; aOcc: string; aAdd: string; aAadhar: string;
+  hNo: string; consistOf: string; areaSqYds: string; areaSqMtrs: string; roofArea: string; situatedAt: string;
+  prevDocNo: string; prevYear: string; sroOffice: string;
+  tName: string; tRelType: string; tRelName: string; tAge: string; tOcc: string; tAdd: string; tAadhar: string;
+}
+
+export default function SPAHouseDraft() {
+  const [data, setData] = useState<SPAData | null>(null);
 
   useEffect(() => {
-    const savedData = localStorage.getItem('cancellationData');
-    if (savedData) setData(JSON.parse(savedData));
+    // Retrieval key matches saving key
+    const saved = localStorage.getItem('spaHouseFinalData');
+    if (saved) setData(JSON.parse(saved));
   }, []);
 
-  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Revocation Data...</div>;
+  if (!data) return <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><h2>Loading Final Document...</h2></div>;
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#525659', padding: '40px 20px' }}>
-      <div style={{ maxWidth: '850px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' }}>
-        <button onClick={() => router.back()} style={actionBtn}>← Edit Details</button>
-        <button onClick={() => window.print()} style={{ ...actionBtn, backgroundColor: '#22c55e' }}>Print Revocation</button>
-      </div>
-
-      <div id="print-area" style={paperStyle}>
-        <h1 style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '20px', marginBottom: '40px' }}>DEED OF REVOCATION</h1>
-
-        <div style={contentStyle}>
-          <p>This deed of REVOCATION is made and executed this **{data.execDay || "__"}** day of **{data.execMonth || "__________"}**, 2026, By and between:-</p>
+    <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
+      <div style={{ position: 'fixed', inset: 0, zIndex: -1, backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover' }}></div>
+      <div style={docSheetStyle}>
+        <h1 style={headerStyle}>SPECIAL POWER OF ATTORNEY</h1>
+        
+        <div style={legalBodyStyle}>
+          <p>Know all men by these presents that I, Mr/Mrs <strong>{data.pName}</strong> {data.pRelType} <strong>{data.pRelName}</strong>, AGED <strong>{data.pAge}</strong> YEARS, OCCUPATION: <strong>{data.pOcc}</strong>, R/O H.NO. <strong>{data.pAdd}</strong>. AADHAR NO. <strong>{data.pAadhar}</strong>. PRESENTLY RESIDING AT <strong>{data.pCurrentAdd}</strong>.</p>
           
-          <p>
-            **{data.fName}**, {data.fRelType} **{data.fRelName}**, Aged **{data.fAge}** Years, Occ: **{data.fOcc}**, 
-            R/o **{data.fAdd}**. Aadhar: **{data.fAadhar}**. (Hereinafter Called the **FIRST PARTY**)
-          </p>
-
-          <p style={{ textAlign: 'center', fontWeight: 'bold', margin: '15px 0' }}>IN FAVOUR OF</p>
-
-          <p>
-            **{data.sName}**, {data.sRelType} **{data.sRelName}**, Aged **{data.sAge}** Years, Occ: **{data.sOcc}**, 
-            R/o **{data.sAdd}**. Aadhar: **{data.sAadhar}**. (Hereinafter Called the **SECOND PARTY**)
-          </p>
-
-          <p><strong>WHEREAS</strong> by a deed of sale dated **{data.pSaleDate}** registered as Doct.No.**{data.pDocNo}**/**{data.pRegYear}** at S.R.O. **{data.sroOffice}** (Principal Deed).</p>
+          <p>Do hereby nominate, constitute and appoint: Mr/Mrs <strong>{data.aName}</strong> {data.aRelType} <strong>{data.aRelName}</strong>, AGED <strong>{data.aAge}</strong> YEARS, OCCUPATION: <strong>{data.aOcc}</strong>, R/O H.NO. <strong>{data.aAdd}</strong>. AADHAR NO. <strong>{data.aAadhar}</strong>.</p>
           
-          <p><strong>WHEREAS the VENDEE did not actually pay the consideration amount</strong> despite repeated requests, hence the FIRST PARTY hereby cancels the document forthwith and possession was never given.</p>
+          <p>As my true and lawful attorney on my name and on my behalf to do the following acts. <strong>Contd..2-2</strong></p>
           
-          <p><strong>NOW THEREFORE THIS DEED OF REVOCATION WITNESSES:</strong> The FIRST PARTY hereby cancels and declares the Principal deed as null and void. No consideration was received for this revocation.</p>
-
-          <p><strong>SCHEDULE:</strong> House No.**{data.hNo}**, Area **{data.sqYards}** Sq.Yards, Situated at **{data.situatedAt}**.</p>
-          <p><strong>BOUNDARIES:</strong> NORTH: **{data.north}**, SOUTH: **{data.south}**, EAST: **{data.east}**, WEST: **{data.west}**.</p>
+          <p><strong>WHEREAS</strong> the Executant i.e., the Principal is the absolute Owner of the House Bearing No. <strong>{data.hNo}</strong>, Consisting of <strong>{data.consistOf}</strong>, in all admeasuring an area of <strong>{data.areaSqYds}</strong> Sq.Yards., or equivalent to <strong>{data.areaSqMtrs}</strong> Sq.Meters., With R.C.C. Roof area <strong>{data.roofArea}</strong> Sft., Situated at <strong>{data.situatedAt}</strong>.</p>
+          
+          <p>Vide Regd. Sale Deed Doct.No. <strong>{data.prevDocNo}</strong>/<strong>{data.prevYear}</strong>, Regd. at S.R.O. <strong>{data.sroOffice}</strong> and since then the Executant i.e., the Principal is in the possession and absolute enjoyment thereof.</p>
+          
+          <p>Whereas I am staying presently at <strong>{data.pCurrentAdd}</strong> and unable to come to Registration of transactions to the Registrars Office Bhongir.</p>
+          
+          <p>As such I have appointed the above said attorney to act in my name and on my behalf to admit execution of Sale Deed which is executed by me or to be executed by Mr/Mrs <strong>{data.tName}</strong> {data.tRelType} <strong>{data.tRelName}</strong>, AGED <strong>{data.tAge}</strong> YEARS, OCCUPATION: <strong>{data.tOcc}</strong>, R/O H.NO. <strong>{data.tAdd}</strong>. AADHAR NO. <strong>{data.tAadhar}</strong>.</p>
+          
+          <p>and to present the same for registration before the registering authority and to admit execution of the same on my behalf. <strong>Contd..3-3</strong></p>
         </div>
       </div>
     </div>
   );
 }
 
-const paperStyle = { backgroundColor: 'white', width: '210mm', minHeight: '297mm', padding: '25mm', margin: '0 auto', fontFamily: 'serif' };
-const contentStyle = { lineHeight: '1.8', textAlign: 'justify' as const, fontSize: '14px' };
-const actionBtn = { padding: '10px 20px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer' };
+const docSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', boxShadow: '0 10px 40px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif" };
+const headerStyle = { textAlign: 'center' as const, fontSize: '22px', fontWeight: 'bold', textDecoration: 'underline', marginBottom: '40px' };
+const legalBodyStyle = { lineHeight: '2.4', textAlign: 'justify' as const, fontSize: '16px', color: '#000' };

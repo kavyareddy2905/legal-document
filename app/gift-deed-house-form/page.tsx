@@ -1,111 +1,121 @@
 "use client";
-import React from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 export default function GiftDeedHouseForm() {
   const router = useRouter();
+  const [formData, setFormData] = useState({
+    day: '', month: '', year: '', place: '',
+    donorName: '', donorRelation: 'S/O', donorFather: '', donorAge: '', donorOcc: '', donorAadhar: '', donorAddress: '',
+    doneeName: '', doneeRelation: 'S/O', doneeFather: '', doneeAge: '', doneeOcc: '', doneeAadhar: '', doneeAddress: '',
+    relationship: '', saleDeedNo: '', regYear: '', sroOffice: '',
+    houseNo: '', consistingOf: '', areaSqYds: '', areaSqMtrs: '', roofSft: '', situation: '', marketValue: '',
+    north: '', south: '', east: '', west: ''
+  });
+
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleGenerateDraft = () => {
+    localStorage.setItem('giftDeedData', JSON.stringify(formData));
+    router.push('/gift-deed-house-draft'); 
+  };
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', padding: '40px 20px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '30px', boxShadow: '0 20px 50px rgba(0,0,0,0.05)' }}>
-        
-        <button onClick={() => router.back()} style={backBtnStyle}>← Back</button>
-        <h1 style={{ textAlign: 'center', fontWeight: '800', fontSize: '28px', color: '#1e293b', marginBottom: '40px' }}>
-          Gift Deed (House) All Blanks
-        </h1>
+        <button onClick={() => router.back()} style={{ padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', marginBottom: '20px' }}>← Back</button>
+        <h1 style={{ textAlign: 'center', fontWeight: '800', fontSize: '28px', color: '#1e293b', marginBottom: '40px' }}>Gift Deed (House) All Blanks</h1>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
+          {/* SECTION 1: EXECUTION */}
+          <section style={sectionStyle}>
+            <h2 style={sectionTitle}>1. Execution Details</h2>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="day" placeholder="Day (e.g. 23rd)" style={inputStyle} onChange={handleChange} />
+              <input name="month" placeholder="Month" style={inputStyle} onChange={handleChange} />
+              <input name="year" placeholder="Year" style={inputStyle} onChange={handleChange} />
+            </div>
+            <input name="place" placeholder="Executed at (Place)" style={inputStyle} onChange={handleChange} />
+          </section>
+
+          {/* SECTION 2: DONOR */}
+          <section style={sectionStyle}>
+            <h2 style={sectionTitle}>2. Donor Details</h2>
+            <input name="donorName" placeholder="Donor Full Name" style={inputStyle} onChange={handleChange} />
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <select name="donorRelation" style={{...inputStyle, width: '100px'}} onChange={handleChange}>
+                <option value="S/O">S/O</option><option value="W/O">W/O</option><option value="D/O">D/O</option>
+              </select>
+              <input name="donorFather" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
+            </div>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="donorAge" placeholder="Age" style={inputStyle} onChange={handleChange} />
+              <input name="donorOcc" placeholder="Occupation" style={inputStyle} onChange={handleChange} />
+            </div>
+            <input name="donorAadhar" placeholder="Aadhar No." style={inputStyle} onChange={handleChange} />
+            <input name="donorAddress" placeholder="Donor Residence Address" style={inputStyle} onChange={handleChange} />
+          </section>
+
+          {/* SECTION 3: DONEE */}
+          <section style={sectionStyle}>
+            <h2 style={sectionTitle}>3. Donee Details</h2>
+            <input name="doneeName" placeholder="Donee Full Name" style={inputStyle} onChange={handleChange} />
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <select name="doneeRelation" style={{...inputStyle, width: '100px'}} onChange={handleChange}>
+                <option value="S/O">S/O</option><option value="W/O">W/O</option><option value="D/O">D/O</option>
+              </select>
+              <input name="doneeFather" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
+            </div>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="doneeAge" placeholder="Age" style={inputStyle} onChange={handleChange} />
+              <input name="doneeOcc" placeholder="Occupation" style={inputStyle} onChange={handleChange} />
+            </div>
+            <input name="doneeAadhar" placeholder="Aadhar No." style={inputStyle} onChange={handleChange} />
+            <input name="doneeAddress" placeholder="Donee Residence Address" style={inputStyle} onChange={handleChange} />
+            <input name="relationship" placeholder="Donor-Donee Relationship" style={inputStyle} onChange={handleChange} />
+          </section>
+
+          {/* SECTION 4: PROPERTY */}
+          <section style={sectionStyle}>
+            <h2 style={sectionTitle}>4. House Property Schedule</h2>
+            <input name="houseNo" placeholder="House Bearing No." style={inputStyle} onChange={handleChange} />
+            <input name="consistingOf" placeholder="Consisting of (e.g. Ground Floor)" style={inputStyle} onChange={handleChange} />
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="areaSqYds" placeholder="Area (Sq.Yards)" style={inputStyle} onChange={handleChange} />
+              <input name="areaSqMtrs" placeholder="Area (Sq.Meters)" style={inputStyle} onChange={handleChange} />
+            </div>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="roofSft" placeholder="Roof Area (Sft)" style={inputStyle} onChange={handleChange} />
+              <input name="situation" placeholder="Situated At" style={inputStyle} onChange={handleChange} />
+            </div>
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="saleDeedNo" placeholder="Sale Deed Doct No." style={inputStyle} onChange={handleChange} />
+              <input name="regYear" placeholder="Registration Year" style={inputStyle} onChange={handleChange} />
+            </div>
+            <input name="sroOffice" placeholder="Registered at S.R.O." style={inputStyle} onChange={handleChange} />
+            <input name="marketValue" placeholder="Market Value (Rs.)" style={inputStyle} onChange={handleChange} />
+          </section>
           
-          {/* 1. EXECUTION DETAILS (THE FIRST LINE) */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>1. Execution Details (First Line)</h2>
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" placeholder="Day (e.g. 23rd)" style={inputStyle} />
-              <input type="text" placeholder="Month" style={inputStyle} />
-              <input type="text" placeholder="Year" style={inputStyle} />
-            </div>
-            <input type="text" placeholder="Executed at (Place/City)" style={inputStyle} />
-          </section>
-
-          {/* 2. DONOR DETAILS */}
-          <section style={sectionStyle}>
-            <h2 style={sectionTitle}>2. Donor (Giver) Details</h2>
-            <input type="text" placeholder="Full Name" style={inputStyle} />
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <select style={{...inputStyle, width: '80px'}}><option>S/O</option><option>W/O</option><option>D/O</option></select>
-              <input type="text" placeholder="Father/Husband Name" style={inputStyle} />
-            </div>
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" placeholder="Age" style={{...inputStyle, width: '100px'}} />
-              <input type="text" placeholder="Occupation" style={inputStyle} />
-            </div>
-            <input type="text" placeholder="Aadhar No." style={inputStyle} />
-            <input type="text" placeholder="Residence (R/O) Address" style={inputStyle} />
-          </section>
-
-          {/* 3. DONEE DETAILS */}
-          <section style={sectionStyle}>
-            <h2 style={sectionTitle}>3. Donee (Receiver) Details</h2>
-            <input type="text" placeholder="Full Name" style={inputStyle} />
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <select style={{...inputStyle, width: '80px'}}><option>S/O</option><option>W/O</option><option>D/O</option></select>
-              <input type="text" placeholder="Father/Husband Name" style={inputStyle} />
-            </div>
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" placeholder="Age" style={{...inputStyle, width: '100px'}} />
-              <input type="text" placeholder="Occupation" style={inputStyle} />
-            </div>
-            <input type="text" placeholder="Aadhar No." style={inputStyle} />
-            <input type="text" placeholder="Residence (R/O) Address" style={inputStyle} />
-            <input type="text" placeholder="Donor-Donee Relationship (e.g. Son/Daughter)" style={inputStyle} />
-          </section>
-
-          {/* 4. PREVIOUS REGISTRATION INFO */}
-          <section style={sectionStyle}>
-            <h2 style={sectionTitle}>4. Title History (Whereas Clause)</h2>
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" placeholder="Sale Deed Doct No." style={inputStyle} />
-              <input type="text" placeholder="Year" style={inputStyle} />
-            </div>
-            <input type="text" placeholder="Registered at S.R.O. (Office Name)" style={inputStyle} />
-          </section>
-
-          {/* 5. PROPERTY DESCRIPTION */}
-          <section style={sectionStyle}>
-            <h2 style={sectionTitle}>5. House Property Schedule</h2>
-            <input type="text" placeholder="House Bearing No." style={inputStyle} />
-            <input type="text" placeholder="Consisting of (e.g. Ground Floor)" style={inputStyle} />
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" placeholder="Total Area (Sq.Yards)" style={inputStyle} />
-              <input type="text" placeholder="R.C.C. Roof Area (Sft)" style={inputStyle} />
-            </div>
-            <input type="text" placeholder="Situated At (Location)" style={inputStyle} />
-            <input type="text" placeholder="Market Value (Rs.)" style={inputStyle} />
-          </section>
-
-          {/* 6. BOUNDARIES */}
-          <section style={sectionStyle}>
-            <h2 style={sectionTitle}>6. Boundaries</h2>
+            <h2 style={sectionTitle}>5. Boundaries</h2>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-                <input type="text" placeholder="North" style={inputStyle} />
-                <input type="text" placeholder="South" style={inputStyle} />
-                <input type="text" placeholder="East" style={inputStyle} />
-                <input type="text" placeholder="West" style={inputStyle} />
+                <input name="north" placeholder="North" style={inputStyle} onChange={handleChange} />
+                <input name="south" placeholder="South" style={inputStyle} onChange={handleChange} />
+                <input name="east" placeholder="East" style={inputStyle} onChange={handleChange} />
+                <input name="west" placeholder="West" style={inputStyle} onChange={handleChange} />
             </div>
           </section>
         </div>
 
-        <button onClick={() => router.push('/gift-deed-house-preview')} style={submitBtnStyle}>
-          Generate Full Gift Deed Preview →
-        </button>
+        <button onClick={handleGenerateDraft} style={submitBtnStyle}>Generate Full Gift Deed Draft →</button>
       </div>
     </div>
   );
 }
 
-// STYLES
-const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px', backgroundColor: '#fff' };
-const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#3b82f6', marginBottom: '8px', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
-const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '15px', outline: 'none', transition: '0.2s' };
-const backBtnStyle = { padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', marginBottom: '20px', backgroundColor: 'white' };
+const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px' };
+const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase' as const };
+const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1' };
 const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px' };
