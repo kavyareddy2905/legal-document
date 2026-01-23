@@ -32,7 +32,7 @@ export default function PartitionPlotDraft() {
       <div id="print-area" style={paperStyle}>
         <h1 style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '20px', marginBottom: '30px' }}>PARTITION DEED</h1>
         
-        <div style={{ lineHeight: '1.8', textAlign: 'justify', fontSize: '14px' }}>
+        <div style={{ lineHeight: '1.8', textAlign: 'justify', fontSize: '25px' }}>
           <p>THIS DEED OF PARTITION is made and executed on this the **{data.execDay || "____"}** day of **{data.execMonth || "__________"}**, 2025 at **{data.execPlace || "_________"}** by and between:- [cite: 19]</p>
           
           <p>1. **{data.p1Name}** {data.p1RelType} **{data.p1RelName}**, AGED **{data.p1Age}** YEARS, OCCUPATION: **{data.p1Occ}**, R/O **{data.p1Add}**. AADHAR NO.**{data.p1Aadhar}**. (hereinafter called as the **FIRST PARTY**) [cite: 19, 20]</p>
