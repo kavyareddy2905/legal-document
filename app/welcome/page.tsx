@@ -1,127 +1,108 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 export default function WelcomePage() {
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
   const router = useRouter();
-  
-  const [searchTerm, setSearchTerm] = useState("");
-  const [isSidebarOpen, setSidebarOpen] = useState(true);
-  const [user, setUser] = useState({ name: "User", email: "loading..." });
 
-  useEffect(() => {
-    const loggedInEmail = localStorage.getItem('userEmail');
-    if (loggedInEmail) {
-      const nameFromEmail = loggedInEmail.split('@')[0];
-      setUser({
-        name: nameFromEmail.charAt(0).toUpperCase() + nameFromEmail.slice(1),
-        email: loggedInEmail
-      });
-    }
-  }, []);
-
-  // FIXED SEARCH LOGIC: This now points EXCLUSIVELY to the Preview Page
+  // THE SEARCH REDIRECT LOGIC
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
-    const query = searchTerm.toLowerCase();
-    
-    // Logic: If user searches for 'house', go to the PREVIEW
-    if (query.includes("house") && (query.includes("sale") || query.includes("deed"))) {
-      router.push('/house-sale-deed-info'); // THIS IS THE PREVIEW PAGE
-    } 
-    else if (query.includes("registration")) {
-      router.push('/registration-info');
-    }
-    else {
-      // Default fallback to explore if specific house deed isn't found
-      router.push('/explore');
+    const query = searchQuery.toLowerCase();
+
+    if (query.includes("house") && query.includes("sale")) {
+      router.push("/house-sale-deed-preview");
+    } else if (query.includes("plot") && query.includes("sale")) {
+      router.push("/sale-plot-preview");
+    } else if (query.includes("house")) {
+      router.push("/house-details");
+    } else if (query.includes("plot")) {
+      router.push("/plot-details");
+    } else {
+      alert("No matching document found. Try 'House Sale' or 'Plot Sale'.");
     }
   };
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', fontFamily: "'Inter', sans-serif", position: 'relative', overflow: 'hidden' }}>
+    <div style={{ minHeight: '100vh', position: 'relative', overflow: 'hidden' }}>
       
-      {/* BACKGROUND */}
+      {/* 1. SLIDING SIDEBAR DASHBOARD */}
       <div style={{ 
-        position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, 
-        backgroundImage: "url('/legal-bg.jpg')", 
-        backgroundSize: 'cover', backgroundPosition: 'center', 
-        zIndex: -1 
-      }} />
-
-      {/* SIDEBAR TOGGLE */}
-      <button 
-        onClick={() => setSidebarOpen(!isSidebarOpen)}
-        style={{ 
-          position: 'fixed', top: '25px', left: isSidebarOpen ? '300px' : '25px', 
-          zIndex: 200, padding: '12px', backgroundColor: '#1e293b', color: 'white', 
-          border: 'none', borderRadius: '8px', cursor: 'pointer', transition: '0.3s ease'
-        }}
-      >
-        {isSidebarOpen ? '✕' : '☰'}
-      </button>
-
-      {/* SIDEBAR */}
-      <aside style={{ 
-        width: isSidebarOpen ? '280px' : '0', overflow: 'hidden', transition: 'width 0.3s ease',
-        backgroundColor: '#1e293b', color: 'white', display: 'flex', flexDirection: 'column',
-        zIndex: 100, height: '100vh', position: 'fixed'
+        position: 'fixed', top: 0, left: isSidebarOpen ? '0' : '-350px', 
+        width: '320px', height: '100vh', backgroundColor: '#0f172a', 
+        zIndex: 2000, transition: '0.5s cubic-bezier(0.4, 0, 0.2, 1)', 
+        padding: '40px 30px', color: 'white', boxShadow: '10px 0 30px rgba(0,0,0,0.3)'
       }}>
-        <div style={{ padding: '30px', width: '280px', display: 'flex', flexDirection: 'column', height: '100%' }}>
-          <div style={{ textAlign: 'center', marginBottom: '40px' }}>
-            <div style={{ width: '80px', height: '80px', borderRadius: '50%', backgroundColor: '#3b82f6', margin: '0 auto 15px', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '32px', fontWeight: 'bold' }}>
-              {user.name[0]}
-            </div>
-            <h3 style={{ margin: '5px 0', fontSize: '20px', fontWeight: '600' }}>{user.name}</h3>
-            <p style={{ margin: 0, fontSize: '13px', color: '#94a3b8' }}>{user.email}</p>
-          </div>
-          <nav style={{ flexGrow: 1 }}>
-            <ul style={{ listStyle: 'none', padding: 0 }}>
-              <li onClick={() => router.push('/welcome')} style={{ padding: '14px 20px', borderRadius: '12px', backgroundColor: '#334155', cursor: 'pointer', marginBottom: '10px' }}>🏠 Dashboard</li>
-              <li onClick={() => router.push('/explore')} style={{ padding: '14px 20px', borderRadius: '12px', cursor: 'pointer', marginBottom: '10px' }}>📄 Create Document</li>
-              <li onClick={() => router.push('/property-type')} style={{ padding: '14px 20px', borderRadius: '12px', cursor: 'pointer' }}>🏘️ Property Types</li>
-            </ul>
-          </nav>
-          <button onClick={() => { localStorage.removeItem('userEmail'); router.push('/login'); }} style={{ width: '100%', padding: '14px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '12px', cursor: 'pointer' }}>Logout</button>
+        {/* USER ID DISPLAY */}
+        <div style={{ marginBottom: '40px', borderBottom: '1px solid #1e293b', paddingBottom: '25px' }}>
+          <p style={{ margin: 0, fontSize: '12px', color: '#94a3b8', letterSpacing: '1px' }}>VERIFIED COUNSEL</p>
+          <p style={{ margin: 0, fontSize: '18px', fontWeight: 'bold' }}>ID: COUNSEL-9921</p>
         </div>
-      </aside>
 
-      {/* MAIN DASHBOARD */}
-      <main style={{ 
-        flexGrow: 1, marginLeft: isSidebarOpen ? '280px' : '0', transition: 'margin-left 0.3s ease',
-        display: 'flex', alignItems: 'center', justifyContent: 'center', width: '100%'
-      }}>
-        <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '80px 60px', borderRadius: '32px', textAlign: 'center', maxWidth: '1100px', width: '92%', boxShadow: '0 20px 70px rgba(0,0,0,0.15)', backdropFilter: 'blur(10px)' }}>
-          <h1 style={{ color: '#0f172a', fontSize: '42px', marginBottom: '12px', fontWeight: '800' }}>Welcome to LegalDoc Assist</h1>
-          <p style={{ color: '#64748b', fontSize: '18px', marginBottom: '50px' }}>Efficient, professional, and simplified legal documentation.</p>
+        {/* ENHANCED SIDEBAR FEATURES */}
+        <nav style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+          <div onClick={() => router.push('/welcome')} style={sideLinkStyle}>🏠 Home Dashboard</div>
+          <div onClick={() => router.push('/explore')} style={sideLinkStyle}>📄 Create a Document</div>
+          <div onClick={() => router.push('/vault')} style={sideLinkStyle}>🔐 View Saved Documents</div>
+          <div onClick={() => router.push('/')} style={{...sideLinkStyle, color: '#ef4444', marginTop: '20px'}}>Logout</div>
+        </nav>
+      </div>
 
-          {/* DYNAMIC SEARCH BAR */}
-          <div style={{ maxWidth: '750px', margin: '0 auto 60px', position: 'relative' }}>
-            <form onSubmit={handleSearch} style={{ display: 'flex', alignItems: 'center', position: 'relative' }}>
-              <div style={{ position: 'absolute', left: '25px', fontSize: '20px', color: '#94a3b8' }}>🔍</div>
-              <input 
-                type="text" 
-                placeholder="Search for documents (e.g., 'sale deed for house')..." 
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                style={{ width: '100%', padding: '22px 140px 22px 65px', borderRadius: '100px', border: '1px solid #e2e8f0', fontSize: '18px', outline: 'none', backgroundColor: '#f8fafc' }}
-              />
-              <button type="submit" style={{ position: 'absolute', right: '10px', padding: '12px 30px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '100px', cursor: 'pointer', fontWeight: '700' }}>Search</button>
-            </form>
+      {/* 2. TOP BRANDING BAR */}
+      <nav style={{ display: 'flex', alignItems: 'center', padding: '20px 50px', position: 'relative', zIndex: 100 }}>
+        <button onClick={() => setIsSidebarOpen(true)} style={menuBtnStyle}>
+          <div style={lineStyle}></div>
+          <div style={{...lineStyle, width: '15px'}}></div>
+          <div style={lineStyle}></div>
+        </button>
+        <div style={{ fontSize: '26px', fontWeight: '900', color: '#1e293b', marginLeft: '20px', fontFamily: 'serif' }}>
+          LegalDoc <span style={{color: '#3b82f6'}}>Assist</span>
+        </div>
+      </nav>
+
+      {/* 3. MAIN CONTENT (HIGH ELEVATION) */}
+      <main style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', paddingTop: '10px' }}>
+        <h1 style={elevatedHeadingStyle}>Welcome to LegalDoc Assist</h1>
+        <p style={{ fontSize: '18px', color: '#475569', marginBottom: '30px' }}>Efficient, professional, and simplified legal documentation.</p>
+
+        {/* SEARCH BAR */}
+        <form onSubmit={handleSearch} style={{ position: 'relative', width: '90%', maxWidth: '700px', marginBottom: '45px' }}>
+          <input 
+            type="text" 
+            placeholder="Search for documents..." 
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            style={searchInputStyle} 
+          />
+          <button type="submit" style={searchBtnStyle}>Search</button>
+        </form>
+
+        {/* FEATURE CARDS */}
+        <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px', width: '90%', maxWidth: '1050px' }}>
+          <div onClick={() => router.push('/guides')} style={mainCardStyle}>
+            <div style={{fontSize: '50px', marginBottom: '15px'}}>📑</div>
+            <h2 style={{fontSize: '22px', fontWeight: '800'}}>Required Documents for Registration</h2>
           </div>
-          
-          <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '35px' }}>
-            <div onClick={() => router.push('/registration-info')} style={{ padding: '50px 30px', border: '1px solid #f1f5f9', borderRadius: '28px', cursor: 'pointer', backgroundColor: '#ffffff' }}>
-              <div style={{ fontSize: '55px', marginBottom: '20px' }}>📑</div>
-              <h3 style={{ fontSize: '24px', color: '#1e293b', fontWeight: '700' }}>Registration Documents</h3>
-            </div>
-            <div onClick={() => router.push('/explore')} style={{ padding: '50px 30px', border: '1px solid #f1f5f9', borderRadius: '28px', cursor: 'pointer', backgroundColor: '#ffffff' }}>
-              <div style={{ fontSize: '55px', marginBottom: '20px' }}>🎁</div>
-              <h3 style={{ fontSize: '24px', color: '#1e293b', fontWeight: '700' }}>Explore Documents</h3>
-            </div>
+          <div onClick={() => router.push('/explore')} style={mainCardStyle}>
+            <div style={{fontSize: '50px', marginBottom: '15px'}}>📂</div>
+            <h2 style={{fontSize: '22px', fontWeight: '800'}}>Explore Templates</h2>
           </div>
         </div>
       </main>
+
+      {isSidebarOpen && <div onClick={() => setIsSidebarOpen(false)} style={overlayStyle}></div>}
     </div>
   );
 }
+
+// STYLES
+const sideLinkStyle = { cursor: 'pointer', padding: '15px 20px', borderRadius: '12px', transition: '0.3s', fontSize: '16px', fontWeight: '600', backgroundColor: 'rgba(255,255,255,0.05)' };
+const menuBtnStyle = { background: '#1e293b', border: 'none', padding: '12px', borderRadius: '10px', cursor: 'pointer', display: 'flex', flexDirection: 'column' as const, gap: '4px' };
+const lineStyle = { width: '22px', height: '2px', backgroundColor: 'white' };
+const overlayStyle = { position: 'fixed' as const, inset: 0, backgroundColor: 'rgba(0,0,0,0.3)', zIndex: 1500 };
+const elevatedHeadingStyle = { fontSize: '64px', fontWeight: '800', color: '#1e293b', marginBottom: '5px', letterSpacing: '-1.5px', fontFamily: "'Playfair Display', serif" };
+const searchInputStyle: React.CSSProperties = { width: '100%', padding: '20px 30px', borderRadius: '100px', border: '1px solid #e2e8f0', boxShadow: '0 15px 30px rgba(0,0,0,0.05)', fontSize: '16px', outline: 'none', backgroundColor: 'rgba(255, 255, 255, 0.98)' };
+const searchBtnStyle: React.CSSProperties = { position: 'absolute', right: '10px', top: '8px', padding: '12px 30px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '100px', fontWeight: 'bold', cursor: 'pointer' };
+const mainCardStyle = { backgroundColor: 'rgba(255, 255, 255, 0.95)', padding: '40px 30px', borderRadius: '35px', cursor: 'pointer', transition: '0.3s', boxShadow: '0 15px 30px rgba(0,0,0,0.05)', border: '1px solid #f1f5f9' };
