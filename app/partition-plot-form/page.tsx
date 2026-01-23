@@ -1,11 +1,16 @@
 "use client";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+// 1. IMPORT LANGUAGE LOGIC
+import { useLanguage } from '../context/LanguageContext';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 export default function PartitionPlotForm() {
   const router = useRouter();
+  // 2. INITIALIZE HOOKS
+  const { t, lang } = useLanguage();
   
-  // State to capture every single blank from the legal proof [cite: 12-44]
+  // State to capture every single blank from the legal proof
   const [formData, setFormData] = useState({
     // Execution Info
     execDay: '', execPlace: '',
@@ -33,6 +38,7 @@ export default function PartitionPlotForm() {
   };
 
   const handleGenerate = () => {
+    // Save data locally for the Draft page
     localStorage.setItem('partitionPlotData', JSON.stringify(formData));
     router.push('/partition-plot-draft');
   };
@@ -41,19 +47,28 @@ export default function PartitionPlotForm() {
     <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9', padding: '40px 20px' }}>
       <div style={formCardStyle}>
         
-        {/* BACK BUTTON TO PREVIEW */}
-        <button onClick={() => router.back()} style={backBtnStyle}>
-          ← Back to Preview
-        </button>
+        {/* Header with Switcher */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+          <button onClick={() => router.back()} style={backBtnStyle}>
+            ← {t.backToSelection || "Back to Preview"}
+          </button>
+          <LanguageSwitcher />
+        </div>
 
-        <h1 style={titleStyle}>Partition Deed (Plot) - Form</h1>
-        <p style={subtitleStyle}>Fill all blanks exactly as they appear in the legal proof.</p>
+        <h1 style={titleStyle}>
+          {lang === 'te' ? 'విభజన పత్రం (ప్లాట్) - ఫారమ్' : lang === 'hi' ? 'बंटवारा विलेख (प्लॉट) - फॉर्म' : 'Partition Deed (Plot) - Form'}
+        </h1>
+        <p style={subtitleStyle}>
+          {lang === 'te' ? 'చట్టపరమైన పత్రంలో ఉన్నట్లుగా అన్ని ఖాళీలను నింపండి.' : lang === 'hi' ? 'कानूनी प्रमाण में दिखाई देने वाले सभी रिक्त स्थान भरें।' : 'Fill all blanks exactly as they appear in the legal proof.'}
+        </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
           
-          {/* 1. EXECUTION & S.R.O INFO [cite: 12, 19, 22] */}
+          {/* 1. EXECUTION & S.R.O INFO */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>1. Execution & S.R.O Info</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '1. అమలు మరియు S.R.O సమాచారం' : lang === 'hi' ? '1. निष्पादन और S.R.O जानकारी' : '1. Execution & S.R.O Info'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="execDay" placeholder="Execution Day (e.g. 23rd)" style={inputStyle} onChange={handleChange} />
               <input name="execPlace" placeholder="Place (e.g. Bhongir)" style={inputStyle} onChange={handleChange} />
@@ -66,9 +81,11 @@ export default function PartitionPlotForm() {
             <input name="situation" placeholder="Property Situated At" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 2. PLOT SPECIFICATIONS [cite: 19, 25, 33] */}
+          {/* 2. PLOT SPECIFICATIONS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>2. Plot Specifications & Value</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '2. ప్లాట్ వివరాలు మరియు విలువ' : lang === 'hi' ? '2. प्लॉट विनिर्देश और मूल्य' : '2. Plot Specifications & Value'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="plotNo" placeholder="Plot No." style={inputStyle} onChange={handleChange} />
               <input name="surveyNo" placeholder="Sy. No." style={inputStyle} onChange={handleChange} />
@@ -81,9 +98,11 @@ export default function PartitionPlotForm() {
             <input name="valuePerSqYd" placeholder="Value Per Sq.Yard" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 3. FIRST PARTY DETAILS [cite: 12, 13] */}
+          {/* 3. FIRST PARTY DETAILS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>3. First Party Details</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '3. మొదటి పార్టీ వివరాలు' : lang === 'hi' ? '3. प्रथम पक्ष विवरण' : '3. First Party Details'}
+            </h2>
             <input name="p1Name" placeholder="Full Name" style={inputStyle} onChange={handleChange} />
             <input name="p1Father" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
@@ -95,9 +114,11 @@ export default function PartitionPlotForm() {
             <input name="share1Value" placeholder="Separated Share Value (Rs.)" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 4. SECOND PARTY DETAILS [cite: 14, 15] */}
+          {/* 4. SECOND PARTY DETAILS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>4. Second Party Details</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '4. రెండవ పార్టీ వివరాలు' : lang === 'hi' ? '4. द्वितीय पक्ष विवरण' : '4. Second Party Details'}
+            </h2>
             <input name="p2Name" placeholder="Full Name" style={inputStyle} onChange={handleChange} />
             <input name="p2Father" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
@@ -109,18 +130,22 @@ export default function PartitionPlotForm() {
             <input name="share2Value" placeholder="Separated Share Value (Rs.)" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 5. BOUNDARIES: SCHEDULE A [cite: 32, 33] */}
+          {/* 5. BOUNDARIES: SCHEDULE A */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>5. Boundaries: Schedule A</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '5. సరిహద్దులు: షెడ్యూల్ A' : lang === 'hi' ? '5. सीमाएं: अनुसूची A' : '5. Boundaries: Schedule A'}
+            </h2>
             <input name="aNorth" placeholder="NORTH" style={inputStyle} onChange={handleChange} />
             <input name="aSouth" placeholder="SOUTH" style={inputStyle} onChange={handleChange} />
             <input name="aEast" placeholder="EAST" style={inputStyle} onChange={handleChange} />
             <input name="aWest" placeholder="WEST" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 6. BOUNDARIES: SCHEDULE B [cite: 34] */}
+          {/* 6. BOUNDARIES: SCHEDULE B */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>6. Boundaries: Schedule B</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '6. సరిహద్దులు: షెడ్యూల్ B' : lang === 'hi' ? '6. सीमाएं: अनुसूची B' : '6. Boundaries: Schedule B'}
+            </h2>
             <input name="bNorth" placeholder="NORTH" style={inputStyle} onChange={handleChange} />
             <input name="bSouth" placeholder="SOUTH" style={inputStyle} onChange={handleChange} />
             <input name="bEast" placeholder="EAST" style={inputStyle} onChange={handleChange} />
@@ -130,14 +155,14 @@ export default function PartitionPlotForm() {
         </div>
 
         <button onClick={handleGenerate} style={submitBtnStyle}>
-          Generate Final Partition Draft →
+          {lang === 'te' ? 'ముసాయిదాను రూపొందించండి →' : lang === 'hi' ? 'ड्राफ्ट तैयार करें →' : 'Generate Final Partition Draft →'}
         </button>
       </div>
     </div>
   );
 }
 
-// STYLES
+// STYLES MAINTAINED EXACTLY
 const formCardStyle = { maxWidth: '1100px', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '25px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' };
 const titleStyle = { textAlign: 'center' as const, fontWeight: '900', fontSize: '26px', color: '#1e293b', marginBottom: '8px' };
 const subtitleStyle = { textAlign: 'center' as const, color: '#64748b', marginBottom: '40px' };

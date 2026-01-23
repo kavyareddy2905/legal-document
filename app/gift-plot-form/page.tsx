@@ -1,27 +1,24 @@
 "use client";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+// 1. IMPORT LANGUAGE LOGIC
+import { useLanguage } from '../context/LanguageContext';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 export default function GiftPlotForm() {
   const router = useRouter();
+  // 2. INITIALIZE HOOKS
+  const { t, lang } = useLanguage();
   
-  // State to capture every blank identified in the Gift Deed preview  [cite: 1-16]
+  // State to capture every blank identified in the Gift Deed preview
   const [formData, setFormData] = useState({
-    // Execution Date
     execDay: '', execMonth: '', execYear: '',
-    // Donor Details [cite: 1, 2]
     donorName: '', donorRelation: 'S/O', donorFather: '', donorAge: '', donorOcc: '', donorAddress: '', donorAadhar: '',
-    // Donee Details [cite: 3, 4]
     doneeName: '', doneeRelation: 'S/O', doneeFather: '', doneeAge: '', doneeOcc: '', doneeAddress: '', doneeAadhar: '',
-    // Relationship 
     relationship: '', 
-    // Property Schedule [cite: 5]
     plotNo: '', surveyNo: '', areaSqYds: '', areaSqMtrs: '', situation: '',
-    // Link Document 
     docNo: '', docYear: '', sroOffice: '',
-    // Boundaries
     north: '', south: '', east: '', west: '',
-    // Market Value Statement
     valPerSqYd: '', totalValue: ''
   });
 
@@ -30,7 +27,6 @@ export default function GiftPlotForm() {
   };
 
   const handleGenerate = () => {
-    // Save data for the final word-for-word draft
     localStorage.setItem('giftPlotData', JSON.stringify(formData));
     router.push('/gift-plot-draft');
   };
@@ -39,19 +35,28 @@ export default function GiftPlotForm() {
     <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9', padding: '40px 20px' }}>
       <div style={formCardStyle}>
         
-        {/* BACK BUTTON TO SELECTION */}
-        <button onClick={() => router.push('/plot-details')} style={backBtnStyle}>
-          ← Back to Selection
-        </button>
+        {/* Header with Switcher */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+          <button onClick={() => router.push('/plot-details')} style={backBtnStyle}>
+            ← {t.backToSelection || "Back to Selection"}
+          </button>
+          <LanguageSwitcher />
+        </div>
 
-        <h1 style={titleStyle}>Gift Deed (Plot) - Details Form</h1>
-        <p style={subtitleStyle}>Please fill in every blank required for the Gift Deed.</p>
+        <h1 style={titleStyle}>
+          {lang === 'te' ? 'బహుమతి పత్రం (ప్లాట్) - వివరాల ఫారమ్' : lang === 'hi' ? 'उपहार विलेख (प्लॉट) - विवरण फॉर्म' : 'Gift Deed (Plot) - Details Form'}
+        </h1>
+        <p style={subtitleStyle}>
+          {lang === 'te' ? 'బహుమతి పత్రం కోసం అవసరమైన ప్రతి ఖాళీని దయచేసి నింపండి.' : lang === 'hi' ? 'कृपया उपहार विलेख के लिए आवश्यक प्रत्येक रिक्त स्थान को भरें।' : 'Please fill in every blank required for the Gift Deed.'}
+        </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
           
           {/* 1. EXECUTION DATE & RELATIONSHIP */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>1. Execution Date & Relation</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '1. అమలు తేదీ మరియు సంబంధం' : lang === 'hi' ? '1. निष्पादन तिथि और संबंध' : '1. Execution Date & Relation'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="execDay" placeholder="Day (e.g. 23rd)" style={inputStyle} onChange={handleChange} />
               <input name="execMonth" placeholder="Month" style={inputStyle} onChange={handleChange} />
@@ -60,9 +65,11 @@ export default function GiftPlotForm() {
             <input name="relationship" placeholder="Donee is Donor's (e.g. SON, DAUGHTER)" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 2. DONOR DETAILS [cite: 1, 2] */}
+          {/* 2. DONOR DETAILS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>2. Donor (First Party)</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '2. దాత (మొదటి పక్షం)' : lang === 'hi' ? '2. दाता (प्रथम पक्ष)' : '2. Donor (First Party)'}
+            </h2>
             <input name="donorName" placeholder="Donor Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
               <select name="donorRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
@@ -78,9 +85,11 @@ export default function GiftPlotForm() {
             <input name="donorAadhar" placeholder="Aadhar Number" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 3. DONEE DETAILS [cite: 3, 4] */}
+          {/* 3. DONEE DETAILS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>3. Donee (Second Party)</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '3. గ్రహీత (రెండవ పక్షం)' : lang === 'hi' ? '3. प्राप्तकर्ता (द्वितीय पक्ष)' : '3. Donee (Second Party)'}
+            </h2>
             <input name="doneeName" placeholder="Donee Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
               <select name="doneeRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
@@ -96,9 +105,11 @@ export default function GiftPlotForm() {
             <input name="doneeAadhar" placeholder="Aadhar Number" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 4. PROPERTY SCHEDULE & BOUNDARIES [cite: 5] */}
+          {/* 4. PROPERTY SCHEDULE & BOUNDARIES */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>4. Property Schedule & Boundaries</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '4. ఆస్తి షెడ్యూల్ మరియు సరిహద్దులు' : lang === 'hi' ? '4. संपत्ति अनुसूची और सीमाएं' : '4. Property Schedule & Boundaries'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="plotNo" placeholder="Plot No." style={inputStyle} onChange={handleChange} />
               <input name="surveyNo" placeholder="Sy. No." style={inputStyle} onChange={handleChange} />
@@ -118,7 +129,9 @@ export default function GiftPlotForm() {
 
           {/* 5. LINK DOCUMENT & VALUE  */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>5. Link Doc & Market Value</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '5. లింక్ డాక్యుమెంట్ మరియు మార్కెట్ విలువ' : lang === 'hi' ? '5. लिंक दस्तावेज़ और बाजार मूल्य' : '5. Link Doc & Market Value'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="docNo" placeholder="Link Doc No." style={inputStyle} onChange={handleChange} />
               <input name="docYear" placeholder="Year" style={inputStyle} onChange={handleChange} />
@@ -133,14 +146,14 @@ export default function GiftPlotForm() {
         </div>
 
         <button onClick={handleGenerate} style={submitBtnStyle}>
-          Generate Final Gift Deed Draft →
+          {lang === 'te' ? 'బహుమతి పత్రం డ్రాఫ్ట్‌ను రూపొందించండి →' : lang === 'hi' ? 'उपहार विलेख ड्राफ्ट तैयार करें →' : 'Generate Final Gift Deed Draft →'}
         </button>
       </div>
     </div>
   );
 }
 
-// STYLES
+// STYLES MAINTAINED EXACTLY
 const formCardStyle = { maxWidth: '1100px', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '25px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' };
 const titleStyle = { textAlign: 'center' as const, fontWeight: '900', fontSize: '26px', color: '#1e293b', marginBottom: '8px' };
 const subtitleStyle = { textAlign: 'center' as const, color: '#64748b', marginBottom: '40px' };

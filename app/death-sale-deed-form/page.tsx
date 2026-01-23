@@ -1,9 +1,14 @@
 "use client";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+// 1. IMPORT LANGUAGE LOGIC
+import { useLanguage } from '../context/LanguageContext';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 export default function DeathSaleDeedForm() {
   const router = useRouter();
+  // 2. INITIALIZE HOOKS
+  const { t, lang } = useLanguage();
   
   const [formData, setFormData] = useState({
     // 1. EXECUTION DATE & PLACE
@@ -50,18 +55,29 @@ export default function DeathSaleDeedForm() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9', padding: '40px 20px' }}>
       <div style={formCardStyle}>
-        <button onClick={() => router.push('/death-sale-deed-preview')} style={backBtnStyle}>
-          ← Back to Preview
-        </button>
+        
+        {/* Header with Switcher */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+          <button onClick={() => router.push('/death-sale-deed-preview')} style={backBtnStyle}>
+            ← {t.backToSelection || "Back to Preview"}
+          </button>
+          <LanguageSwitcher />
+        </div>
 
-        <h1 style={titleStyle}>Death Sale Deed (Plot) - Complete Form</h1>
-        <p style={subtitleStyle}>Fill every blank to ensure a word-for-word legal draft.</p>
+        <h1 style={titleStyle}>
+          {lang === 'te' ? 'మరణ విక్రయ పత్రం (ప్లాట్) - ఫారమ్' : lang === 'hi' ? 'मृत्यु बिक्री विलेख (प्लॉट) - फॉर्म' : 'Death Sale Deed (Plot) - Complete Form'}
+        </h1>
+        <p style={subtitleStyle}>
+          {lang === 'te' ? 'చట్టపరమైన డ్రాఫ్ట్ కోసం ప్రతి ఖాళీని నింపండి.' : lang === 'hi' ? 'कानूनी मसौदे के लिए हर खाली जगह भरें।' : 'Fill every blank to ensure a word-for-word legal draft.'}
+        </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '25px' }}>
           
           {/* SECTION 1: EXECUTION */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>1. Execution Details</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '1. అమలు వివరాలు' : lang === 'hi' ? '1. निष्पादन विवरण' : '1. Execution Details'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="execDay" placeholder="Day (e.g. 7th)" style={inputStyle} onChange={handleChange} />
               <input name="execMonth" placeholder="Month" style={inputStyle} onChange={handleChange} />
@@ -72,7 +88,9 @@ export default function DeathSaleDeedForm() {
 
           {/* SECTION 2: VENDOR (HEIR) */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>2. Vendor (Seller/Heir) [cite: 34]</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '2. విక్రేత (వారసుడు)' : lang === 'hi' ? '2. विक्रेता (वारिस)' : '2. Vendor (Seller/Heir)'}
+            </h2>
             <input name="vendorName" placeholder="Vendor Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
               <select name="vendorRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
@@ -90,7 +108,9 @@ export default function DeathSaleDeedForm() {
 
           {/* SECTION 3: DECEASED OWNER INFO */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>3. Deceased & Certificates </h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '3. మరణించినవారు & ధృవీకరణ పత్రాలు' : lang === 'hi' ? '3. मृतक और प्रमाण पत्र' : '3. Deceased & Certificates'}
+            </h2>
             <input name="deceasedName" placeholder="Late (Deceased Name)" style={inputStyle} onChange={handleChange} />
             <input name="deathState" placeholder="Govt. of (e.g. Telangana)" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
@@ -106,7 +126,9 @@ export default function DeathSaleDeedForm() {
 
           {/* SECTION 4: VENDEE (BUYER) */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>4. Vendee (Buyer) [cite: 36]</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '4. కొనుగోలుదారు' : lang === 'hi' ? '4. खरीदार' : '4. Vendee (Buyer)'}
+            </h2>
             <input name="vendeeName" placeholder="Buyer Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
               <select name="vendeeRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
@@ -120,7 +142,9 @@ export default function DeathSaleDeedForm() {
 
           {/* SECTION 5: PROPERTY SCHEDULE */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>5. Property & Boundaries [cite: 56-57]</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '5. ఆస్తి షెడ్యూల్' : lang === 'hi' ? '5. संपत्ति अनुसूची' : '5. Property & Boundaries'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="plotNo" placeholder="Plot No." style={inputStyle} onChange={handleChange} />
               <input name="surveyNo" placeholder="Sy. No." style={inputStyle} onChange={handleChange} />
@@ -140,7 +164,9 @@ export default function DeathSaleDeedForm() {
 
           {/* SECTION 6: VALUE & RECEIPT */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>6. Market Value & Consideration [cite: 58-60]</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '6. మార్కెట్ విలువ & చెల్లింపు' : lang === 'hi' ? '6. बाजार मूल्य और भुगतान' : '6. Market Value & Consideration'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="totalConsideration" placeholder="Sale Consideration (Rs)" style={inputStyle} onChange={handleChange} />
               <input name="valPerSqYd" placeholder="Rate per Sq.Yd" style={inputStyle} onChange={handleChange} />
@@ -153,7 +179,7 @@ export default function DeathSaleDeedForm() {
         </div>
 
         <button onClick={handleGenerate} style={submitBtnStyle}>
-          Generate Final Word-for-Word Draft →
+          {lang === 'te' ? 'డ్రాఫ్ట్ రూపొందించండి →' : lang === 'hi' ? 'मसौदा तैयार करें →' : 'Generate Final Word-for-Word Draft →'}
         </button>
       </div>
     </div>
