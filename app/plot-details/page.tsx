@@ -8,7 +8,7 @@ export default function PlotDocumentsPage() {
     { title: "Plot Booking Form", desc: "Document used to initiate the purchase and reservation of a specific plot." },
     { title: "Plot Allotment Letter", desc: "Official letter issued by an authority or developer confirming plot allotment." },
     { title: "Gift Deed for Plot", desc: "Legal instrument for gifting a plot of land to a family member or trust." },
-    { title: "Plot Lease Agreement", desc: "Contract for long-term or short-term leasing of a residential or commercial plot." },
+    { title: "Agreement of Sale Plot", desc: "Contract for long-term or short-term leasing of a residential or commercial plot." },
     { title: "Plot Possession Letter", desc: "Document signed when the physical possession of the plot is handed over." }
   ];
 
