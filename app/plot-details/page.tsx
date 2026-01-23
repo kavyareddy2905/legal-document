@@ -48,8 +48,8 @@ export default function PlotDetailsPage() {
       }}>
         
         {/* BACK BUTTON */}
-        <Link href="/welcome" style={{ position: 'absolute', top: '40px', left: '40px' }}>
-          <img src="https://cdn-icons-png.flaticon.com/512/271/271228.png" alt="back" style={{ width: '22px', opacity: '0.7', cursor: 'pointer' }} />
+        <Link href="/explore" style={{ position: 'absolute', top: '40px', left: '40px' }}>
+        <img src="https://cdn-icons-png.flaticon.com/512/271/271228.png" alt="back" style={{ width: '22px', opacity: '0.7', cursor: 'pointer' }} />
         </Link>
 
         <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#1e293b', textAlign: 'center', marginBottom: '10px' }}>
