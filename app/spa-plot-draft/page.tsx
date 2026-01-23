@@ -41,13 +41,10 @@ export default function SPAPlotDraft() {
       <div style={docSheet}>
         <h1 style={headerStyle}>SPECIAL POWER OF ATTORNEY</h1>
         
-        <div style={legalBody}>
-          <p>
-            Know all men by these presents that I, <strong>{data.execName}</strong> {data.execRelation} <strong>{data.execFather}</strong>, 
-            AGED <strong>{data.execAge}</strong> YEARS, OCCUPATION: <strong>{data.execOcc}</strong>, 
-            R/O H.NO.<strong>{data.execAddress}</strong>. AADHAR NO.<strong>{data.execAadhar}</strong>. 
-            PRESENTLY RESIDING AT <strong>{data.execPresentAddress}</strong>.
-          </p>
+        <div style={{ lineHeight: '1.8', textAlign: 'justify', fontSize: '14px' }}>
+          <p>THIS DEED OF PARTITION is made and executed on this the **{data.execDay || "____"}** day of **{data.execMonth || "__________"}**, 2025 at **{data.execPlace || "_________"}** by and between:- [cite: 19]</p>
+          
+          <p>1. **{data.p1Name}** {data.p1RelType} **{data.p1RelName}**, AGED **{data.p1Age}** YEARS, OCCUPATION: **{data.p1Occ}**, R/O **{data.p1Add}**. AADHAR NO.**{data.p1Aadhar}**. (hereinafter called as the **FIRST PARTY**) [cite: 19, 20]</p>
           
           <p>
             Do hereby nominate, constitute and appoint: <strong>{data.attName}</strong> {data.attRelation} <strong>{data.attFather}</strong>, 

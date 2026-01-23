@@ -26,7 +26,7 @@ export default function FinalDraftPage() {
       <div id="printable-deed" style={{ 
         backgroundColor: 'white', padding: '80px', boxShadow: '0 0 20px rgba(0,0,0,0.1)', 
         maxWidth: '900px', margin: '0 auto', fontFamily: 'serif', lineHeight: '2.0', 
-        fontSize: '14px', textAlign: 'justify' 
+        fontSize: '25px', textAlign: 'justify' 
       }}>
         
         <p style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '18px' }}>SALE DEED</p>
