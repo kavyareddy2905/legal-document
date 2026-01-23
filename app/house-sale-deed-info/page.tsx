@@ -1,18 +1,16 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-// 1. IMPORT TRANSLATION & VOICE LOGIC
+// 1. IMPORT TRANSLATION LOGIC (TTS REMOVED)
 import { useLanguage } from '../context/LanguageContext';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 import { translateText } from '../utils/translator';
-import { Volume2 } from 'lucide-react';
 
 export default function HouseSaleDeedInfo() {
   const router = useRouter();
   // 2. INITIALIZE HOOKS
   const { t, lang } = useLanguage();
   const [translatedBody, setTranslatedBody] = useState("");
-  const [isSpeaking, setIsSpeaking] = useState(false);
 
   // 3. FULL ENGLISH CONTENT (PRESERVED)
   const englishBody = `
@@ -55,21 +53,6 @@ export default function HouseSaleDeedInfo() {
     handleAutoTranslation();
   }, [lang]);
 
-  // 5. TEXT TO SPEECH LOGIC
-  const handleListen = () => {
-    const synth = window.speechSynthesis;
-    if (isSpeaking) {
-      synth.cancel();
-      setIsSpeaking(false);
-      return;
-    }
-    const utterance = new SpeechSynthesisUtterance(translatedBody);
-    utterance.lang = lang === 'hi' ? 'hi-IN' : lang === 'te' ? 'te-IN' : 'en-US';
-    utterance.onend = () => setIsSpeaking(false);
-    setIsSpeaking(true);
-    synth.speak(utterance);
-  };
-
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', padding: '20px', position: 'relative' }}>
       <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '40px', borderRadius: '24px', width: '95%', maxWidth: '1100px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)', position: 'relative', zIndex: 1 }}>
@@ -80,12 +63,7 @@ export default function HouseSaleDeedInfo() {
           </button>
 
           <div style={{ display: 'flex', gap: '15px', alignItems: 'center' }}>
-            <button 
-              onClick={handleListen}
-              style={{ padding: '10px 20px', backgroundColor: isSpeaking ? '#ef4444' : '#white', border: '1px solid #e2e8f0', borderRadius: '8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px', fontWeight: 'bold', color: isSpeaking ? 'white' : '#475569' }}
-            >
-              <Volume2 size={18} /> {isSpeaking ? "STOP" : (t.readAloud || "Listen (TTS)")}
-            </button>
+            {/* LISTEN BUTTON REMOVED */}
             <LanguageSwitcher />
           </div>
         </div>
