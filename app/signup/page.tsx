@@ -1,13 +1,22 @@
 "use client";
-import React from 'react';
+import React, { useState } from 'react'; // Added useState for capturing input
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 
 export default function SignupPage() {
   const router = useRouter();
 
+  // --- LOGIC ADDED: State to capture the name ---
+  const [fullName, setFullName] = useState("");
+
   const handleSignup = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // --- LOGIC ADDED: Save the name so the Welcome Page can find it ---
+    if (fullName) {
+      localStorage.setItem('userFullName', fullName);
+    }
+
     // Redirect to the login page after "signing up"
     router.push('/login');
   };
@@ -29,7 +38,15 @@ export default function SignupPage() {
         <form onSubmit={handleSignup} style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
           <div>
             <label style={{ display: 'block', fontSize: '14px', marginBottom: '8px', color: '#333', fontWeight: '500' }}>Full Name</label>
-            <input type="text" placeholder="Enter your name" required style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd', outline: 'none', fontSize: '15px' }} />
+            {/* --- LOGIC ADDED: value and onChange to capture name --- */}
+            <input 
+              type="text" 
+              placeholder="Enter your name" 
+              value={fullName}
+              onChange={(e) => setFullName(e.target.value)}
+              required 
+              style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #ddd', outline: 'none', fontSize: '15px' }} 
+            />
           </div>
 
           <div>

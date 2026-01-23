@@ -6,6 +6,25 @@ export default function FinalDraftPage() {
   const router = useRouter();
   const [data, setData] = useState<any>(null);
 
+  // 🔊 ADDED: Speech State and Controller
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  const toggleSpeech = () => {
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+    } else {
+      const text = document.getElementById('printable-deed')?.innerText;
+      if (text) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.9; // Professional slow pace
+        utterance.onend = () => setIsSpeaking(false);
+        window.speechSynthesis.speak(utterance);
+        setIsSpeaking(true);
+      }
+    }
+  };
+
   useEffect(() => {
     // Retrieves all user-filled data from the form page
     const saved = localStorage.getItem('houseDeedData');
@@ -19,7 +38,24 @@ export default function FinalDraftPage() {
       {/* Action Header */}
       <div style={{ maxWidth: '900px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
         <button onClick={() => router.push('/house-sale-deed-form')} style={navBtn}>← Back to Form</button>
-        <button onClick={() => window.print()} style={{ ...navBtn, backgroundColor: '#3b82f6', color: 'white' }}>🖨️ Print Document</button>
+        
+        {/* 🔊 ADDED: Listen to Draft Button */}
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <button 
+            onClick={toggleSpeech}
+            style={{ 
+              ...navBtn, 
+              backgroundColor: isSpeaking ? '#ef4444' : '#8b5cf6', 
+              color: 'white',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '8px'
+            }}
+          >
+            {isSpeaking ? '⏹ Stop Reading' : '🔊 Listen to Draft'}
+          </button>
+          <button onClick={() => window.print()} style={{ ...navBtn, backgroundColor: '#3b82f6', color: 'white' }}>🖨️ Print Document</button>
+        </div>
       </div>
 
       {/* --- PRINTABLE LEGAL DOCUMENT --- */}
@@ -31,7 +67,7 @@ export default function FinalDraftPage() {
         
         <p style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '18px' }}>SALE DEED</p>
         
-        {/* PAGE 1 CONTENT [cite: 1, 2, 3] */}
+        {/* PAGE 1 CONTENT */}
         <p>
           THIS SALE DEED is made and executed on this <strong>{data.execDay || "___"}</strong> day of <strong>{data.execMonth || "_______"}</strong>, <strong>{data.execYear || "2026"}</strong> by:- 
           Mr/Mrs <strong>{data.vName || "________________"}</strong> S/O or D/O or W/O <strong>{data.vRelationName || "________________"}</strong>, 
@@ -47,7 +83,7 @@ export default function FinalDraftPage() {
           AADHAR NO.<strong>{data.pAadhar || "________________"}</strong>.
         </p>
 
-        {/* PAGE 2 CONTENT [cite: 4, 5, 6, 7] */}
+        {/* PAGE 2 CONTENT */}
         <p>
           (Hereinafter called the VENDEE) of the Second part. <strong>Contd..2-2</strong> The terms The Vendor and Vendee herein used shall wherever the context so admits mean and include their executors, successors, legal representatives, administrators and assignees etc., as the parties themselves.
         </p>
@@ -66,7 +102,7 @@ export default function FinalDraftPage() {
           The Property stands in municipal records on the name of VENDOR.
         </p>
 
-        {/* PAGE 3 CONTENT [cite: 8, 11, 13] */}
+        {/* PAGE 3 CONTENT */}
         <p>
           AND WHEREAS the Vendor has offered to sell the above said Schedule mentioned property, free from all encumbrances, for a total consideration of 
           Rs.<strong>{data.price || "__________"}</strong>/- (Rupees. <strong>{data.priceWords || "___________________________________________"}</strong> ONLY) the receipt of which the Vendor hereby admits and acknowledges the same.
@@ -81,7 +117,7 @@ export default function FinalDraftPage() {
           The VENDOR has already given vacant, physical possession of the said house to the VENDEE. The VENDOR has paid all taxes etc., payable on the said property up to date.
         </p>
 
-        {/* PAGE 4: SCHEDULE & ANNEXURE [cite: 19, 20, 21, 22] */}
+        {/* PAGE 4: SCHEDULE & ANNEXURE */}
         <p style={{ fontWeight: 'bold', marginTop: '40px' }}>SCHEDULE OF THE PROPERTY</p>
         <p>
           All That The House bearing No.<strong>{data.hNo || "__________"}</strong>, Assessment No. <strong>{data.assessNo || "__________"}</strong>, 

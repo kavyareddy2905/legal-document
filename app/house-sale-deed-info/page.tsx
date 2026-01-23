@@ -1,10 +1,29 @@
 "use client";
-import React from 'react';
+import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 
 // THE DEFAULT EXPORT IS REQUIRED TO FIX THE ERROR
 export default function HouseSaleDeedInfo() {
   const router = useRouter();
+
+  // 🔊 ADDED: Speech State and Controller
+  const [isSpeaking, setIsSpeaking] = useState(false);
+
+  const toggleSpeech = () => {
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+    } else {
+      const text = document.getElementById('legal-content')?.innerText;
+      if (text) {
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.9; // Slower for legal clarity
+        utterance.onend = () => setIsSpeaking(false);
+        window.speechSynthesis.speak(utterance);
+        setIsSpeaking(true);
+      }
+    }
+  };
 
   const buttonStyle = { 
     width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', 
@@ -35,25 +54,46 @@ export default function HouseSaleDeedInfo() {
         zIndex: 1
       }}>
         
-        {/* Navigation Header - FIXED: Back button now goes to house-details */}
+        {/* Navigation Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
-          <button 
-            onClick={() => router.push('/house-details')} 
-            style={{ 
-              padding: '10px 20px', 
-              backgroundColor: '#f1f5f9', 
-              color: '#475569', 
-              border: 'none', 
-              borderRadius: '8px', 
-              cursor: 'pointer', 
-              fontWeight: '600',
-              display: 'flex',
-              alignItems: 'center',
-              gap: '8px'
-            }}
-          >
-            ← Back to Selection
-          </button>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <button 
+              onClick={() => router.push('/house-details')} 
+              style={{ 
+                padding: '10px 20px', 
+                backgroundColor: '#f1f5f9', 
+                color: '#475569', 
+                border: 'none', 
+                borderRadius: '8px', 
+                cursor: 'pointer', 
+                fontWeight: '600',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}
+            >
+              ← Back to Selection
+            </button>
+
+            {/* 🔊 ADDED: Listen to Document Button */}
+            <button 
+              onClick={toggleSpeech}
+              style={{ 
+                padding: '10px 20px', 
+                backgroundColor: isSpeaking ? '#ef4444' : '#8b5cf6', 
+                color: 'white', 
+                border: 'none', 
+                borderRadius: '8px', 
+                cursor: 'pointer', 
+                fontWeight: '600',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '8px'
+              }}
+            >
+              {isSpeaking ? '⏹ Stop Reading' : '🔊 Listen to Document'}
+            </button>
+          </div>
 
           <button style={{ padding: '8px 16px', borderRadius: '8px', border: '1px solid #e2e8f0', background: 'white', cursor: 'pointer' }}>
             🌐 English ▾
@@ -64,20 +104,23 @@ export default function HouseSaleDeedInfo() {
           SALE DEED (HOUSE) - PREVIEW
         </h1>
 
-        {/* Scrollable Document Area with FULL TEXT */}
-        <div style={{ 
-          backgroundColor: 'white', 
-          border: '1px solid #e2e8f0', 
-          padding: '60px', 
-          height: '600px', 
-          overflowY: 'auto', 
-          borderRadius: '12px',
-          lineHeight: '2.0',
-          color: '#334155',
-          fontSize: '14px',
-          textAlign: 'justify',
-          fontFamily: 'serif'
-        }}>
+        {/* Scrollable Document Area with id="legal-content" ADDED */}
+        <div 
+          id="legal-content" 
+          style={{ 
+            backgroundColor: 'white', 
+            border: '1px solid #e2e8f0', 
+            padding: '60px', 
+            height: '600px', 
+            overflowY: 'auto', 
+            borderRadius: '12px',
+            lineHeight: '2.0',
+            color: '#334155',
+            fontSize: '14px',
+            textAlign: 'justify',
+            fontFamily: 'serif'
+          }}
+        >
           <div style={{ maxWidth: '850px', margin: '0 auto' }}>
             <p style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '18px' }}>SALE DEED</p>
             
