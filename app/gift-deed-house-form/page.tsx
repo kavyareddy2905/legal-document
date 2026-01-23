@@ -1,9 +1,15 @@
 "use client";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+// 1. IMPORT LANGUAGE LOGIC
+import { useLanguage } from '../context/LanguageContext';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 export default function GiftDeedHouseForm() {
   const router = useRouter();
+  // 2. INITIALIZE HOOKS
+  const { t, lang } = useLanguage();
+
   const [formData, setFormData] = useState({
     day: '', month: '', year: '', place: '',
     donorName: '', donorRelation: 'S/O', donorFather: '', donorAge: '', donorOcc: '', donorAadhar: '', donorAddress: '',
@@ -25,13 +31,25 @@ export default function GiftDeedHouseForm() {
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', padding: '40px 20px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '30px', boxShadow: '0 20px 50px rgba(0,0,0,0.05)' }}>
-        <button onClick={() => router.back()} style={{ padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', marginBottom: '20px' }}>← Back</button>
-        <h1 style={{ textAlign: 'center', fontWeight: '800', fontSize: '28px', color: '#1e293b', marginBottom: '40px' }}>Gift Deed (House) All Blanks</h1>
+        
+        {/* Header with Switcher */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+          <button onClick={() => router.back()} style={{ padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white' }}>
+            ← {t.backToSelection || "Back"}
+          </button>
+          <LanguageSwitcher />
+        </div>
+
+        <h1 style={{ textAlign: 'center', fontWeight: '800', fontSize: '28px', color: '#1e293b', marginBottom: '40px' }}>
+          {lang === 'te' ? 'బహుమతి పత్రం (ఇల్లు) వివరాలు' : lang === 'hi' ? 'उपहार विलेख (घर) विवरण' : 'Gift Deed (House) All Blanks'}
+        </h1>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
           {/* SECTION 1: EXECUTION */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>1. Execution Details</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '1. అమలు వివరాలు' : lang === 'hi' ? '1. निष्पादन विवरण' : '1. Execution Details'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input name="day" placeholder="Day (e.g. 23rd)" style={inputStyle} onChange={handleChange} />
               <input name="month" placeholder="Month" style={inputStyle} onChange={handleChange} />
@@ -42,7 +60,9 @@ export default function GiftDeedHouseForm() {
 
           {/* SECTION 2: DONOR */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>2. Donor Details</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '2. దాత వివరాలు' : lang === 'hi' ? '2. दाता विवरण' : '2. Donor Details'}
+            </h2>
             <input name="donorName" placeholder="Donor Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
               <select name="donorRelation" style={{...inputStyle, width: '100px'}} onChange={handleChange}>
@@ -60,7 +80,9 @@ export default function GiftDeedHouseForm() {
 
           {/* SECTION 3: DONEE */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>3. Donee Details</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '3. గ్రహీత వివరాలు' : lang === 'hi' ? '3. प्राप्तकर्ता विवरण' : '3. Donee Details'}
+            </h2>
             <input name="doneeName" placeholder="Donee Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
               <select name="doneeRelation" style={{...inputStyle, width: '100px'}} onChange={handleChange}>
@@ -79,7 +101,9 @@ export default function GiftDeedHouseForm() {
 
           {/* SECTION 4: PROPERTY */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>4. House Property Schedule</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '4. ఇంటి ఆస్తి షెడ్యూల్' : lang === 'hi' ? '4. घर संपत्ति अनुसूची' : '4. House Property Schedule'}
+            </h2>
             <input name="houseNo" placeholder="House Bearing No." style={inputStyle} onChange={handleChange} />
             <input name="consistingOf" placeholder="Consisting of (e.g. Ground Floor)" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
@@ -99,7 +123,9 @@ export default function GiftDeedHouseForm() {
           </section>
           
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>5. Boundaries</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '5. సరిహద్దులు' : lang === 'hi' ? '5. सीमाएं' : '5. Boundaries'}
+            </h2>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
                 <input name="north" placeholder="North" style={inputStyle} onChange={handleChange} />
                 <input name="south" placeholder="South" style={inputStyle} onChange={handleChange} />
@@ -109,7 +135,9 @@ export default function GiftDeedHouseForm() {
           </section>
         </div>
 
-        <button onClick={handleGenerateDraft} style={submitBtnStyle}>Generate Full Gift Deed Draft →</button>
+        <button onClick={handleGenerateDraft} style={submitBtnStyle}>
+          {lang === 'te' ? 'డ్రాఫ్ట్‌ను రూపొందించండి →' : lang === 'hi' ? 'मसौदा तैयार करें →' : 'Generate Full Gift Deed Draft →'}
+        </button>
       </div>
     </div>
   );

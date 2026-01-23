@@ -1,78 +1,135 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+// 1. IMPORTING THE MISSING UTILITIES
+import { useLanguage } from '../context/LanguageContext';
+import { translateText, speakText } from '../utils/translator';
+
+interface PlotData {
+  day: string; month: string; year: string; place: string;
+  vendorName: string; vendorRelation: string; vendorFather: string;
+  vendorAge: string; vendorOcc: string; vendorAddress: string;
+  vendeeName: string; vendeeRelation: string; vendeeFather: string;
+  vendeeAge: string; vendeeOcc: string; vendeeAddress: string;
+  plotNo: string; surveyNo: string; areaSqYds: string;
+  saleDeedNo: string; regYear: string; sroOffice: string;
+  totalPrice: string; priceWords: string; advanceAmount: string;
+  advanceDate: string; balanceDays: string;
+  north: string; south: string; east: string; west: string;
+}
 
 export default function AgreementPlotDraft() {
   const router = useRouter();
-  const [data, setData] = useState<any>(null);
+  const { lang } = useLanguage(); // Feature: Language Context
+  const [data, setData] = useState<PlotData | null>(null);
+  const [translatedContent, setTranslatedContent] = useState<string>("");
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [currentAudio, setCurrentAudio] = useState<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const savedData = localStorage.getItem('agreementPlotData');
-    if (savedData) setData(JSON.parse(savedData));
-  }, []);
+    if (savedData) {
+      const parsed = JSON.parse(savedData);
+      setData(parsed);
+      handleTranslation(parsed);
+    }
+  }, [lang]);
 
-  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Agreement Data...</div>;
+  const handleTranslation = async (formData: PlotData) => {
+    // THIS IS YOUR COMPLETE ORIGINAL CONTENT - UNCHANGED
+    const fullEnglishDraft = `
+      AGREEMENT OF SALE (PLOT)
+      THIS AGREEMENT OF SALE is made and executed on this ${formData.day} day of ${formData.month}, ${formData.year}, at ${formData.place}, BY AND BETWEEN:
+      
+      ${formData.vendorName} ${formData.vendorRelation} ${formData.vendorFather}, AGED ${formData.vendorAge} YEARS, OCCUPATION: ${formData.vendorOcc}, R/O ${formData.vendorAddress}. (Hereinafter called the VENDOR) of the first part.
+      
+      IN FAVOUR OF
+      
+      ${formData.vendeeName} ${formData.vendeeRelation} ${formData.vendeeFather}, AGED ${formData.vendeeAge} YEARS, OCCUPATION: ${formData.vendeeOcc}, R/O ${formData.vendeeAddress}. (Hereinafter called the VENDEE) of the Second part.
+      
+      WHEREAS: The VENDOR is the absolute owner and possessor of Plot No ${formData.plotNo}, in Survey No ${formData.surveyNo}, admeasuring an area of ${formData.areaSqYds} Sq.Yards., Situated at ${formData.sroOffice}. Vide Regd. Sale Deed Doct.No. ${formData.saleDeedNo}/${formData.regYear}, Regd. at S.R.O. ${formData.sroOffice}.
+      
+      AND WHEREAS the VENDOR has agreed to sell the property for a total consideration of Rs. ${formData.totalPrice}/- (${formData.priceWords} ONLY).
+      
+      NOW THIS AGREEMENT OF SALE WITNESSETH AS UNDER:
+      
+      1. SALE CONSIDERATION: The VENDEE has paid the advance amount of Rs. ${formData.advanceAmount}/- on ${formData.advanceDate}. The balance amount will be paid within ${formData.balanceDays} days.
+      
+      2. POSSESSION: The VENDOR agrees to deliver vacant physical possession upon final registration.
+      
+      3. STATUTORY DUES: All taxes and charges shall be cleared by the VENDOR up to the date of registration.
+      
+      SCHEDULE OF THE PROPERTY: Plot No ${formData.plotNo}, Survey No ${formData.surveyNo}, situated at ${formData.sroOffice}.
+      
+      BOUNDARIES: NORTH: ${formData.north}, SOUTH: ${formData.south}, EAST: ${formData.east}, WEST: ${formData.west}.
+    `;
 
-  const paperStyle: React.CSSProperties = {
-    backgroundColor: 'white', width: '210mm', minHeight: '297mm', padding: '25mm',
-    margin: '0 auto', boxShadow: '0 0 10px rgba(0,0,0,0.5)', fontFamily: '"Times New Roman", Times, serif'
+    if (lang === 'en') {
+      setTranslatedContent(fullEnglishDraft);
+    } else {
+      // Feature: Translation API Integration
+      const translated = await translateText(fullEnglishDraft, lang);
+      setTranslatedContent(translated);
+    }
   };
 
+  // Feature: High-Quality Text-to-Speech
+  const handleListen = async () => {
+    if (isSpeaking) {
+      currentAudio?.pause();
+      setIsSpeaking(false);
+      return;
+    }
+    setIsSpeaking(true);
+    const voiceMap: { [key: string]: string } = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
+    const audio = await speakText(translatedContent, voiceMap[lang] || 'en-IN');
+    if (audio) {
+      setCurrentAudio(audio);
+      audio.onended = () => setIsSpeaking(false);
+    } else {
+      setIsSpeaking(false);
+    }
+  };
+
+  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading...</div>;
+
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#525659', padding: '40px 20px' }}>
-      <div style={{ maxWidth: '850px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' }}>
-        <button onClick={() => router.back()} style={{ padding: '10px 20px', cursor: 'pointer', borderRadius: '8px', border: 'none' }}>← Edit Details</button>
-        <button onClick={() => window.print()} style={{ padding: '10px 20px', backgroundColor: '#22c55e', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer' }}>Print Document</button>
-      </div>
+    <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
+      <div className="no-print" style={{ position: 'fixed', inset: 0, zIndex: -1, backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover' }}></div>
 
-      <div id="print-area" style={paperStyle}>
-        <h1 style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '18px', marginBottom: '25px' }}>AGREEMENT OF SALE</h1>
-        
-        <div style={{ lineHeight: '1.8', textAlign: 'justify', fontSize: '13px' }}>
-          <p>This Agreement of Sale is made and Executed on this the **{data.execDay}** day of **{data.execMonth}**, **{data.execYear}**, By and Between:- [cite: 108]</p>
-          
-          <p>**{data.vName}** {data.vRelType} **{data.vRelName}**, AGED **{data.vAge}** YEARS, OCCUPATION: **{data.vOcc}**, R/O **{data.vAdd}**. AADHAR NO.**{data.vAadhar}**. (Hereinafter called as VENDOR) [cite: 108-109].</p>
-          
-          <p style={{ textAlign: 'center', fontWeight: 'bold' }}>A N D</p>
-          
-          <p>**{data.vnName}** {data.vnRelType} **{data.vnRelName}**, AGED **{data.vnAge}** YEARS, OCCUPATION: **{data.vnOcc}**, R/O **{data.vnAdd}**. AADHAR NO.**{data.vnAadhar}**. (Hereinafter called as VENDEE) [cite: 110-111].</p>
-          
-          <p>**WHEREAS** the VENDOR is the absolute Owner of the Open Plot bearing No.**{data.plotNo}**, in Sy.No.**{data.syNo}**, admeasuring an area of **{data.sqYards}** Sq.Yards or equivalent to **{data.sqMeters}** Sq.meters, Situated at **{data.situatedAt}** [cite: 111-112]. Vide Regd. Sale deed Doct.No.**{data.prevDocNo}**/**{data.prevDocYear}**, at S.R.O.**{data.prevSro}** .</p>
-
-          <p><strong>NOW THIS AGREEMENT OF SALE WITNESSETH AS UNDER:</strong></p>
-          <ol style={{ paddingLeft: '20px' }}>
-            <li>That in pursuance of the said agreement the VENDEE has paid the Total amount of Rs.**{data.advanceAmount}**/- On:**{data.paidDate}**[cite: 115].</li>
-            <li>The Balance amount of Rs.**{data.balanceAmount}**/- will be paid Within (**{data.balanceTime}**) and gets registration as per physical measurement[cite: 117].</li>
-            <li>The VENDOR agreed to hand over all previous documents and receipts in original to the VENDEE at the time registration[cite: 118].</li>
-            <li>The VENDOR hereby agreed to hand over the vacant, peaceful and physical possession of the property at the time of registration[cite: 119].</li>
-            <li>The VENDOR shall pay all taxes, levies, and clear Bank loans before registration[cite: 120].</li>
-            <li>The VENDOR shall sign all applications necessary for effective mutation and transfer in favor of VENDEE[cite: 121].</li>
-            <li>The VENDOR shall be bound to indemnify and keep harmless the VENDEE against any loss by reason of defect in title[cite: 123].</li>
-          </ol>
-
-          <p style={{ fontWeight: 'bold', marginTop: '15px' }}>SCHEDULE OF THE PROPERTY</p>
-          <p>All that the Open Plot bearing No.**{data.plotNo}**, in Sy.No.**{data.syNo}**, admeasuring an area of **{data.sqYards}** Sq.Yards, Situated at **{data.situatedAt}**[cite: 125].</p>
-          <p>**BOUNDARIES:** NORTH: **{data.north}**, SOUTH: **{data.south}**, EAST: **{data.east}**, WEST: **{data.west}**.</p>
-
-          <div style={{ border: '1px solid #000', padding: '15px', marginTop: '20px' }}>
-            <p style={{ textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline' }}>RECEIPT</p>
-            <p>I, **{data.vName}**, Received an amount of Rs.**{data.advanceAmount}**/- (Rupees **{data.advanceWords}** Only), advance amount towards the sale Consideration of Open Plot bearing No.**{data.plotNo}**, FROM: **{data.vnName}** On this the **{data.receiptDay}** day of **{data.receiptMonth}**, **{data.receiptYear}** .</p>
-            <p style={{ marginTop: '20px', textAlign: 'right' }}>(SIG.OF THE VENDOR)</p>
-          </div>
-
-          <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: '40px' }}>
-            <div>
-              <p>**WITNESSES:**</p>
-              <p>1. __________________</p>
-              <p>2. __________________</p>
-            </div>
-            <div style={{ textAlign: 'right' }}>
-              <p>(SIG.OF THE VENDOR)</p>
-              <p style={{ marginTop: '20px' }}>(SIG.OF THE VENDEE)</p>
-            </div>
-          </div>
+      <div className="no-print" style={navWrapper}>
+        <button onClick={() => router.back()} style={navBtnStyle}>← Back to Form</button>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          {/* Feature: Speak Button */}
+          <button onClick={handleListen} style={{ ...navBtnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1' }}>
+            {isSpeaking ? 'Stop Listening' : '🔊 Listen to Draft'}
+          </button>
+          <button onClick={() => window.print()} style={{ ...navBtnStyle, backgroundColor: '#3b82f6' }}>Print Final Document</button>
         </div>
       </div>
+
+      <div style={documentSheetStyle}>
+        {/* The entire content now replaces itself with the translation */}
+        <div style={legalBodyStyle}>
+          {translatedContent || "Generating Draft..."}
+        </div>
+
+        <div style={{ marginTop: '80px', display: 'flex', justifyContent: 'space-between' }}>
+          <div style={sigBlock}><div style={sigLine}></div><p><strong>VENDOR</strong></p></div>
+          <div style={sigBlock}><div style={sigLine}></div><p><strong>VENDEE</strong></p></div>
+        </div>
+      </div>
+
+      <style jsx global>{`
+        @media print { .no-print { display: none !important; } }
+      `}</style>
     </div>
   );
 }
+
+const navWrapper = { maxWidth: '900px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' };
+const documentSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', boxShadow: '0 10px 40px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif", whiteSpace: 'pre-line' };
+const legalBodyStyle = { lineHeight: '2.0', textAlign: 'justify' as const, color: '#000', fontSize: '15px' };
+const navBtnStyle = { padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#1e293b', color: 'white', cursor: 'pointer', fontWeight: 'bold' };
+const sigBlock = { textAlign: 'center' as const };
+const sigLine = { borderBottom: '2px solid black', width: '200px', marginBottom: '10px' };

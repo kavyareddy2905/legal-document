@@ -3,8 +3,6 @@ import React from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 
-
-
 export default function PlotDetailsPage() {
   const router = useRouter();
 
@@ -15,8 +13,8 @@ export default function PlotDetailsPage() {
     { title: "Partition Deed for Plot", desc: "Legal division of plot property among joint owners.", path: "/partition-plot-preview" },
     { title: "Gift Deed for Plot", desc: "Transfer plot ownership as a gift to family members.", path: "/gift-plot-preview" },
     { title: "Agreement of Sale (Plot)", desc: "Foundational contract for plot purchase terms.", path: "/agreement-plot-preview" },
-    { title: "Death Sale Deed (Plot)", desc: "Plot transfer specifically involving deceased owners.", path: "/death-sale-plot-preview" }
-
+    // PATH UPDATED TO MATCH THE PREVIEW PAGE CODE PROVIDED
+    { title: "Death Sale Deed (Plot)", desc: "Plot transfer specifically involving deceased owners.", path: "/death-sale-deed-preview" }
   ];
 
   return (
@@ -49,7 +47,7 @@ export default function PlotDetailsPage() {
         
         {/* BACK BUTTON */}
         <Link href="/explore" style={{ position: 'absolute', top: '40px', left: '40px' }}>
-        <img src="https://cdn-icons-png.flaticon.com/512/271/271228.png" alt="back" style={{ width: '22px', opacity: '0.7', cursor: 'pointer' }} />
+          <img src="https://cdn-icons-png.flaticon.com/512/271/271228.png" alt="back" style={{ width: '22px', opacity: '0.7', cursor: 'pointer' }} />
         </Link>
 
         <h1 style={{ fontSize: '32px', fontWeight: '800', color: '#1e293b', textAlign: 'center', marginBottom: '10px' }}>

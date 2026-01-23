@@ -6,9 +6,17 @@ export default function UnifiedAuthPage() {
   const router = useRouter();
   const [isLoginView, setIsLoginView] = useState(false); // Starts with Sign Up view
   const [showSuccess, setShowSuccess] = useState(false);
+  
+  // ✅ LOGIC: STATE TO CAPTURE THE NAME
+  const [fullName, setFullName] = useState("");
 
   const handleSignUp = (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // ✅ LOGIC: SAVE THE NAME TO LOCAL STORAGE
+    // This key 'userFullName' is retrieved by the Welcome Page useEffect
+    localStorage.setItem('userFullName', fullName);
+    
     setShowSuccess(true);
     setTimeout(() => {
       setShowSuccess(false);
@@ -18,6 +26,7 @@ export default function UnifiedAuthPage() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
+    // Navigates to the dashboard where the name is displayed
     router.push('/welcome');
   };
 
@@ -43,7 +52,18 @@ export default function UnifiedAuthPage() {
           <div style={panelStyle}>
             <h2 style={panelHeaderStyle}>Sign Up</h2>
             <form onSubmit={handleSignUp}>
-              <div style={inputGroup}><label style={labelStyle}>Full Name</label><input type="text" placeholder="Johnathan Doe" style={inputStyle} required /></div>
+              <div style={inputGroup}>
+                <label style={labelStyle}>Full Name</label>
+                {/* ✅ LOGIC: LINKED INPUT TO STATE */}
+                <input 
+                  type="text" 
+                  placeholder="Johnathan Doe" 
+                  style={inputStyle} 
+                  required 
+                  value={fullName}
+                  onChange={(e) => setFullName(e.target.value)}
+                />
+              </div>
               <div style={inputGroup}><label style={labelStyle}>Email Address</label><input type="email" placeholder="john@example.com" style={inputStyle} required /></div>
               <div style={inputGroup}><label style={labelStyle}>Create Password</label><input type="password" placeholder="••••••••" style={inputStyle} required /></div>
               <button type="submit" style={{...primaryBtnStyle, backgroundColor: '#3b82f6'}}>Sign Up & Join</button>
@@ -72,7 +92,7 @@ export default function UnifiedAuthPage() {
   );
 }
 
-// STYLES
+// STYLES (STRICTLY UNCHANGED)
 const authContainer = { width: '100%', maxWidth: '450px', transition: 'all 0.5s ease' };
 const brandHeader = { fontSize: '48px', fontWeight: '900', color: '#1e293b', fontFamily: "'Playfair Display', serif", letterSpacing: '-1.5px', marginBottom: '8px' };
 const panelStyle = { backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '40px', borderRadius: '30px', boxShadow: '0 20px 40px rgba(0, 0, 0, 0.1)', display: 'flex', flexDirection: 'column' as const };

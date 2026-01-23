@@ -1,9 +1,14 @@
 "use client";
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
+// 1. IMPORT LANGUAGE LOGIC
+import { useLanguage } from '../context/LanguageContext';
+import LanguageSwitcher from '../components/LanguageSwitcher';
 
 export default function AgreementOfSaleHouseForm() {
   const router = useRouter();
+  // 2. INITIALIZE HOOKS
+  const { t, lang } = useLanguage();
 
   // TRACK ALL FORM INPUTS
   const [formData, setFormData] = useState({
@@ -29,16 +34,23 @@ export default function AgreementOfSaleHouseForm() {
     <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', padding: '40px 20px' }}>
       <div style={{ maxWidth: '1100px', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '30px', boxShadow: '0 20px 50px rgba(0,0,0,0.05)' }}>
         
-        <button onClick={() => router.back()} style={backBtnStyle}>← Back</button>
+        {/* Header with Switcher */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+          <button onClick={() => router.back()} style={backBtnStyle}>← {t.backToSelection || "Back"}</button>
+          <LanguageSwitcher />
+        </div>
+
         <h1 style={{ textAlign: 'center', fontWeight: '800', fontSize: '28px', color: '#1e293b', marginBottom: '40px' }}>
-          Agreement of Sale (House) All Blanks
+          {lang === 'te' ? 'విక్రయ ఒప్పందం (ఇల్లు) వివరాలు' : lang === 'hi' ? 'बिक्री समझौता (घर) विवरण' : 'Agreement of Sale (House) All Blanks'}
         </h1>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
           
           {/* 1. EXECUTION DETAILS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>1. Execution Details (First Line)</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '1. అమలు వివరాలు' : lang === 'hi' ? '1. निष्पादन विवरण' : '1. Execution Details (First Line)'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input type="text" name="day" placeholder="Day (e.g. 23rd)" style={inputStyle} onChange={handleChange} />
               <input type="text" name="month" placeholder="Month" style={inputStyle} onChange={handleChange} />
@@ -49,7 +61,9 @@ export default function AgreementOfSaleHouseForm() {
 
           {/* 2. VENDOR DETAILS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>2. Vendor (Seller) Details</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '2. విక్రేత (అమ్మేవారు) వివరాలు' : lang === 'hi' ? '2. विक्रेता विवरण' : '2. Vendor (Seller) Details'}
+            </h2>
             <input type="text" name="vendorName" placeholder="Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
               <select name="vendorRelation" style={{...inputStyle, width: '80px'}} onChange={handleChange}>
@@ -66,7 +80,9 @@ export default function AgreementOfSaleHouseForm() {
 
           {/* 3. VENDEE DETAILS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>3. Vendee (Buyer) Details</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '3. కొనుగోలుదారు వివరాలు' : lang === 'hi' ? '3. खरीदार विवरण' : '3. Vendee (Buyer) Details'}
+            </h2>
             <input type="text" name="vendeeName" placeholder="Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
               <select name="vendeeRelation" style={{...inputStyle, width: '80px'}} onChange={handleChange}>
@@ -83,7 +99,9 @@ export default function AgreementOfSaleHouseForm() {
 
           {/* 4. THEORY PART */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>4. Title History (Whereas Clause)</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '4. టైటిల్ చరిత్ర' : lang === 'hi' ? '4. शीर्षक इतिहास' : '4. Title History (Whereas Clause)'}
+            </h2>
             <input type="text" name="houseNo" placeholder="House Bearing No." style={inputStyle} onChange={handleChange} />
             <input type="text" name="consistingOf" placeholder="Consisting of (e.g. Ground Floor)" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
@@ -95,7 +113,9 @@ export default function AgreementOfSaleHouseForm() {
 
           {/* 5. SALE CONSIDERATION */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>5. Sale Consideration (Clause 1)</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '5. అమ్మకం ధర మరియు చెల్లింపు' : lang === 'hi' ? '5. बिक्री मूल्य और भुगतान' : '5. Sale Consideration (Clause 1)'}
+            </h2>
             <input type="text" name="totalPrice" placeholder="Total Sale Consideration (Rs.)" style={inputStyle} onChange={handleChange} />
             <input type="text" name="priceWords" placeholder="Total Consideration in Words" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
@@ -107,7 +127,9 @@ export default function AgreementOfSaleHouseForm() {
 
           {/* 6. PROPERTY SCHEDULE */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>6. Property Schedule & Boundaries</h2>
+            <h2 style={sectionTitle}>
+              {lang === 'te' ? '6. ఆస్తి షెడ్యూల్ మరియు సరిహద్దులు' : lang === 'hi' ? '6. संपत्ति अनुसूची और सीमाएं' : '6. Property Schedule & Boundaries'}
+            </h2>
             <div style={{ display: 'flex', gap: '10px' }}>
               <input type="text" name="areaSqYds" placeholder="Total Area (Sq.Yards)" style={inputStyle} onChange={handleChange} />
               <input type="text" name="roofSft" placeholder="R.C.C. Roof Area (Sft)" style={inputStyle} onChange={handleChange} />
@@ -122,7 +144,7 @@ export default function AgreementOfSaleHouseForm() {
         </div>
 
         <button onClick={handleGenerate} style={submitBtnStyle}>
-          Generate Full Agreement Preview →
+          {t.proceedToForm || "Generate Full Agreement Preview"} →
         </button>
       </div>
     </div>
@@ -133,5 +155,5 @@ export default function AgreementOfSaleHouseForm() {
 const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px', backgroundColor: '#fff' };
 const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#3b82f6', marginBottom: '8px', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
 const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '15px', outline: 'none' };
-const backBtnStyle = { padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', marginBottom: '20px', backgroundColor: 'white' };
+const backBtnStyle = { padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white' };
 const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px' };
