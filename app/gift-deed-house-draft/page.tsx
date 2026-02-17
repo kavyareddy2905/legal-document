@@ -1,18 +1,17 @@
 "use client";
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-// 1. IMPORT LANGUAGE LOGIC & UTILITIES
 import { useLanguage } from '../context/LanguageContext';
 import { translateText, speakText } from '../utils/translator';
 
-// INTERFACE: Clears the 33 "Property does not exist" errors
+// INTERFACE: Ensures all form data keys are recognized by TypeScript
 interface GiftDeedData {
   day: string; month: string; year: string; place: string;
   donorName: string; donorRelation: string; donorFather: string;
   donorAge: string; donorOcc: string; donorAadhar: string; donorAddress: string;
   doneeName: string; doneeRelation: string; doneeFather: string;
   doneeAge: string; doneeOcc: string; doneeAadhar: string; doneeAddress: string;
-  relationship: string; houseNo: string; consistingOf: string; 
+  relationship: string; houseNo: string; consistOf: string; 
   areaSqYds: string; areaSqMtrs: string; roofSft: string; 
   situation: string; saleDeedNo: string; regYear: string; 
   sroOffice: string; marketValue: string;
@@ -21,7 +20,6 @@ interface GiftDeedData {
 
 export default function GiftDeedHouseDraft() {
   const router = useRouter();
-  // 2. INITIALIZE HOOKS
   const { lang } = useLanguage();
   const [data, setData] = useState<GiftDeedData | null>(null);
   const [translatedBody, setTranslatedBody] = useState("");
@@ -29,68 +27,91 @@ export default function GiftDeedHouseDraft() {
   const [currentAudio, setCurrentAudio] = useState<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // LOADS THE DATA SAVED FROM YOUR FORM
     const savedData = localStorage.getItem('giftDeedData');
     if (savedData) {
       const parsed = JSON.parse(savedData);
       setData(parsed);
       handleTranslation(parsed);
     }
-  }, [lang]); // Re-translate if language changes
+  }, [lang]);
 
   const handleTranslation = async (formData: GiftDeedData) => {
-    // 3. YOUR COMPLETE ORIGINAL LEGAL CONTENT (STRICTLY PRESERVED)
+    // COMPLETE UNABRIDGED LEGAL CONTENT FROM PREVIEW
     const fullEnglishDraft = `
       GIFT DEED (HOUSE PROPERTY)
-      THIS GIFT DEED is executed on ${formData.day} ${formData.month}, ${formData.year} at ${formData.place}.
-      DONOR: ${formData.donorName} ${formData.donorRelation} ${formData.donorFather}, Aged ${formData.donorAge} years, R/O ${formData.donorAddress}. Aadhar: ${formData.donorAadhar}.
-      DONEE: ${formData.doneeName} ${formData.doneeRelation} ${formData.doneeFather}, Aged ${formData.doneeAge} years, R/O ${formData.doneeAddress}. Aadhar: ${formData.doneeAadhar}.
-      WHEREAS the DONOR is the owner of House No. ${formData.houseNo}, Consisting of ${formData.consistingOf}, area ${formData.areaSqYds} Sq.Yards (${formData.areaSqMtrs} Sq.Meters), Roof area ${formData.roofSft} Sft, Situated at ${formData.situation}.
-      Title: Regd Sale Deed No ${formData.saleDeedNo}/${formData.regYear}, SRO ${formData.sroOffice}.
-      RELATIONSHIP: The parties are related as ${formData.relationship}. Out of natural love and affection, the DONOR gifts this property.
-      NOW THIS GIFT DEED WITNESSETH: 1. Donor transfers property to Donee forever. 2. Donee accepted gift and took possession. 3. Property is free from encumbrances. 4. Taxes cleared to date. 5. Donor handed over all original deeds.
-      ANNEXURE 1-A: House No ${formData.houseNo}, Market Value Rs. ${formData.marketValue}/-.
-      BOUNDARIES: North: ${formData.north}, South: ${formData.south}, East: ${formData.east}, West: ${formData.west}.
+      THIS GIFT DEED is made and executed on this ${formData.day} day of ${formData.month}, ${formData.year}, at ${formData.place} BY AND BETWEEN:-
+      
+      Mr/Mrs ${formData.donorName} ${formData.donorRelation} ${formData.donorFather}, AGED ABOUT ${formData.donorAge} YEARS, OCCUPATION: ${formData.donorOcc}, R/O ${formData.donorAddress}. AADHAR NO.${formData.donorAadhar}. (Hereinafter called the DONOR) of the one part.
+      
+      IN FAVOUR OF
+      
+      Mr/Mrs ${formData.doneeName} ${formData.doneeRelation} ${formData.doneeFather}, AGED ABOUT ${formData.doneeAge} YEARS, OCCUPATION: ${formData.doneeOcc}, R/O ${formData.doneeAddress}. AADHAR NO.${formData.doneeAadhar}. (Hereinafter called the DONEE) of the other part.
+      
+      WHEREAS the DONOR is the absolute Owner and in possession of the House Bearing No.${formData.houseNo}, Consisting of ${formData.consistOf}, in all admeasuring an area of ${formData.areaSqYds} Sq.Yards., or equivalent to ${formData.areaSqMtrs} Sq.Meters., With R.C.C.Roof area ${formData.roofSft} Sft., Situated at ${formData.situation} and morefully described in the schedule hereto. Vide Regd. Sale Deed Doct.No.${formData.saleDeedNo}/${formData.regYear}, Regd. at S.R.O.${formData.sroOffice} and since then the DONOR is in the possession and absolute enjoyment thereof.
+      
+      WHEREAS the DONOR and DONEE are related to each other as ${formData.relationship}, and out of natural love and affection which the DONOR bears towards the DONEE, the DONOR has out of his own free will and pleasure decided to gift the schedule mentioned property to the DONEE.
+      
+      NOW THIS GIFT DEED WITNESSETH AS FOLLOWS:
+      1. That the DONOR hereby gifts, transfers and conveys the schedule mentioned property to the DONEE to hold and enjoy the same forever.
+      2. The DONEE has accepted the gift and taken physical possession of the property this day.
+      3. The DONOR assures the property is free from all encumbrances, charges, or court litigations.
+      4. The DONOR agrees to pay all taxes, cesses, and electricity dues up to the date of registration.
+      5. The DONOR shall execute any further documents required for the effective mutation of the property.
+      6. The DONEE shall henceforth pay all future taxes and levies to the concerned authorities.
+      7. The DONOR has handed over all original link documents and title deeds to the DONEE.
+      
+      ANNEXURE 1-A (DESCRIPTION OF PROPERTY): All that the House Bearing No.${formData.houseNo}, Consisting of ${formData.consistOf}, With R.C.C.Roof area ${formData.roofSft} Sft., situated at ${formData.situation}. The Market Value of the property for the purpose of Stamp Duty is Rs.${formData.marketValue}/-.
+      
+      BOUNDARIES AS FOLLOWS: NORTH: ${formData.north}, SOUTH: ${formData.south}, EAST: ${formData.east}, WEST: ${formData.west}.
+      
+      IN WITNESS WHEREOF THE DONOR and THE DONEE have set their hands to this Gift Deed.
     `;
 
     if (lang === 'en') {
       setTranslatedBody(fullEnglishDraft);
     } else {
-      // Feature: Translation Integration
       const translated = await translateText(fullEnglishDraft, lang);
       setTranslatedBody(translated);
     }
   };
 
-  // 4. TEXT-TO-SPEECH FEATURE
   const handleListen = async () => {
-    if (isSpeaking) {
-      currentAudio?.pause();
+    // STOP LOGIC: Clears audio immediately if button clicked again
+    if (isSpeaking && currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
       setIsSpeaking(false);
       return;
     }
+
     setIsSpeaking(true);
     const voiceMap: { [key: string]: string } = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
+    
+    // FETCH AUDIO FROM UTILITY
     const audio = await speakText(translatedBody, voiceMap[lang] || 'en-IN');
-    if (audio) {
+    
+    if (audio instanceof HTMLAudioElement) {
       setCurrentAudio(audio);
-      audio.onended = () => setIsSpeaking(false);
+      audio.play();
+      audio.onended = () => {
+        setIsSpeaking(false);
+        setCurrentAudio(null);
+      };
     } else {
       setIsSpeaking(false);
+      alert("Audio service unavailable. Please check your Google Cloud connection.");
     }
   };
 
-  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Final Draft...</div>;
+  if (!data) return <div style={{ padding: '100px', textAlign: 'center' }}>Loading Final Gift Deed Draft...</div>;
 
   return (
     <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
-      <div className="no-print" style={{ position: 'fixed', inset: 0, zIndex: -1, backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover' }}></div>
+      <div className="no-print" style={{ position: 'fixed', inset: 0, zIndex: -1, backgroundColor: '#f8fafc' }}></div>
 
-      <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' }}>
-        <button onClick={() => router.back()} style={navBtnStyle}>← Edit Details</button>
-        
+      <div className="no-print" style={navWrapper}>
+        <button onClick={() => router.back()} style={navBtnStyle}>← Back to Form</button>
         <div style={{ display: 'flex', gap: '10px' }}>
-          {/* NEW FEATURE: LISTEN BUTTON */}
           <button onClick={handleListen} style={{ ...navBtnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1' }}>
             {isSpeaking ? '🛑 Stop' : '🔊 Listen to Draft'}
           </button>
@@ -99,8 +120,7 @@ export default function GiftDeedHouseDraft() {
       </div>
 
       <div style={documentSheetStyle}>
-        {/* DOCUMENT CONTENT UPDATES BASED ON LANGUAGE */}
-        <div style={{ ...legalBodyStyle, whiteSpace: 'pre-line' }}>
+        <div style={{ lineHeight: '2.2', textAlign: 'justify', color: '#000', fontSize: '16px', whiteSpace: 'pre-line' }}>
           {translatedBody || "Generating Final Gift Deed..."}
         </div>
 
@@ -117,8 +137,8 @@ export default function GiftDeedHouseDraft() {
   );
 }
 
+const navWrapper = { maxWidth: '900px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' };
 const documentSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', boxShadow: '0 10px 40px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif" };
-const navBtnStyle = { padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#1e293b', color: 'white', cursor: 'pointer', fontWeight: 'bold' };
-const legalBodyStyle = { lineHeight: '2.0', textAlign: 'justify' as const, color: '#000', fontSize: '15px' };
+const navBtnStyle = { padding: '12px 20px', borderRadius: '10px', border: 'none', color: 'white', backgroundColor: '#1e293b', cursor: 'pointer', fontWeight: 'bold' };
 const sigBlock = { textAlign: 'center' as const };
 const sigLine = { borderBottom: '2px solid black', width: '200px', marginBottom: '10px' };

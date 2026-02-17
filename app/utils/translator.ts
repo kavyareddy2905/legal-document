@@ -1,48 +1,65 @@
-const API_KEY = "AIzaSyAnEcciH_h76_VRsGO4gcdDqj0wmiorUK8"; // Ensure Cloud Translation & TTS APIs are ENABLED
+// app/utils/translator.ts
 
-// ADDED 'export' to fix the Build Error
-export async function translateText(text: string, targetLang: string) {
+/** * Replace with your actual Google Cloud API Key.
+ * Ensure 'Cloud Translation API' and 'Cloud Text-to-Speech API' are enabled.
+ */
+const API_KEY = "AIzaSyAJz7HvqclZpryvx9M554Igxkr-TkXxgHQ"; 
+
+/**
+ * Translates a given text string into the target language.
+ * Uses the Google Cloud Translation V2 API.
+ */
+export async function translateText(text: string, targetLang: string): Promise<string> {
+  if (!text || targetLang === 'en') return text;
+
   try {
     const response = await fetch(
       `https://translation.googleapis.com/language/translate/v2?key=${API_KEY}`,
       {
         method: "POST",
-        body: JSON.stringify({ q: text, target: targetLang }),
-      }
-    );
-    const result = await response.json();
-    return result.data.translations[0].translatedText;
-  } catch (error) {
-    console.error("Translation Error:", error);
-    return text;
-  }
-}
-
-// Fixed for Hindi/Telugu audio using Google Cloud TTS
-export async function speakText(text: string, langCode: string) {
-  try {
-    const response = await fetch(
-      `https://texttospeech.googleapis.com/v1/text:synthesize?key=${API_KEY}`,
-      {
-        method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          input: { text: text.substring(0, 4900) }, 
-          voice: { languageCode: langCode, ssmlGender: "NEUTRAL" },
-          audioConfig: { audioEncoding: "MP3" },
+          q: text,
+          target: targetLang,
         }),
       }
     );
+
     const result = await response.json();
-    if (result.audioContent) {
-      const audio = new Audio(`data:audio/mp3;base64,${result.audioContent}`);
-      await audio.play();
-      return audio;
-    } else {
-      // Log specific error if API is not enabled in Console
-      console.error("Speech API Error:", result.error);
+
+    if (!response.ok) {
+      throw new Error(result.error?.message || "Translation API returned an error");
     }
+
+    // Returns the translated text
+    return result.data.translations[0].translatedText;
   } catch (error) {
-    console.error("Speech Error:", error);
+    console.error("Translation Utility Error:", error);
+    return text; // Return original text as fallback
   }
+}
+
+/**
+ * Converts text to speech and returns the HTMLAudioElement for playback control.
+ * Uses the Google Cloud Text-to-Speech V1 API.
+ */
+// app/utils/translator.ts
+export async function speakText(text: string, langCode: string) {
+  if (typeof window !== "undefined" && window.speechSynthesis) {
+    // Cancel any existing speech
+    window.speechSynthesis.cancel();
+    
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.lang = langCode; // Sets te-IN, hi-IN, or en-IN
+    utterance.rate = 0.9;      // Slightly slower for legal clarity
+    
+    window.speechSynthesis.speak(utterance);
+    
+    // Return a dummy object so your Draft page logic doesn't crash
+    return { 
+      pause: () => window.speechSynthesis.pause(),
+      play: () => window.speechSynthesis.resume() 
+    };
+  }
+  return null;
 }

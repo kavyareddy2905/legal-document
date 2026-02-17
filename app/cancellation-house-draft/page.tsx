@@ -1,54 +1,93 @@
 "use client";
 import React, { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
+import { useLanguage } from '../context/LanguageContext';
+import { translateText, speakText } from '../utils/translator';
 
-// INTERFACE: FIXES THE 33 TYPESCRIPT ERRORS
-interface SPAData {
-  pName: string; pRelType: string; pRelName: string; pAge: string; pOcc: string; pAdd: string; pAadhar: string; pCurrentAdd: string;
-  aName: string; aRelType: string; aRelName: string; aAge: string; aOcc: string; aAdd: string; aAadhar: string;
-  hNo: string; consistOf: string; areaSqYds: string; areaSqMtrs: string; roofArea: string; situatedAt: string;
-  prevDocNo: string; prevYear: string; sroOffice: string;
-  tName: string; tRelType: string; tRelName: string; tAge: string; tOcc: string; tAdd: string; tAadhar: string;
-}
+export default function CancellationHouseDraft() {
+  const router = useRouter();
+  const { lang } = useLanguage(); // This comes from your LanguageContext
+  const [data, setData] = useState<any>(null);
+  const [translatedBody, setTranslatedBody] = useState("");
+  const [isTranslating, setIsTranslating] = useState(false);
+  const [isSpeaking, setIsSpeaking] = useState(false);
+  const [currentAudio, setCurrentAudio] = useState<HTMLAudioElement | null>(null);
 
-export default function SPAHouseDraft() {
-  const [data, setData] = useState<SPAData | null>(null);
-
+  // 1. WATCH THE LANGUAGE STATE
   useEffect(() => {
-    // Retrieval key matches saving key
-    const saved = localStorage.getItem('spaHouseFinalData');
-    if (saved) setData(JSON.parse(saved));
-  }, []);
+    const saved = localStorage.getItem('cancellationHouseData');
+    if (saved) {
+      const parsed = JSON.parse(saved);
+      setData(parsed);
+      // Trigger translation every time 'lang' changes
+      runTranslation(parsed, lang); 
+    }
+  }, [lang]); // CRITICAL: This MUST include lang
 
-  if (!data) return <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><h2>Loading Final Document...</h2></div>;
+  const runTranslation = async (formData: any, targetLang: string) => {
+    setIsTranslating(true);
+    
+    // The Template (No Blanks)
+    const englishDraft = `DEED OF REVOCATION
+    This deed is executed on ${formData.execDay || ""} ${formData.execMonth || ""} ${formData.execYear || ""}.
+    FIRST PARTY: ${formData.pName || ""} ${formData.pRelType || ""} ${formData.pRelName || ""}, R/O ${formData.pAdd || ""}.
+    SECOND PARTY: ${formData.aName || ""} ${formData.aRelType || ""} ${formData.aRelName || ""}, R/O ${formData.aAdd || ""}.
+    
+    The Principal Deed No: ${formData.prevDocNo || ""} / ${formData.prevYear || ""} registered at SRO ${formData.sroOffice || ""} is hereby cancelled.
+    The FIRST PARTY remains the owner of House No: ${formData.hNo || ""} situated at ${formData.situatedAt || ""}.`;
+
+    if (targetLang === 'en') {
+      setTranslatedBody(englishDraft);
+    } else {
+      // 2. CALL TRANSLATION UTILITY
+      const result = await translateText(englishDraft, targetLang);
+      setTranslatedBody(result);
+    }
+    setIsTranslating(false);
+  };
+
+  const handleListen = async () => {
+    if (isSpeaking && currentAudio) {
+      currentAudio.pause();
+      setIsSpeaking(false);
+      return;
+    }
+    setIsSpeaking(true);
+    const voiceMap: any = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
+    const audio = await speakText(translatedBody, voiceMap[lang] || 'en-IN');
+    
+    if (audio instanceof HTMLAudioElement) {
+      setCurrentAudio(audio);
+      audio.play().catch(() => setIsSpeaking(false));
+      audio.onended = () => setIsSpeaking(false);
+    } else {
+      setIsSpeaking(false);
+    }
+  };
+
+  if (!data) return <div style={{textAlign:'center', padding:'50px'}}>Loading Data...</div>;
 
   return (
-    <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
-      <div style={{ position: 'fixed', inset: 0, zIndex: -1, backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover' }}></div>
-      <div style={docSheetStyle}>
-        <h1 style={headerStyle}>SPECIAL POWER OF ATTORNEY</h1>
-        
-        <div style={legalBodyStyle}>
-          <p>Know all men by these presents that I, Mr/Mrs <strong>{data.pName}</strong> {data.pRelType} <strong>{data.pRelName}</strong>, AGED <strong>{data.pAge}</strong> YEARS, OCCUPATION: <strong>{data.pOcc}</strong>, R/O H.NO. <strong>{data.pAdd}</strong>. AADHAR NO. <strong>{data.pAadhar}</strong>. PRESENTLY RESIDING AT <strong>{data.pCurrentAdd}</strong>.</p>
-          
-          <p>Do hereby nominate, constitute and appoint: Mr/Mrs <strong>{data.aName}</strong> {data.aRelType} <strong>{data.aRelName}</strong>, AGED <strong>{data.aAge}</strong> YEARS, OCCUPATION: <strong>{data.aOcc}</strong>, R/O H.NO. <strong>{data.aAdd}</strong>. AADHAR NO. <strong>{data.aAadhar}</strong>.</p>
-          
-          <p>As my true and lawful attorney on my name and on my behalf to do the following acts. <strong>Contd..2-2</strong></p>
-          
-          <p><strong>WHEREAS</strong> the Executant i.e., the Principal is the absolute Owner of the House Bearing No. <strong>{data.hNo}</strong>, Consisting of <strong>{data.consistOf}</strong>, in all admeasuring an area of <strong>{data.areaSqYds}</strong> Sq.Yards., or equivalent to <strong>{data.areaSqMtrs}</strong> Sq.Meters., With R.C.C. Roof area <strong>{data.roofArea}</strong> Sft., Situated at <strong>{data.situatedAt}</strong>.</p>
-          
-          <p>Vide Regd. Sale Deed Doct.No. <strong>{data.prevDocNo}</strong>/<strong>{data.prevYear}</strong>, Regd. at S.R.O. <strong>{data.sroOffice}</strong> and since then the Executant i.e., the Principal is in the possession and absolute enjoyment thereof.</p>
-          
-          <p>Whereas I am staying presently at <strong>{data.pCurrentAdd}</strong> and unable to come to Registration of transactions to the Registrars Office Bhongir.</p>
-          
-          <p>As such I have appointed the above said attorney to act in my name and on my behalf to admit execution of Sale Deed which is executed by me or to be executed by Mr/Mrs <strong>{data.tName}</strong> {data.tRelType} <strong>{data.tRelName}</strong>, AGED <strong>{data.tAge}</strong> YEARS, OCCUPATION: <strong>{data.tOcc}</strong>, R/O H.NO. <strong>{data.tAdd}</strong>. AADHAR NO. <strong>{data.tAadhar}</strong>.</p>
-          
-          <p>and to present the same for registration before the registering authority and to admit execution of the same on my behalf. <strong>Contd..3-3</strong></p>
+    <div style={{ padding: '40px', backgroundColor: '#f8fafc', minHeight: '100vh' }}>
+      <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
+        <button onClick={() => router.back()} style={btnStyle}>← Back</button>
+        <div style={{ display: 'flex', gap: '10px' }}>
+          <button onClick={handleListen} style={{ ...btnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1', color: 'white' }}>
+            {isSpeaking ? '🛑 Stop' : '🔊 Listen'}
+          </button>
+          <button onClick={() => window.print()} style={{ ...btnStyle, backgroundColor: '#3b82f6', color: 'white' }}>🖨️ Print</button>
+        </div>
+      </div>
+
+      <div style={docStyle}>
+        <h2 style={{ textAlign: 'center', textDecoration: 'underline' }}>DEED OF REVOCATION</h2>
+        <div style={{ whiteSpace: 'pre-line', marginTop: '30px' }}>
+          {isTranslating ? "Translating to " + lang.toUpperCase() + "..." : translatedBody}
         </div>
       </div>
     </div>
   );
 }
 
-const docSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', boxShadow: '0 10px 40px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif" };
-const headerStyle = { textAlign: 'center' as const, fontSize: '22px', fontWeight: 'bold', textDecoration: 'underline', marginBottom: '40px' };
-const legalBodyStyle = { lineHeight: '2.4', textAlign: 'justify' as const, fontSize: '16px', color: '#000' };
+const btnStyle = { padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', border: '1px solid #ddd', fontWeight: 'bold' as const };
+const docStyle = { backgroundColor: 'white', padding: '60px', maxWidth: '800px', margin: '0 auto', boxShadow: '0 4px 20px rgba(0,0,0,0.1)', fontSize: '18px', lineHeight: '2' };

@@ -1,99 +1,99 @@
 "use client";
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
-import { translateText, speakText } from '../utils/translator';
+import { speakText } from '../utils/translator';
 
 export default function HouseSaleDeedDraft() {
   const router = useRouter();
-  const { lang } = useLanguage();
   const [data, setData] = useState<any>(null);
-  const [translatedContent, setTranslatedContent] = useState<string>("");
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const [currentAudio, setCurrentAudio] = useState<HTMLAudioElement | null>(null);
+  
+  // Persistent handle for the Stop button
+  const audioRef = useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem('houseDeedData');
     if (saved) {
-      const parsedData = JSON.parse(saved);
-      setData(parsedData);
-      handleTranslation(parsedData);
+      setData(JSON.parse(saved));
     }
-  }, [lang]);
+  }, []);
 
-  const handleTranslation = async (formData: any) => {
-    // COMPLETE UNABRIDGED CONTENT FROM PREVIEW
-    const fullEnglishDraft = `SALE DEED
-THIS SALE DEED is made and executed on this ${formData.execDay || "___"} day of ${formData.execMonth || "_______"}, ${formData.execYear || "2026"} by:- Mr/Mrs ${formData.vName} S/O or D/O or W/O ${formData.vRelationName}, AGED ${formData.vAge} YEARS, OCCUPATION: ${formData.vOcc}, R/O H.NO.${formData.vAddress}. AADHAR NO.${formData.vAadhar}. (Hereinafter called the VENDOR) of the first part IN FAVOUR OF Mr/Mrs ${formData.pName} S/O or D/O or W/O ${formData.pRelationName}, AGED ${formData.pAge} YEARS, OCCUPATION: ${formData.pOcc}, R/O H.NO.${formData.pAddress}. AADHAR NO.${formData.pAadhar}. (Hereinafter called the VENDEE) of the Second part. 
+  // Removed underscores: fallback to bold placeholders or N/A
+  const generateDraft = (f: any) => {
+    const getVal = (val: any) => val ? `**${val}**` : "N/A";
 
-The terms The Vendor and Vendee herein used shall wherever the context so admits mean and include their executors, successors, legal representatives, administrators and assignees etc., as the parties themselves. WHEREAS the VENDOR is the absolute Owner of House bearing No.${formData.hNo}, Assessment No. ${formData.assessNo}, Consisting of ${formData.consistOf}, admeasuring an area of ${formData.sqYards} Sq.Yards, or equivalent to ${formData.sqMtrs} Sq.Mtrs., With ${formData.roofType} Roof area of ${formData.roofArea} Sft., Situated at ${formData.situatedAt}, and more fully described schedule hereto. Having purchased the same Vide a Registered Sale Deed. Doct.No.${formData.docNo}/${formData.regYear}, Registered at S.R.O.${formData.sroOffice} and since then the VENDOR is in the Possession and absolute enjoyment thereof. 
-
-AND WHEREAS the Vendor has offered to sell the above said Schedule mentioned property, free from all encumbrances, for a total consideration of Rs.${formData.price}/- (Rupees. ${formData.priceWords} ONLY) the receipt of which the Vendor hereby admits and acknowledges the same. NOW THEREFORE this DEED OF SALE witnesses that in pursuance of the said agreement, the said VENDOR as absolute owner does hereby sell transfer, convey and assign free from encumbrances all the said property to hold the same to the said VENDEE as absolute owner. 
-
-The VENDEE shall hold and enjoy the same as absolute owner without any interruption from the VENDOR or his/her legal heirs. The VENDOR has already given vacant, physical possession of the said house to the VENDEE. The VENDOR has paid all taxes etc., payable on the said property up to date. The Property is free from all encumbrances, charges, mortgages, prior agreements of sale or lease hold or court attachments and it is not subject to any other litigation. The VENDOR hereby agrees to co-operate with the VENDEE to get the title changed in Revenue/Grampanchayath/Municipal Records. 
-
-The VENDOR does hereby agrees to keep indemnified the VENDEE from and against all losses, costs, damages and expenses which the VENDEE may sustain by reason of anybody claiming to the said property or due to any defect in title of VENDOR. SCHEDULE OF THE PROPERTY: All That The House bearing No.${formData.hNo}, Assessment No. ${formData.assessNo}, Consisting of ${formData.consistOf}, admeasuring ${formData.sqYards} Sq.Yards, Situated at ${formData.situatedAt}. BOUNDARIES: NORTH: ${formData.north}, SOUTH: ${formData.south}, EAST: ${formData.east}, WEST: ${formData.west}. 
-
-IN WITNESS WHEREOF THE VENDOR and THE VENDEE hereunder unto has/have set his/her/their hand/s to this DEED OF SALE with free will and sound mind.`;
-
-    if (lang === 'en') {
-      setTranslatedContent(fullEnglishDraft);
-    } else {
-      const translated = await translateText(fullEnglishDraft, lang);
-      setTranslatedContent(translated);
-    }
+    return `SALE DEED
+    THIS SALE DEED is made and executed on this ${getVal(f.execDay)} day of ${getVal(f.execMonth)}, ${getVal(f.execYear)} by:- Mr/Mrs ${getVal(f.vName)} S/O or D/O or W/O ${getVal(f.vRelationName)}, AGED ${getVal(f.vAge)} YEARS, OCCUPATION: ${getVal(f.vOcc)}, R/O H.NO.${getVal(f.vAddress)}. AADHAR NO.${getVal(f.vAadhar)}. (VENDOR).
+    
+    IN FAVOUR OF Mr/Mrs ${getVal(f.pName)} S/O or D/O or W/O ${getVal(f.pRelationName)}, AGED ${getVal(f.pAge)} YEARS, OCCUPATION: ${getVal(f.pOcc)}, R/O H.NO.${getVal(f.pAddress)}. AADHAR NO.${getVal(f.pAadhar)}. (VENDEE).
+    
+    WHEREAS the VENDOR is the absolute Owner of House bearing No.${getVal(f.hNo)}, Assessment No. ${getVal(f.assessNo)}, Consisting of ${getVal(f.consistOf)}, admeasuring an area of ${getVal(f.sqYds)} Sq.Yards, Situated at ${getVal(f.situatedAt)}.
+    
+    Having purchased the same Vide a Registered Sale Deed. Doct.No.${getVal(f.docNo)}/${getVal(f.regYear)}, Registered at S.R.O.Bhongir.
+    
+    NOW THEREFORE this DEED OF SALE witnesses that in consideration of the sum of Rs.${getVal(f.price)}/- (Rupees. ${getVal(f.priceWords)} ONLY) the receipt of which the Vendor hereby admits.
+    
+    The VENDOR has already given vacant, physical possession of the said house to the VENDEE. The Property is free from all encumbrances, charges, and mortgages.
+    
+    SCHEDULE OF THE PROPERTY:
+    All That The House bearing No.${getVal(f.hNo)}, Assessment No. ${getVal(f.assessNo)}, Situated at ${getVal(f.situatedAt)}.
+    BOUNDARIES: NORTH: ${getVal(f.north)}, SOUTH: ${getVal(f.south)}, EAST: ${getVal(f.east)}, WEST: ${getVal(f.west)}.`;
   };
 
-  const handleListen = async () => {
+  const handleToggleSpeech = async () => {
     if (isSpeaking) {
-      currentAudio?.pause();
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current.currentTime = 0;
+        audioRef.current = null;
+      }
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
       setIsSpeaking(false);
       return;
     }
+
     setIsSpeaking(true);
-    const voiceMap: { [key: string]: string } = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
-    const audio = await speakText(translatedContent, voiceMap[lang] || 'en-IN');
-    if (audio) {
-      setCurrentAudio(audio);
-      audio.onended = () => setIsSpeaking(false);
-    } else {
+    // Remove markdown bolding for speech synthesis
+    const cleanText = generateDraft(data).replace(/\*\*/g, '');
+    
+    try {
+      const audio = await speakText(cleanText, 'en-IN');
+      if (audio instanceof HTMLAudioElement) {
+        audioRef.current = audio;
+        audio.play().catch(() => setIsSpeaking(false));
+        audio.onended = () => {
+          setIsSpeaking(false);
+          audioRef.current = null;
+        };
+      }
+    } catch (err) {
       setIsSpeaking(false);
     }
   };
 
-  if (!data) return <div style={{ textAlign: 'center', padding: '100px' }}>Loading Final Draft...</div>;
+  if (!data) return <div style={{textAlign: 'center', padding: '100px'}}>Loading Final Draft...</div>;
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9', padding: '40px' }}>
-      <div className="no-print" style={navWrapper}>
-        <button onClick={() => router.back()} style={navBtn}>← Back</button>
+      <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', maxWidth: '900px', margin: '0 auto 20px' }}>
+        <button onClick={() => router.back()} style={btnStyle}>← Back</button>
         <div style={{ display: 'flex', gap: '10px' }}>
-          <button onClick={handleListen} style={{ ...navBtn, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1', color: 'white' }}>
-            {isSpeaking ? '🛑 Stop' : '🔊 Listen to Draft'}
+          <button onClick={handleToggleSpeech} style={{ ...btnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1' }}>
+            {isSpeaking ? '🛑 Stop Speaking' : '🔊 Listen to Draft'}
           </button>
-          <button onClick={() => window.print()} style={{ ...navBtn, backgroundColor: '#3b82f6', color: 'white' }}>🖨️ Print Document</button>
+          <button onClick={() => window.print()} style={{ ...btnStyle, backgroundColor: '#10b981' }}>🖨️ Print PDF</button>
         </div>
       </div>
 
-      <div id="printable-deed" style={documentSheetStyle}>
-        {translatedContent || "Processing Translation..."}
-        <div style={{ marginTop: '80px', display: 'flex', justifyContent: 'space-between' }}>
-          <div style={{ textAlign: 'center' }}>
-            <p>__________________________</p>
-            <p>(SIGNATURE OF THE VENDOR)</p>
-          </div>
-          <div style={{ textAlign: 'center' }}>
-            <p>__________________________</p>
-            <p>(SIGNATURE OF THE VENDEE)</p>
-          </div>
+      <div style={docSheet}>
+        <div style={{ whiteSpace: 'pre-line', textAlign: 'justify', fontSize: '18px', lineHeight: '2.2' }}>
+          {generateDraft(data)}
         </div>
       </div>
-
-      <style jsx global>{` @media print { .no-print { display: none !important; } } `}</style>
     </div>
   );
 }
 
-const navWrapper = { maxWidth: '900px', margin: '0 auto', display: 'flex', justifyContent: 'space-between', marginBottom: '20px' };
-const documentSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px', boxShadow: '0 0 20px rgba(0,0,0,0.1)', maxWidth: '900px', margin: '0 auto', fontFamily: 'serif', lineHeight: '2.0', fontSize: '22px', textAlign: 'justify', whiteSpace: 'pre-line' };
-const navBtn = { padding: '10px 20px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: 'bold', backgroundColor: '#e2e8f0' };
+const docSheet = { backgroundColor: 'white', padding: '80px', maxWidth: '900px', margin: '0 auto', boxShadow: '0 0 20px rgba(0,0,0,0.1)', fontFamily: 'serif' };
+const btnStyle = { padding: '10px 20px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: 'bold' as const, color: 'white', backgroundColor: '#1e293b' };

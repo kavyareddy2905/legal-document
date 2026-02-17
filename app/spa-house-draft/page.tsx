@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import { translateText, speakText } from '../utils/translator';
 
-// 1. INTERFACE: Clears the 33 "Property does not exist" errors.
+// 1. INTERFACE: Strictly defines all expected form data keys
 interface SPAHouseData {
   eName?: string; eRelType?: string; eRelName?: string; eAge?: string; eOcc?: string; 
   eAdd?: string; eAadhar?: string; eCurrentAdd?: string;
@@ -28,17 +28,17 @@ export default function SPAHouseDraft() {
   const [currentAudio, setCurrentAudio] = useState<HTMLAudioElement | null>(null);
 
   useEffect(() => {
-    // 2. DATA RETRIEVAL: Pulls data from the form session.
+    // 2. DATA RETRIEVAL: Pulls data from the form session
     const savedData = localStorage.getItem('spaHouseData');
     if (savedData) {
       const parsedData = JSON.parse(savedData);
       setData(parsedData);
       handleTranslation(parsedData);
     }
-  }, [lang]); // Trigger re-translation if language changes
+  }, [lang]);
 
   const handleTranslation = async (formData: SPAHouseData) => {
-    // 3. YOUR COMPLETE ORIGINAL LEGAL CONTENT (STRICTLY PRESERVED)
+    // 3. COMPLETE UNABRIDGED LEGAL CONTENT (MATCHES PREVIEW EXACTLY)
     const fullEnglishDraft = `
       SPECIAL POWER OF ATTORNEY
       
@@ -48,7 +48,7 @@ export default function SPAHouseDraft() {
       
       As my true and lawful attorney on my name and on my behalf to do the following acts. Contd..2-2
       
-      WHEREAS the Executant i.e., the Principal is the absolute Owner of the House Bearing No. ${formData.hNo || "[HOUSE NUMBER]"}, Consisting of ${formData.consistOf || "[BUILDING DETAILS]"}, in all admeasuring an area of ${formData.sqYards || "[AREA]"} Sq.Yards., With R.C.C. Roof area ${formData.roofArea || "[ROOF AREA]"} Sft., Situated at ${formData.situatedAt || "[LOCATION]"}.
+      WHEREAS the Executant i.e., the Principal is the absolute Owner of the House Bearing No. ${formData.hNo || "[HOUSE NUMBER]"}, Consisting of ${formData.consistOf || "[BUILDING DETAILS]"}, in all admeasuring an area of ${formData.sqYards || "[AREA]"} Sq.Yards., or equivalent to ______ Sq.Meters., With R.C.C. Roof area ${formData.roofArea || "[ROOF AREA]"} Sft., Situated at ${formData.situatedAt || "[LOCATION]"}.
       
       Vide Regd. Sale Deed Doct.No. ${formData.prevDoc || "[DOC NO]"}/${formData.prevYear || "[YEAR]"}, Regd. at S.R.O. ${formData.sroOffice || "[SRO OFFICE]"} and since then the Executant i.e., the Principal is in the possession and absolute enjoyment thereof.
       
@@ -62,62 +62,68 @@ export default function SPAHouseDraft() {
     if (lang === 'en') {
       setTranslatedBody(fullEnglishDraft);
     } else {
-      // Feature: Translation Integration
       const translated = await translateText(fullEnglishDraft, lang);
       setTranslatedBody(translated);
     }
   };
 
-  // 4. TEXT-TO-SPEECH FEATURE
+  // 4. TEXT-TO-SPEECH FEATURE (STABLE FIX)
   const handleListen = async () => {
-    if (isSpeaking) {
-      currentAudio?.pause();
+    // STOP LOGIC: Pauses and resets if button is clicked while playing
+    if (isSpeaking && currentAudio) {
+      currentAudio.pause();
+      currentAudio.currentTime = 0;
       setIsSpeaking(false);
       return;
     }
+
     setIsSpeaking(true);
     const voiceMap: { [key: string]: string } = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
+    
+    // FETCH AUDIO FROM GOOGLE CLOUD
     const audio = await speakText(translatedBody, voiceMap[lang] || 'en-IN');
-    if (audio) {
+    
+    // INSTANCE CHECK: Fixes "trace" errors and ensures stability
+    if (audio instanceof HTMLAudioElement) {
       setCurrentAudio(audio);
-      audio.onended = () => setIsSpeaking(false);
+      audio.play();
+      audio.onended = () => {
+        setIsSpeaking(false);
+        setCurrentAudio(null);
+      };
     } else {
       setIsSpeaking(false);
+      alert("Voice service not active. Check API and Billing settings.");
     }
   };
 
-  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Final SPA Draft...</div>;
+  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading SPA Draft...</div>;
 
   return (
     <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
       
-      {/* RAW BACKGROUND LAYER */}
       <div className="no-print" style={{ 
         position: 'fixed', inset: 0, zIndex: -1, 
         backgroundImage: "url('/legal-bg.jpg')", 
         backgroundSize: 'cover', backgroundPosition: 'center' 
       }}></div>
 
-      {/* TOP NAVIGATION */}
-      <div className="no-print" style={{ maxWidth: '900px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' }}>
+      <div className="no-print" style={navWrapper}>
         <button onClick={() => router.back()} style={navBtnStyle}>← Back to Form</button>
         
         <div style={{ display: 'flex', gap: '10px' }}>
-          {/* NEW FEATURE: LISTEN BUTTON */}
           <button onClick={handleListen} style={{ ...navBtnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1' }}>
-            {isSpeaking ? 'Stop Listening' : '🔊 Listen to Draft'}
+            {isSpeaking ? '🛑 Stop Listening' : '🔊 Listen to Draft'}
           </button>
-          <button onClick={() => window.print()} style={{ ...navBtnStyle, backgroundColor: '#10b981' }}>Print Final Document</button>
+          <button onClick={() => window.print()} style={{ ...navBtnStyle, backgroundColor: '#10b981' }}>Print Document</button>
         </div>
       </div>
 
-      {/* 3. THE COMPLETE DOCUMENT: ZERO BLANKS, NO GAPS */}
       <div style={documentSheetStyle}>
         <div style={{ ...legalBodyStyle, whiteSpace: 'pre-line' }}>
-            {translatedBody || "Generating Final Draft..."}
+            {translatedBody || "Processing Legal Draft..."}
         </div>
 
-        {/* 4. SIGNATURES */}
         <div style={{ marginTop: '80px', display: 'flex', justifyContent: 'space-between' }}>
           <div style={sigBlock}><div style={sigLine}></div><p><strong>WITNESS</strong></p></div>
           <div style={sigBlock}><div style={sigLine}></div><p><strong>SIGNATURE OF PRINCIPAL</strong></p></div>
@@ -131,10 +137,10 @@ export default function SPAHouseDraft() {
   );
 }
 
-// STYLES MAINTAINED EXACTLY
+// STYLES
+const navWrapper = { maxWidth: '900px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' };
 const documentSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', boxShadow: '0 10px 40px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif" };
-const headerStyle = { textAlign: 'center' as const, fontSize: '22px', fontWeight: 'bold', textDecoration: 'underline', marginBottom: '40px' };
-const legalBodyStyle = { lineHeight: '2.0', textAlign: 'justify' as const, color: '#000', fontSize: '25px' };
-const navBtnStyle = { padding: '12px 20px', borderRadius: '10px', border: 'none', backgroundColor: '#1e293b', color: 'white', cursor: 'pointer', fontWeight: 'bold' };
+const legalBodyStyle = { lineHeight: '2.0', textAlign: 'justify' as const, color: '#000', fontSize: '20px' };
+const navBtnStyle = { padding: '12px 20px', borderRadius: '10px', border: 'none', color: 'white', backgroundColor: '#1e293b', cursor: 'pointer', fontWeight: 'bold' as const };
 const sigBlock = { textAlign: 'center' as const };
 const sigLine = { borderBottom: '2px solid black', width: '200px', marginBottom: '10px' };
