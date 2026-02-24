@@ -24,17 +24,36 @@ export default function GiftDeedHouseForm() {
   };
 
   const handleGenerateDraft = () => {
+    // SAVE DATA LOCALLY TO RETRIEVE IN DRAFT PAGE
     localStorage.setItem('giftDeedData', JSON.stringify(formData));
     router.push('/gift-deed-house-draft'); 
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', padding: '40px 20px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '30px', boxShadow: '0 20px 50px rgba(0,0,0,0.05)' }}>
+    <div style={{ 
+      minHeight: '100vh', 
+      backgroundImage: "url('/legal-bg.jpg')", // Background Added
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundAttachment: 'fixed',
+      padding: '40px 20px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    }}>
+      <div style={{ 
+        maxWidth: '1100px', 
+        width: '100%',
+        margin: '0 auto', 
+        backgroundColor: 'rgba(255, 255, 255, 0.96)', // Glass effect for readability
+        padding: '50px', 
+        borderRadius: '30px', 
+        boxShadow: '0 20px 50px rgba(0,0,0,0.2)' 
+      }}>
         
         {/* Header with Switcher */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <button onClick={() => router.back()} style={{ padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white' }}>
+          <button onClick={() => router.back()} style={{ padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white', fontWeight: 'bold' }}>
             ← {t.backToSelection || "Back"}
           </button>
           <LanguageSwitcher />
@@ -143,7 +162,7 @@ export default function GiftDeedHouseForm() {
   );
 }
 
-const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px' };
+const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px', backgroundColor: '#fff' };
 const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase' as const };
-const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1' };
-const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px' };
+const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1', outline: 'none' };
+const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.5)' };

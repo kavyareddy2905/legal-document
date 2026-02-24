@@ -1,130 +1,144 @@
 "use client";
-import React, { useEffect, useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-
-// THE INTERFACE: Defines every data point from your form to prevent errors 
-interface DeathSaleData {
-  execDay?: string; execMonth?: string; execYear?: string; execPlace?: string;
-  vendorName?: string; vendorRelation?: string; vendorFather?: string; vendorAge?: string; vendorOcc?: string; vendorAddress?: string; vendorAadhar?: string;
-  vendeeName?: string; vendeeRelation?: string; vendeeFather?: string; vendeeAge?: string; vendeeOcc?: string; vendeeAddress?: string; vendeeAadhar?: string;
-  deceasedName?: string; deathState?: string; deathRegNo?: string; deathDate?: string; deathCertIssuer?: string;
-  heirCertLetterDate?: string; heirCertIssuer?: string;
-  plotNo?: string; surveyNo?: string; areaSqYds?: string; areaSqMtrs?: string; situation?: string;
-  totalConsideration?: string; considerationWords?: string;
-  north?: string; south?: string; east?: string; west?: string;
-  valPerSqYd?: string; totalMarketValue?: string;
-  receiptDate?: string;
-}
+import { useLanguage } from '../context/LanguageContext';
+import { Volume2, Square } from 'lucide-react';
 
 export default function DeathSaleDeedDraft() {
   const router = useRouter();
-  const [data, setData] = useState<DeathSaleData | null>(null);
+  const { lang } = useLanguage();
+  const [data, setData] = useState<any>(null);
+  const [isSpeaking, setIsSpeaking] = useState(false);
 
   useEffect(() => {
     const saved = localStorage.getItem('deathSaleDeedData');
     if (saved) {
       setData(JSON.parse(saved));
     }
+    return () => {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+    };
   }, []);
 
-  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Final Sale Deed...</div>;
+  const getVal = (val: any) => (val ? val : "________________");
+
+  const generateContent = (f: any, activeLang: string) => {
+    if (!f) return "";
+
+    if (activeLang === 'te') {
+      return `మరణానంతర విక్రయ పత్రం (DEATH SALE DEED)
+ఈ విక్రయ పత్రం ఈ ${getVal(f.execDay)} తేదీ ${getVal(f.execMonth)}, ${getVal(f.execYear)} నాడు ${getVal(f.execPlace)} వద్ద చేయబడినది:
+
+శ్రీ/శ్రీమతి ${getVal(f.vendorName)} ${getVal(f.vendorRelation)} ${getVal(f.vendorFather)}, వయస్సు ${getVal(f.vendorAge)} సంవత్సరాలు, వృత్తి: ${getVal(f.vendorOcc)}, నివాసం ${getVal(f.vendorAddress)}, ఆధార్ నం.${getVal(f.vendorAadhar)}। (ఇకపై “విక్రేత” అని పిలువబడును) మొదటి పక్షం।
+
+పక్షమున
+
+శ్రీ/శ్రీమతి ${getVal(f.vendeeName)} ${getVal(f.vendeeRelation)} ${getVal(f.vendeeFather)}, వయస్సు ${getVal(f.vendeeAge)} సంవత్సరాలు, నివాసం ${getVal(f.vendeeAddress)}, ఆధార్ నం.${getVal(f.vendeeAadhar)}। (ఇకపై “కొనుగోలుదారు (VENDEE)” అని పిలువబడును) రెండవ పక్షం।
+
+కాగా విక్రేత ఓపెన్ ప్లాట్ నం.${getVal(f.plotNo)}, సర్వే నం.${getVal(f.surveyNo)}, విస్తీర్ణం ${getVal(f.areaSqYds)} చదరపు గజాలు లేదా ${getVal(f.areaSqMtrs)} చదరపు మీటర్లు, ${getVal(f.situation)} వద్ద ఉన్న ఆస్తికి పూర్తి యజమాని। ఈ ఆస్తి డాక్యుమెంట్ నం.${getVal(f.saleDeedNo)}/${getVal(f.saleDeedYear)} ద్వారా S.R.O.${getVal(f.sroOffice)} లో నమోదు చేయబడింది.
+
+${getVal(f.deathState)} ప్రభుత్వం లేట్ శ్రీ/శ్రీమతి ${getVal(f.deceasedName)} గారి పేరున మరణ ధృవపత్రం నమోదు నం.${getVal(f.deathRegNo)}, తేదీ:${getVal(f.deathDate)} న జారీ చేసింది. విక్రేతల పేరున చట్టబద్ధ వారసుల ధృవపత్రం తేదీ:${getVal(f.heirCertLetterDate)} న ${getVal(f.heirCertIssuer)} ద్వారా జారీ చేయబడింది.
+
+విక్రేతలు కుటుంబ అవసరాలు మరియు వ్యక్తిగత విషయాల నిమిత్తం పై ఆస్తిని మొత్తం రూ.${getVal(f.totalConsideration)}/- (${getVal(f.considerationWords)}) కు విక్రయించేందుకు అంగీకరించారు.
+
+షెడ్యూల్ ఆఫ్ ప్రాపర్టీ: ఓపెన్ ప్లాట్ నం.${getVal(f.plotNo)}, సర్వే నం.${getVal(f.surveyNo)}, విస్తీర్ణం ${getVal(f.areaSqYds)} చదరపు గజాలు, ${getVal(f.situation)} వద్ద ఉన్నది.
+సరిహద్దులు: ఉత్తరం: ${getVal(f.north)}, దక్షిణం: ${getVal(f.south)}, తూర్పు: ${getVal(f.east)}, పడమర: ${getVal(f.west)}।
+
+రసీదు: నేను శ్రీ/శ్రీమతి ${getVal(f.vendorName)} తేదీ ${getVal(f.receiptDate)} నాడు మొత్తం రూ.${getVal(f.totalConsideration)}/- స్వీకరించాను.`;
+    }
+
+    if (activeLang === 'hi') {
+      return `मृत्यु उपरांत विक्रय विलेख (DEATH SALE DEED)
+यह विक्रय विलेख आज दिनांक ${getVal(f.execDay)} ${getVal(f.execMonth)}, ${getVal(f.execYear)} को ${getVal(f.execPlace)} पर निष्पादित किया गया:
+
+श्री/श्रीमती ${getVal(f.vendorName)} ${getVal(f.vendorRelation)} ${getVal(f.vendorFather)}, आयु ${getVal(f.vendorAge)} वर्ष, निवासी ${getVal(f.vendorAddress)}, आधार संख्या ${getVal(f.vendorAadhar)}। (“विक्रेता”) प्रथम पक्ष।
+
+के पक्ष में
+
+श्री/श्रीमती ${getVal(f.vendeeName)} ${getVal(f.vendeeRelation)} ${getVal(f.vendeeFather)}, निवासी ${getVal(f.vendeeAddress)}, आधार संख्या ${getVal(f.vendeeAadhar)}। (“क्रेता”) द्वितीय पक्ष।
+
+जबकि विक्रेता प्लॉट संख्या ${getVal(f.plotNo)}, सर्वे संख्या ${getVal(f.surveyNo)}, क्षेत्रफल ${getVal(f.areaSqYds)} वर्ग गज, स्थित ${getVal(f.situation)} का पूर्ण स्वामी है। यह दस्तावेज संख्या ${getVal(f.saleDeedNo)}/${getVal(f.saleDeedYear)} के माध्यम से S.R.O. ${getVal(f.sroOffice)} में पंजीकृत है।
+
+जबकि ${getVal(f.deathState)} सरकार द्वारा ${getVal(f.deceasedName)} के नाम मृत्यु प्रमाण पत्र पंजीकरण संख्या ${getVal(f.deathRegNo)}, दिनांक ${getVal(f.deathDate)} को जारी किया गया है। विधिक उत्तराधिकारी प्रमाण पत्र दिनांक ${getVal(f.heirCertLetterDate)} को ${getVal(f.heirCertIssuer)} द्वारा जारी किया गया है।
+
+विक्रेताओं ने उक्त संपत्ति को कुल मूल्य रु.${getVal(f.totalConsideration)}/- (${getVal(f.considerationWords)}) में बेचने का प्रस्ताव दिया है।
+
+संपत्ति की अनुसूची: प्लॉट संख्या ${getVal(f.plotNo)}, सर्वे संख्या ${getVal(f.surveyNo)}, क्षेत्रफल ${getVal(f.areaSqYds)} वर्ग गज।
+सीमाएं: उत्तर: ${getVal(f.north)}, दक्षिण: ${getVal(f.south)}, पूर्व: ${getVal(f.east)}, पश्चिम: ${getVal(f.west)}।
+
+रसीद: मैंने श्री/श्रीमती ${getVal(f.vendorName)} ने आज रु.${getVal(f.totalConsideration)}/- प्राप्त किए।`;
+    }
+
+    return `DEATH SALE DEED
+THIS SALE DEED is made and executed on this ${getVal(f.execDay)} day of ${getVal(f.execMonth)}, ${getVal(f.execYear)} at ${getVal(f.execPlace)} by:-
+
+Mr/Mrs ${getVal(f.vendorName)} ${getVal(f.vendorRelation)} ${getVal(f.vendorFather)}, AGED ${getVal(f.vendorAge)} YEARS, R/O ${getVal(f.vendorAddress)}. AADHAR NO.${getVal(f.vendorAadhar)}. (Hereinafter called the VENDOR) of the first part.
+
+IN FAVOUR OF
+
+Mr/Mrs ${getVal(f.vendeeName)} ${getVal(f.vendeeRelation)} ${getVal(f.vendeeFather)}, AGED ${getVal(f.vendeeAge)} YEARS, R/O ${getVal(f.vendeeAddress)}. AADHAR NO.${getVal(f.vendeeAadhar)}. (Hereinafter called the VENDEE) of the Second part.
+
+WHEREAS the VENDOR is the absolute Owner of the Open Plot bearing No.${getVal(f.plotNo)}, in Sy.No.${getVal(f.surveyNo)}, admeasuring ${getVal(f.areaSqYds)} Sq.Yards, Situated at ${getVal(f.situation)}. Vide Regd. Sale deed Doct.No.${getVal(f.saleDeedNo)}/${getVal(f.saleDeedYear)} at S.R.O.${getVal(f.sroOffice)}.
+
+WHEREAS GOVERNMENT OF ${getVal(f.deathState)}, has issued a Death Certificate in favour of Late ${getVal(f.deceasedName)}, Vide Reg. No.${getVal(f.deathRegNo)}, Dated:${getVal(f.deathDate)}, issued by ${getVal(f.deathCertIssuer)}. Legal Heir Certificate issued in favour of Vendors Dated:${getVal(f.heirCertLetterDate)} by ${getVal(f.heirCertIssuer)}.
+
+AND WHEREAS the VENDORS have jointly offered to sell the property for a total consideration of Rs.${getVal(f.totalConsideration)}/- (${getVal(f.considerationWords)}) for family necessities.
+
+SCHEDULE: Open Plot No.${getVal(f.plotNo)}, Sy.No.${getVal(f.surveyNo)}, Area ${getVal(f.areaSqYds)} Sq.Yds, Situated at ${getVal(f.situation)}.
+BOUNDARIES: NORTH: ${getVal(f.north)}, SOUTH: ${getVal(f.south)}, EAST: ${getVal(f.east)}, WEST: ${getVal(f.west)}.
+
+In witness whereof the parties have signed this Sale Deed.`;
+  };
+
+  const handleToggleSpeech = () => {
+    if (isSpeaking) {
+      window.speechSynthesis.cancel();
+      setIsSpeaking(false);
+      return;
+    }
+    setIsSpeaking(true);
+    const textToRead = generateContent(data, lang);
+    const utterance = new SpeechSynthesisUtterance(textToRead);
+    const voiceMap: { [key: string]: string } = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
+    utterance.lang = voiceMap[lang] || 'en-IN';
+    utterance.rate = 0.9;
+    utterance.onend = () => setIsSpeaking(false);
+    window.speechSynthesis.speak(utterance);
+  };
+
+  if (!data) return <div style={{textAlign:'center', padding:'100px'}}>Loading...</div>;
 
   return (
-    <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
-      {/* Background Styling */}
-      <div style={{ position: 'fixed', inset: 0, zIndex: -1, backgroundColor: '#f8fafc' }}></div>
-
-      {/* Navigation Controls */}
-      <div style={navWrapper}>
-        <button onClick={() => router.back()} style={navBtn}>← Edit Form</button>
-        <button onClick={() => window.print()} style={{ ...navBtn, backgroundColor: '#10b981' }}>Print to PDF</button>
-      </div>
-
-      <div style={docSheet}>
-        <h1 style={headerStyle}>SALE DEED</h1>
+    <div style={{ 
+      minHeight: '100vh', 
+      display: 'flex', 
+      alignItems: 'center', 
+      justifyContent: 'center', 
+      backgroundImage: "url('/legal-bg.jpg')", 
+      backgroundSize: 'cover', 
+      backgroundPosition: 'center', 
+      backgroundAttachment: 'fixed', 
+      padding: '20px' 
+    }}>
+      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.96)', padding: '40px', borderRadius: '24px', width: '95%', maxWidth: '1000px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}>
         
-        <div style={legalBody}>
-          <p>
-            THIS SALE DEED is made and executed on this <strong>{data.execDay}</strong> day of <strong>{data.execMonth}</strong>, <strong>{data.execYear}</strong> at <strong>{data.execPlace}</strong> by:- [cite: 34]
-          </p>
-          
-          <p>
-            <strong>{data.vendorName}</strong> {data.vendorRelation} <strong>{data.vendorFather}</strong>, AGED <strong>{data.vendorAge}</strong> YEARS, OCCUPATION: <strong>{data.vendorOcc}</strong>, R/O H.NO.<strong>{data.vendorAddress}</strong>. AADHAR NO.<strong>{data.vendorAadhar}</strong>. (Hereinafter called the <strong>VENDOR</strong>) of the first part. [cite: 34, 35]
-          </p>
-          
-          <p style={{ textAlign: 'center', fontWeight: 'bold', margin: '15px 0' }}>IN FAVOUR OF</p>
-          
-          <p>
-            <strong>{data.vendeeName}</strong> {data.vendeeRelation} <strong>{data.vendeeFather}</strong>, AGED <strong>{data.vendeeAge}</strong> YEARS, OCCUPATION: <strong>{data.vendeeOcc}</strong>, R/O H.NO.<strong>{data.vendeeAddress}</strong>. AADHAR NO.<strong>{data.vendeeAadhar}</strong>. (Hereinafter called the <strong>VENDEE</strong>) of the Second part. [cite: 36, 37]
-          </p>
+        <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
+          <button onClick={() => router.back()} style={btnStyle}>← Edit Details</button>
+          <div style={{ display: 'flex', gap: '10px' }}>
+            <button onClick={handleToggleSpeech} style={{ ...btnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1', color: 'white', display: 'flex', alignItems: 'center', gap: '8px' }}>
+              {isSpeaking ? <Square size={16}/> : <Volume2 size={16}/>} {isSpeaking ? 'Stop Reading' : 'Listen Draft'}
+            </button>
+            <button onClick={() => window.print()} style={{ ...btnStyle, backgroundColor: '#10b981', color: 'white' }}>🖨️ Print PDF</button>
+          </div>
+        </div>
 
-          <p style={contdStyle}>Contd.2-2-</p>
-          <p>
-            The terms the VENDORS and THE VENDEE herein used shall wherever the context so admits mean and include their executors, successors, legal representatives, administrators and assignees etc., [cite: 37]
-          </p>
-
-          <p>
-            <strong>WHEREAS</strong> the VENDOR is the absolute Owner of the Open Plot bearing No.<strong>{data.plotNo}</strong>, in Sy.No.<strong>{data.surveyNo}</strong>, admeasuring an area of <strong>{data.areaSqYds}</strong> Sq.Yards or equivalent to <strong>{data.areaSqMtrs}</strong> Sq.meters, Situated at <strong>{data.situation}</strong>. [cite: 37]
-          </p>
-          
-          <p>
-            <strong>WHEREAS</strong> GOVERNMENT OF <strong>{data.deathState}</strong>, has issued a Death Certificate in favour of <strong>{data.deceasedName}</strong>, Vide Registration No.<strong>{data.deathRegNo}</strong>, Dated:<strong>{data.deathDate}</strong>, issued by <strong>{data.deathCertIssuer}</strong>. [cite: 40] Legal Heir Certificate issued in favour of Vendors Vide Letter Bearing Dated:<strong>{data.heirCertLetterDate}</strong>, issued by <strong>{data.heirCertIssuer}</strong>. [cite: 41]
-          </p>
-
-          <p>
-            <strong>AND WHEREAS</strong> the VENDORS have jointly offered to sell the above said property, free from all encumbrances, for a total consideration of Rs.<strong>{data.totalConsideration}</strong>/- and the VENDEE agreed to purchase the same for the said consideration. [cite: 42]
-          </p>
-          
-          <p>
-            <strong>WHEREAS</strong> the VENDORS have already received from the said VENDEE the said consideration of Rs.<strong>{data.totalConsideration}</strong>/- (Rupees <strong>{data.considerationWords}</strong> ONLY) the receipt of which the VENDORS hereby admits and acknowledged. [cite: 43]
-          </p>
-
-          <p style={contdStyle}>Contd..3-3-</p>
-          <p>
-            <strong>NOW THEREFORE</strong> this DEED OF SALE witnesses that in pursuance of the said agreement, and in consideration of the sum of Rs.<strong>{data.totalConsideration}</strong>/- already received by the VENDORS, the said VENDORS as absolute owner does hereby sell transfer and convey the property to the VENDEE. [cite: 44]
-          </p>
-
-          <p>The Property is free from all encumbrances, charges, mortgages, or court attachments and it is not subject to any other litigation. [cite: 49]</p>
-
-          <p style={{ fontWeight: 'bold', textDecoration: 'underline', marginTop: '20px' }}>SCHEDULE OF THE PROPERTY</p>
-          <p>
-            All that the Open Plot bearing No.<strong>{data.plotNo}</strong>, in Sy.No.<strong>{data.surveyNo}</strong>, admeasuring an area of <strong>{data.areaSqYds}</strong> Sq.Yards or equivalent to <strong>{data.areaSqMtrs}</strong> Sq.meters, Situated at <strong>{data.situation}</strong>. [cite: 56]
-          </p>
-          
-          <p>
-            <strong>BOUNDARIES AS FOLLOWS:</strong><br />
-            NORTH : <strong>{data.north}</strong>, SOUTH : <strong>{data.south}</strong>, EAST : <strong>{data.east}</strong>, WEST : <strong>{data.west}</strong>. [cite: 57]
-          </p>
-
-          <p style={contdStyle}>Contd..4-4-</p>
-          <p style={{ fontWeight: 'bold' }}>STATEMENT REGARDING THE MARKET VALUE OF SCHEDULE PROPERTY</p>
-          <table style={tableStyle}>
-            <thead>
-              <tr>
-                <th style={tdStyle}>Area in Sq.Yds</th>
-                <th style={tdStyle}>Value per Sq. Yard</th>
-                <th style={tdStyle}>Total Value</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style={tdStyle}><strong>{data.areaSqYds}</strong></td>
-                <td style={tdStyle}><strong>{data.valPerSqYd}</strong></td>
-                <td style={tdStyle}><strong>{data.totalMarketValue}</strong></td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style={signatureSection}>
-            <div style={{ flex: 1 }}>
-              <p><strong>WITNESSES:</strong></p>
-              <p style={{ marginTop: '20px' }}>1. ____________________</p>
-              <p style={{ marginTop: '20px' }}>2. ____________________</p>
-            </div>
-            <div style={{ flex: 1, textAlign: 'right' }}>
-              <p style={{ marginBottom: '50px' }}><strong>(SIGNATURE OF THE VENDOR)</strong></p>
-              <p><strong>(SIGNATURE OF THE VENDEE)</strong></p>
-            </div>
+        <div style={docSheet}>
+          <div style={{ whiteSpace: 'pre-line', textAlign: 'justify', fontSize: '16px', lineHeight: '2.2', color: '#1e293b', fontFamily: 'serif' }}>
+            {generateContent(data, lang)}
+          </div>
+          <div style={{ marginTop: '60px', display: 'flex', justifyContent: 'space-between' }}>
+             <div><div style={sigLine}></div><p><strong>VENDOR(S) SIGNATURE</strong></p></div>
+             <div><div style={sigLine}></div><p><strong>VENDEE SIGNATURE</strong></p></div>
           </div>
         </div>
       </div>
@@ -132,13 +146,6 @@ export default function DeathSaleDeedDraft() {
   );
 }
 
-// STYLES
-const docSheet: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', fontFamily: "'Times New Roman', serif", boxShadow: '0 10px 40px rgba(0,0,0,0.1)', color: '#000' };
-const headerStyle = { textAlign: 'center' as const, fontWeight: 'bold', textDecoration: 'underline', fontSize: '22px', marginBottom: '40px' };
-const legalBody = { lineHeight: '1.8', textAlign: 'justify' as const, fontSize: '15px' };
-const navWrapper = { maxWidth: '900px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' };
-const navBtn = { padding: '10px 20px', borderRadius: '8px', border: 'none', backgroundColor: '#1e293b', color: 'white', cursor: 'pointer', fontWeight: 'bold' };
-const contdStyle = { fontStyle: 'italic', fontSize: '13px', margin: '15px 0' };
-const tableStyle = { width: '100%', border: '1px solid black', borderCollapse: 'collapse' as const, textAlign: 'center' as const, marginTop: '10px' };
-const tdStyle = { border: '1px solid black', padding: '10px' };
-const signatureSection = { marginTop: '50px', display: 'flex', justifyContent: 'space-between' };
+const docSheet = { backgroundColor: 'white', padding: '60px', border: '1px solid #e2e8f0', borderRadius: '8px' };
+const btnStyle = { padding: '10px 20px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: 'bold' as const, backgroundColor: '#cbd5e1' };
+const sigLine = { borderBottom: '1.5px solid black', width: '200px', marginBottom: '10px' };

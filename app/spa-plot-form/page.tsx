@@ -5,166 +5,170 @@ import { useRouter } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
 import LanguageSwitcher from '../components/LanguageSwitcher';
 
-export default function SPAPlotForm() {
+export default function SPAHouseForm() {
   const router = useRouter();
   // 2. INITIALIZE HOOKS
   const { t, lang } = useLanguage();
-  
+
   const [formData, setFormData] = useState({
-    // 1. Executant Details
-    execName: '', execRelation: 'S/O', execFather: '', execAge: '', execOcc: '', execAddress: '', execAadhar: '', execPresentAddress: '',
-    // 2. Attorney Details
-    attName: '', attRelation: 'S/O', attFather: '', attAge: '', attOcc: '', attAddress: '', attAadhar: '',
-    // 3. Property Details
-    plotNo: '', surveyNo: '', areaSqYds: '', areaSqMtrs: '', situation: '',
-    saleDeedNo: '', saleDeedYear: '', sroOffice: '',
-    // 4. Boundaries
-    north: '', south: '', east: '', west: '',
-    // 5. Buyer Details for Admission
-    buyerName: '', buyerRelation: 'S/O', buyerFather: '', buyerAge: '', buyerOcc: '', buyerAddress: '', buyerAadhar: '',
-    // 6. Final Execution
-    execDay: '', execMonth: '', execYear: ''
+    // Principal Details (I, Mr/Mrs...)
+    pName: '', pRelation: 'S/O', pRelativeName: '', pAge: '', pOcc: '', pAddress: '', pAadhar: '', pResidingAt: '',
+    
+    // Attorney Details (Appoint Mr/Mrs...)
+    aName: '', aRelation: 'S/O', aRelativeName: '', aAge: '', aOcc: '', aAddress: '', aAadhar: '',
+    
+    // Property Details
+    plotNo: '', syNo: '', areaSqYds: '', areaSqMtrs: '', situation: '', 
+    saleDeedNo: '', regYear: '', sroOffice: '', pPresentlyAt: '',
+    
+    // Third Party (to be executed by...)
+    tpName: '', tpRelation: 'S/O', tpRelativeName: '', tpAge: '', tpOcc: '', tpAddress: '', tpAadhar: '',
+    
+    // Boundaries & Date
+    north: '', south: '', east: '', west: '', 
+    day: '', month: '', year: ''
   });
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const handleGenerate = () => {
-    localStorage.setItem('spaPlotData', JSON.stringify(formData));
-    router.push('/spa-plot-draft');
+  const handleGenerateDraft = () => {
+    // SAVE DATA LOCALLY TO RETRIEVE IN DRAFT PAGE
+    localStorage.setItem('spaDraftData', JSON.stringify(formData));
+    router.push('/spa-house-draft'); 
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', padding: '40px 20px' }}>
-      <div style={{ maxWidth: '1150px', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '30px', boxShadow: '0 25px 50px -12px rgba(0,0,0,0.1)' }}>
+    <div style={{ 
+      minHeight: '100vh', 
+      backgroundImage: "url('/legal-bg.jpg')", 
+      backgroundSize: 'cover',
+      backgroundPosition: 'center',
+      backgroundAttachment: 'fixed',
+      padding: '40px 20px',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center'
+    }}>
+      <div style={{ 
+        maxWidth: '1200px', 
+        width: '100%',
+        backgroundColor: 'rgba(255, 255, 255, 0.97)', 
+        padding: '50px', 
+        borderRadius: '30px', 
+        boxShadow: '0 20px 50px rgba(0,0,0,0.2)' 
+      }}>
         
-        {/* HEADER WITH BACK BUTTON & SWITCHER */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
-          <button onClick={() => router.back()} style={backBtnStyle}>
-            <span style={{ marginRight: '8px' }}>←</span> {t.backToSelection || "Back to Preview"}
-          </button>
+        {/* Header */}
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
+          <button onClick={() => router.back()} style={backBtnStyle}>← {t.back || "Back"}</button>
           <LanguageSwitcher />
         </div>
 
-        <h1 style={{ textAlign: 'center', fontWeight: '900', fontSize: '32px', color: '#0f172a', marginBottom: '8px' }}>
-          {lang === 'te' ? 'స్పెషల్ పవర్ ఆఫ్ అటార్నీ (ప్లాట్)' : lang === 'hi' ? 'विशेष मुख्तारनामा (प्लॉट)' : 'Special Power of Attorney (Plot)'}
+        <h1 style={{ textAlign: 'center', fontWeight: '800', fontSize: '28px', color: '#1e293b', marginBottom: '40px' }}>
+          {lang === 'te' ? 'స్పెషల్ పవర్ ఆఫ్ అటార్నీ వివరాలు' : lang === 'hi' ? 'विशेष पावर ऑफ अटॉर्नी विवरण' : 'SPA - Fill All Blanks'}
         </h1>
-        <p style={{ textAlign: 'center', color: '#64748b', marginBottom: '40px', fontSize: '16px' }}>
-          {lang === 'te' ? 'ఖరారు డ్రాఫ్ట్ కోసం అన్ని ఖాళీలను పూరించండి.' : lang === 'hi' ? 'अंतिम ड्राफ्ट के लिए सभी रिक्त स्थान भरें।' : 'Complete all blanks from the PDF proof to generate the final draft.'}
-        </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '30px' }}>
           
-          {/* 1. EXECUTANT DETAILS */}
+          {/* SECTION 1: THE PRINCIPAL (EXECUTANT) */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>
-              {lang === 'te' ? '1. ఎగ్జిక్యూటెంట్ (యజమాని) వివరాలు' : lang === 'hi' ? '1. निष्पादक (मालिक) विवरण' : '1. Executant (Principal) Details'}
-            </h2>
-            <input type="text" name="execName" placeholder="Executant Full Name" style={inputStyle} onChange={handleChange} />
+            <h2 style={sectionTitle}>{lang === 'te' ? '1. ప్రిన్సిపల్ (నేను)' : lang === 'hi' ? '1. प्रधान (मैं)' : '1. The Principal (Executant)'}</h2>
+            <input name="pName" placeholder="Your Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
-              <select name="execRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
+              <select name="pRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
                 <option value="S/O">S/O</option><option value="W/O">W/O</option><option value="D/O">D/O</option>
               </select>
-              <input type="text" name="execFather" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
+              <input name="pRelativeName" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
             </div>
             <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" name="execAge" placeholder="Age" style={inputStyle} onChange={handleChange} />
-              <input type="text" name="execOcc" placeholder="Occupation" style={inputStyle} onChange={handleChange} />
+              <input name="pAge" placeholder="Age" style={inputStyle} onChange={handleChange} />
+              <input name="pOcc" placeholder="Occupation" style={inputStyle} onChange={handleChange} />
             </div>
-            <input type="text" name="execAddress" placeholder="Permanent Address (H.No, Street, Village)" style={inputStyle} onChange={handleChange} />
-            <input type="text" name="execAadhar" placeholder="Executant Aadhar No." style={inputStyle} onChange={handleChange} />
-            <input type="text" name="execPresentAddress" placeholder="Presently Residing At (Complete Location)" style={inputStyle} onChange={handleChange} />
+            <input name="pAadhar" placeholder="Your Aadhar No." style={inputStyle} onChange={handleChange} />
+            <input name="pAddress" placeholder="Permanent Address (R/O)" style={inputStyle} onChange={handleChange} />
+            <input name="pPresentlyAt" placeholder="Currently Staying At (City/Country)" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 2. ATTORNEY DETAILS */}
+          {/* SECTION 2: THE ATTORNEY */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>
-              {lang === 'te' ? '2. అటార్నీ (ఏజెంట్) వివరాలు' : lang === 'hi' ? '2. अटॉर्नी (एजेंट) विवरण' : '2. Attorney (Agent) Details'}
-            </h2>
-            <input type="text" name="attName" placeholder="Attorney Full Name" style={inputStyle} onChange={handleChange} />
+            <h2 style={sectionTitle}>{lang === 'te' ? '2. అటార్నీ ప్రతినిధి' : lang === 'hi' ? '2. अटॉर्नी विवरण' : '2. The Attorney (Representative)'}</h2>
+            <input name="aName" placeholder="Attorney's Full Name" style={inputStyle} onChange={handleChange} />
             <div style={{ display: 'flex', gap: '10px' }}>
-              <select name="attRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
+              <select name="aRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
                 <option value="S/O">S/O</option><option value="W/O">W/O</option><option value="D/O">D/O</option>
               </select>
-              <input type="text" name="attFather" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
+              <input name="aRelativeName" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
             </div>
             <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" name="attAge" placeholder="Age" style={inputStyle} onChange={handleChange} />
-              <input name="attOcc" placeholder="Occupation" style={inputStyle} onChange={handleChange} />
+              <input name="aAge" placeholder="Age" style={inputStyle} onChange={handleChange} />
+              <input name="aOcc" placeholder="Occupation" style={inputStyle} onChange={handleChange} />
             </div>
-            <input type="text" name="attAddress" placeholder="Attorney Full Address (R/O)" style={inputStyle} onChange={handleChange} />
-            <input type="text" name="attAadhar" placeholder="Attorney Aadhar No." style={inputStyle} onChange={handleChange} />
+            <input name="aAadhar" placeholder="Attorney Aadhar No." style={inputStyle} onChange={handleChange} />
+            <input name="aAddress" placeholder="Attorney R/O Address" style={inputStyle} onChange={handleChange} />
           </section>
 
-          {/* 3. PROPERTY SCHEDULE */}
+          {/* SECTION 3: PROPERTY DETAILS */}
           <section style={sectionStyle}>
-            <h2 style={sectionTitle}>
-              {lang === 'te' ? '3. ఆస్తి షెడ్యూల్ మరియు సరిహద్దులు' : lang === 'hi' ? '3. संपत्ति अनुसूची और सीमाएं' : '3. Property Schedule & Boundaries'}
-            </h2>
+            <h2 style={sectionTitle}>{lang === 'te' ? '3. ఆస్తి వివరాలు' : lang === 'hi' ? '3. संपत्ति विवरण' : '3. Property Schedule (Plot)'}</h2>
             <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" name="plotNo" placeholder="Plot No." style={inputStyle} onChange={handleChange} />
-              <input type="text" name="surveyNo" placeholder="Sy. No." style={inputStyle} onChange={handleChange} />
+              <input name="plotNo" placeholder="Plot No." style={inputStyle} onChange={handleChange} />
+              <input name="syNo" placeholder="Survey (Sy) No." style={inputStyle} onChange={handleChange} />
             </div>
             <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" name="areaSqYds" placeholder="Area (Sq.Yds)" style={inputStyle} onChange={handleChange} />
-              <input type="text" name="areaSqMtrs" placeholder="Area (Sq.Mtrs)" style={inputStyle} onChange={handleChange} />
+              <input name="areaSqYds" placeholder="Area (Sq.Yds)" style={inputStyle} onChange={handleChange} />
+              <input name="areaSqMtrs" placeholder="Area (Sq.Mtrs)" style={inputStyle} onChange={handleChange} />
             </div>
-            <input type="text" name="situation" placeholder="Situated At (Location)" style={inputStyle} onChange={handleChange} />
+            <input name="situation" placeholder="Situated At (Location)" style={inputStyle} onChange={handleChange} />
+            <div style={{ display: 'flex', gap: '10px' }}>
+              <input name="saleDeedNo" placeholder="Purchase Deed No." style={inputStyle} onChange={handleChange} />
+              <input name="regYear" placeholder="Reg. Year" style={inputStyle} onChange={handleChange} />
+            </div>
+            <input name="sroOffice" placeholder="S.R.O. Office (e.g. Bhongir)" style={inputStyle} onChange={handleChange} />
+          </section>
+
+          {/* SECTION 4: THIRD PARTY & EXECUTION */}
+          <section style={sectionStyle}>
+            <h2 style={sectionTitle}>{lang === 'te' ? '4. సేల్ డీడ్ అమలు చేసే వ్యక్తి' : lang === 'hi' ? '4. विक्रय विलेख निष्पादक' : '4. Party Executing Sale Deed'}</h2>
+            <input name="tpName" placeholder="Full Name" style={inputStyle} onChange={handleChange} />
+            <div style={{ display: 'flex', gap: '10px' }}>
+               <select name="tpRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
+                <option value="S/O">S/O</option><option value="W/O">W/O</option><option value="D/O">D/O</option>
+              </select>
+              <input name="tpRelativeName" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
+            </div>
+            <input name="tpAadhar" placeholder="Aadhar No." style={inputStyle} onChange={handleChange} />
+            <div style={{ display: 'flex', gap: '10px', marginTop: '10px' }}>
+               <input name="day" placeholder="Day (e.g. 24th)" style={inputStyle} onChange={handleChange} />
+               <input name="month" placeholder="Month" style={inputStyle} onChange={handleChange} />
+               <input name="year" placeholder="Year" style={inputStyle} onChange={handleChange} />
+            </div>
+          </section>
+
+          {/* SECTION 5: BOUNDARIES */}
+          <section style={sectionStyle}>
+            <h2 style={sectionTitle}>{lang === 'te' ? '5. సరిహద్దులు' : lang === 'hi' ? '5. सीमाएं' : '5. Boundaries'}</h2>
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '10px' }}>
-              <input type="text" name="north" placeholder="Bound: NORTH" style={inputStyle} onChange={handleChange} />
-              <input type="text" name="south" placeholder="Bound: SOUTH" style={inputStyle} onChange={handleChange} />
-              <input type="text" name="east" placeholder="Bound: EAST" style={inputStyle} onChange={handleChange} />
-              <input type="text" name="west" placeholder="Bound: WEST" style={inputStyle} onChange={handleChange} />
+                <input name="north" placeholder="North" style={inputStyle} onChange={handleChange} />
+                <input name="south" placeholder="South" style={inputStyle} onChange={handleChange} />
+                <input name="east" placeholder="East" style={inputStyle} onChange={handleChange} />
+                <input name="west" placeholder="West" style={inputStyle} onChange={handleChange} />
             </div>
           </section>
 
-          {/* 4. BUYER & TITLE DETAILS */}
-          <section style={sectionStyle}>
-            <h2 style={sectionTitle}>
-              {lang === 'te' ? '4. కొనుగోలుదారు వివరాలు' : lang === 'hi' ? '4. खरीदार विवरण' : '4. Buyer Details (To Admit Sale)'}
-            </h2>
-            <input type="text" name="buyerName" placeholder="Target Buyer Full Name" style={inputStyle} onChange={handleChange} />
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <select name="buyerRelation" style={{...inputStyle, width: '90px'}} onChange={handleChange}>
-                <option value="S/O">S/O</option><option value="W/O">W/O</option><option value="D/O">D/O</option>
-              </select>
-              <input type="text" name="buyerFather" placeholder="Father/Husband Name" style={inputStyle} onChange={handleChange} />
-            </div>
-            <input type="text" name="buyerAddress" placeholder="Buyer Address" style={inputStyle} onChange={handleChange} />
-            <input type="text" name="buyerAadhar" placeholder="Buyer Aadhar No." style={inputStyle} onChange={handleChange} />
-            <hr style={{ margin: '10px 0', border: '0.5px solid #f1f5f9' }} />
-            <div style={{ display: 'flex', gap: '10px' }}>
-              <input type="text" name="saleDeedNo" placeholder="Title Doc No." style={inputStyle} onChange={handleChange} />
-              <input type="text" name="saleDeedYear" placeholder="Year" style={inputStyle} onChange={handleChange} />
-            </div>
-            <input type="text" name="sroOffice" placeholder="Registered at S.R.O. Office" style={inputStyle} onChange={handleChange} />
-          </section>
-
-          {/* 5. FINAL EXECUTION */}
-          <section style={{...sectionStyle, gridColumn: 'span 2'}}>
-            <h2 style={sectionTitle}>
-              {lang === 'te' ? '5. అమలు చేసిన తేదీ' : lang === 'hi' ? '5. निष्पादन की तिथि' : '5. Date of Execution'}
-            </h2>
-            <div style={{ display: 'flex', gap: '20px' }}>
-              <input type="text" name="execDay" placeholder="Day (e.g. 23rd)" style={inputStyle} onChange={handleChange} />
-              <input type="text" name="execMonth" placeholder="Month" style={inputStyle} onChange={handleChange} />
-              <input type="text" name="execYear" placeholder="Year" style={inputStyle} onChange={handleChange} />
-            </div>
-          </section>
         </div>
 
-        <button onClick={handleGenerate} style={submitBtnStyle}>
-          {lang === 'te' ? 'డ్రాఫ్ట్‌ను రూపొందించండి →' : lang === 'hi' ? 'ड्राफ्ट तैयार करें →' : 'Generate Draft →'}
+        <button onClick={handleGenerateDraft} style={submitBtnStyle}>
+          {lang === 'te' ? 'పూర్తి SPA డ్రాఫ్ట్‌ను రూపొందించండి →' : lang === 'hi' ? 'पूरा SPA ड्राफ्ट तैयार करें →' : 'Generate Full SPA Draft →'}
         </button>
       </div>
     </div>
   );
 }
 
-// STYLES MAINTAINED EXACTLY
-const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '15px', padding: '25px', border: '1px solid #f1f5f9', borderRadius: '20px', backgroundColor: '#fff' }
-const sectionTitle = { fontSize: '14px', fontWeight: '900', color: '#2563eb', marginBottom: '5px', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
-const inputStyle = { width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '15px', color: '#1e293b', outline: 'none' };
-const backBtnStyle = { padding: '12px 24px', borderRadius: '12px', border: '1px solid #e2e8f0', cursor: 'pointer', backgroundColor: '#fff', color: '#64748b', fontWeight: '600', display: 'flex', alignItems: 'center' };
-const submitBtnStyle = { width: '100%', padding: '22px', backgroundColor: '#2563eb', color: 'white', borderRadius: '16px', border: 'none', fontWeight: '800', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: '0 10px 15px -3px rgba(37, 99, 235, 0.3)' };
+const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px', backgroundColor: '#fff' };
+const sectionTitle = { fontSize: '12px', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase' as const, letterSpacing: '1px' };
+const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '14px' };
+const backBtnStyle = { padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white', fontWeight: 'bold' };
+const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.5)' };

@@ -31,8 +31,27 @@ export default function AgreementOfSaleHouseForm() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', backgroundColor: '#f8fafc', padding: '40px 20px' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '30px', boxShadow: '0 20px 50px rgba(0,0,0,0.05)' }}>
+    <div style={{ 
+      minHeight: '100vh', 
+      display: 'flex', 
+      alignItems: 'center', 
+      justifyContent: 'center', 
+      backgroundImage: "url('/legal-bg.jpg')", // Added Background Image
+      backgroundSize: 'cover', 
+      backgroundPosition: 'center',
+      backgroundAttachment: 'fixed',
+      padding: '40px 20px' 
+    }}>
+      {/* Semi-transparent container to improve form focus */}
+      <div style={{ 
+        maxWidth: '1100px', 
+        width: '100%',
+        margin: '0 auto', 
+        backgroundColor: 'rgba(255, 255, 255, 0.96)', // Slight transparency for glass effect
+        padding: '50px', 
+        borderRadius: '30px', 
+        boxShadow: '0 20px 50px rgba(0,0,0,0.2)' 
+      }}>
         
         {/* Header with Switcher */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>

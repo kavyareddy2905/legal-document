@@ -11,10 +11,8 @@ export default function HouseDocumentsPage() {
     { title: "Agreement of Sale", desc: "The foundational contract outlining terms before the final registration.", path: "/agreement-of-sale-house-preview" },
     { title: "Gift Sale Deed", desc: "Legal document for the transfer of house property as a gift to family or others.", path: "/gift-deed-house-preview" },
     { title: "Special Power of Attorney", desc: "Authorizes a specific person to act on your behalf for house-related legalities.", path: "/spa-house-preview" },
-    { title: "Cancellation House Deed", desc: "A legal document used to nullify or cancel a previously registered house deed.", path: "/cancellation-house-preview" },
-    { title: "Release Deposit of Title Deed", desc: "Document issued to release the title deeds after the clearance of a mortgage or loan.", path: "/release-deposit-house-preview" },
-    { title: "Partition Proof", desc: "Legal document for the partition of house property among joint owners.", path: "/partition-house-preview" },
-    { title: "Death Sale Deed", desc: "Document for house sale transfer specifically in cases involving deceased owners.", path: "/death-sale-deed-house-preview" }
+    { title: "Cancellation House Deed", desc: "A legal document used to nullify or cancel a previously registered house deed.", path: "/cancellation-house-preview" }
+    
   ];
 
   return (
