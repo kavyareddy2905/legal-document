@@ -39,8 +39,8 @@ export default function PartitionPlotPreview() {
   );
 }
 
-const sheetStyle = { backgroundColor: 'rgba(255,255,255,0.98)', padding: '60px', maxWidth: '850px', margin: '0 auto', borderRadius: '15px', fontFamily: 'serif' };
+const sheetStyle = { backgroundColor: 'rgba(255,255,255,0.98)', padding: '60px', maxWidth: '850px', margin: '0 auto', borderRadius: '4px', fontFamily: 'serif' };
 const headerStyle = { textAlign: 'center' as const, fontWeight: 'bold', textDecoration: 'underline', fontSize: '24px' };
 const legalBody = { lineHeight: '2.0', textAlign: 'justify' as const, fontSize: '15px', marginTop: '30px' };
-const submitBtn = { width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '10px', fontWeight: 'bold', cursor: 'pointer', marginTop: '30px' };
+const submitBtn = { width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginTop: '30px' };
 const backBtn = { marginBottom: '20px', padding: '8px 15px', cursor: 'pointer' };

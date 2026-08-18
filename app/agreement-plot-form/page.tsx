@@ -56,7 +56,7 @@ export default function AgreementPlotForm() {
         width: '100%',
         backgroundColor: 'rgba(255, 255, 255, 0.97)', 
         padding: '50px', 
-        borderRadius: '30px', 
+        borderRadius: '4px', 
         boxShadow: '0 20px 50px rgba(0,0,0,0.2)' 
       }}>
         
@@ -160,8 +160,8 @@ export default function AgreementPlotForm() {
   );
 }
 
-const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px', backgroundColor: '#fff' };
-const sectionTitle = { fontSize: '12px', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase' as const, letterSpacing: '1px' };
-const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '14px' };
-const backBtnStyle = { padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white', fontWeight: 'bold' };
-const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.5)' };
+const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '4px', backgroundColor: '#fff' };
+const sectionTitle = { fontSize: '12px', fontWeight: '800', color: '#0b1f3a', textTransform: 'uppercase' as const, letterSpacing: '1px' };
+const inputStyle = { width: '100%', padding: '14px', borderRadius: '4px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '14px' };
+const backBtnStyle = { padding: '8px 15px', borderRadius: '4px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white', fontWeight: 'bold' };
+const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: 'none' };

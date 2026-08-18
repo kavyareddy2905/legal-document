@@ -121,8 +121,8 @@ export default function AgreementOfSaleHousePreview() {
   }, [lang]);
 
   const buttonStyle = { 
-    width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', 
-    border: 'none', borderRadius: '12px', fontSize: '18px', fontWeight: 'bold', 
+    width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', 
+    border: 'none', borderRadius: '4px', fontSize: '18px', fontWeight: 'bold', 
     cursor: 'pointer', marginTop: '30px' 
   };
 
@@ -130,11 +130,11 @@ export default function AgreementOfSaleHousePreview() {
     <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
       <div style={{ position: 'fixed', inset: 0, zIndex: -1, backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', backgroundRepeat: 'no-repeat' }}></div>
 
-      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '60px', maxWidth: '900px', margin: '0 auto', borderRadius: '15px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif" }}>
+      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '60px', maxWidth: '900px', margin: '0 auto', borderRadius: '4px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif" }}>
         
         <LanguageSwitcher />
 
-        <button onClick={() => router.push('/house-details')} style={{ marginBottom: '20px', padding: '10px 15px', borderRadius: '8px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#64748b', fontWeight: 'bold' }}>
+        <button onClick={() => router.push('/house-details')} style={{ marginBottom: '20px', padding: '10px 15px', borderRadius: '4px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#64748b', fontWeight: 'bold' }}>
           ← {t.backToSelection || "Back"}
         </button>
 

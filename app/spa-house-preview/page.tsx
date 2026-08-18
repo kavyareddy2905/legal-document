@@ -102,7 +102,7 @@ export default function SPAHousePreview() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', backgroundAttachment: 'fixed', padding: '40px', display: 'flex', justifyContent: 'center' }}>
-      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '60px', maxWidth: '900px', borderRadius: '15px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: 'serif' }}>
+      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '60px', maxWidth: '900px', borderRadius: '4px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: 'serif' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
           <button onClick={() => router.back()} style={btnStyle}>← {t.back || "Back"}</button>
           <div style={{ display: 'flex', gap: '10px' }}>
@@ -112,9 +112,9 @@ export default function SPAHousePreview() {
         </div>
         <h1 style={{ textAlign: 'center', textDecoration: 'underline', fontSize: '24px', marginBottom: '30px' }}>{content.title}</h1>
         <div style={{ lineHeight: '2.2', textAlign: 'justify', fontSize: '17px', whiteSpace: 'pre-line' }}>{content.body}</div>
-        <button onClick={() => router.push('/spa-house-form')} style={{ ...btnStyle, width: '100%', marginTop: '30px', backgroundColor: '#3b82f6', color: 'white' }}>Proceed to Form →</button>
+        <button onClick={() => router.push('/spa-house-form')} style={{ ...btnStyle, width: '100%', marginTop: '30px', backgroundColor: '#0f4c81', color: 'white' }}>Proceed to Form →</button>
       </div>
     </div>
   );
 }
-const btnStyle = { padding: '10px 15px', borderRadius: '8px', cursor: 'pointer', border: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 'bold' };
+const btnStyle = { padding: '10px 15px', borderRadius: '4px', cursor: 'pointer', border: '1px solid #cbd5e1', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 'bold' };

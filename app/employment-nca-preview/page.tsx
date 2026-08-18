@@ -64,15 +64,17 @@ Name & Signature: ________________`;
   }, [lang]);
 
   return (
-    <div style={{ padding: '40px', background: '#f1f5f9', minHeight: '100vh' }}>
-      <div style={{ maxWidth: '850px', margin: '0 auto', background: 'white', padding: '50px', borderRadius: '15px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
-        <h2 style={{ textAlign: 'center', marginBottom: '30px', fontWeight: 'bold' }}>NCA PREVIEW</h2>
-        <div style={{ whiteSpace: 'pre-line', lineHeight: '2.0', fontSize: '18px', textAlign: 'justify', border: '1px solid #e2e8f0', padding: '40px', borderRadius: '10px' }}>
-          {body || "Loading Template..."}
-        </div>
-        <button 
-          onClick={() => router.push('/employment-nca-form')} 
-          style={{ display: 'block', width: '100%', marginTop: '30px', padding: '15px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '10px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+    <div className="gov-main">
+      <div className="gov-panel">
+        <h2 className="gov-title" style={{ textAlign: "center" }}>NCA PREVIEW</h2>
+        <article className="gov-doc" aria-label="Non-compete agreement preview">
+          {body || "Loading document…"}
+        </article>
+        <button
+          type="button"
+          className="gov-btn gov-btn--primary gov-btn--block"
+          style={{ marginTop: 24 }}
+          onClick={() => router.push('/employment-nca-form')}
         >
           Proceed to Fill NCA Details →
         </button>
@@ -81,4 +83,4 @@ Name & Signature: ________________`;
   );
 }
 
-export default function NCAPreview() { return <Suspense fallback={<div>Loading...</div>}><PreviewContent /></Suspense>; }
+export default function NCAPreview() { return <Suspense fallback={<div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>}><PreviewContent /></Suspense>; }

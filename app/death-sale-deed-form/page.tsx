@@ -198,11 +198,11 @@ export default function DeathSaleDeedForm() {
 }
 
 // STYLES
-const formCardStyle = { maxWidth: '1100px', width: '100%', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '30px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' };
+const formCardStyle = { maxWidth: '1100px', width: '100%', margin: '0 auto', backgroundColor: 'white', padding: '50px', borderRadius: '4px', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' };
 const titleStyle = { textAlign: 'center' as const, fontWeight: '900', fontSize: '28px', color: '#0f172a', marginBottom: '8px' };
 const subtitleStyle = { textAlign: 'center' as const, color: '#64748b', marginBottom: '40px' };
-const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px', backgroundColor: '#fff' };
-const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase' as const };
-const inputStyle = { width: '100%', padding: '14px', borderRadius: '12px', border: '1px solid #e2e8f0', fontSize: '15px', outline: 'none' };
-const backBtnStyle = { padding: '10px 20px', borderRadius: '10px', border: '1px solid #e2e8f0', cursor: 'pointer', marginBottom: '20px', backgroundColor: '#fff', fontWeight: 'bold' };
-const submitBtnStyle = { width: '100%', padding: '22px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '18px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: '0 10px 20px rgba(59, 130, 246, 0.2)' };
+const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '4px', backgroundColor: '#fff' };
+const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#0b1f3a', textTransform: 'uppercase' as const };
+const inputStyle = { width: '100%', padding: '14px', borderRadius: '4px', border: '1px solid #e2e8f0', fontSize: '15px', outline: 'none' };
+const backBtnStyle = { padding: '10px 20px', borderRadius: '4px', border: '1px solid #e2e8f0', cursor: 'pointer', marginBottom: '20px', backgroundColor: '#fff', fontWeight: 'bold' };
+const submitBtnStyle = { width: '100%', padding: '22px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: 'none' };

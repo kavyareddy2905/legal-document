@@ -152,7 +152,7 @@ export default function PartitionPlotPreview() {
         maxWidth: '950px', 
         width: '100%',
         margin: '0 auto', 
-        borderRadius: '15px', 
+        borderRadius: '4px', 
         boxShadow: '0 20px 50px rgba(0,0,0,0.2)', 
         fontFamily: "'Times New Roman', Times, serif" 
       }}>
@@ -191,5 +191,5 @@ export default function PartitionPlotPreview() {
 // Styling Constants
 const headerStyle: React.CSSProperties = { textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '24px', marginBottom: '40px', color: '#1e293b' };
 const legalTextStyle: React.CSSProperties = { lineHeight: '2.3', color: '#1e293b', textAlign: 'justify', fontSize: '16px' };
-const backBtnStyle: React.CSSProperties = { padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontWeight: 'bold', color: '#475569' };
-const proceedBtnStyle: React.CSSProperties = { width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', marginTop: '40px', fontSize: '16px', boxShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.5)' };
+const backBtnStyle: React.CSSProperties = { padding: '10px 20px', borderRadius: '4px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontWeight: 'bold', color: '#475569' };
+const proceedBtnStyle: React.CSSProperties = { width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', border: 'none', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginTop: '40px', fontSize: '16px', boxShadow: 'none' };

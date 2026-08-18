@@ -1,11 +1,39 @@
 import type { Metadata } from "next";
+import { Noto_Sans, Noto_Sans_Devanagari, Noto_Sans_Telugu, Noto_Serif } from "next/font/google";
 import "./globals.css";
-// 1. Import the LanguageProvider from your context folder
-import { LanguageProvider } from './context/LanguageContext';
+import { LanguageProvider } from "./context/LanguageContext";
+
+const notoSans = Noto_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  display: "swap",
+  variable: "--font-sans",
+});
+
+const notoDevanagari = Noto_Sans_Devanagari({
+  subsets: ["devanagari"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+  variable: "--font-deva",
+});
+
+const notoTelugu = Noto_Sans_Telugu({
+  subsets: ["telugu"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+  variable: "--font-telugu",
+});
+
+const notoSerif = Noto_Serif({
+  subsets: ["latin"],
+  weight: ["400", "600", "700"],
+  display: "swap",
+  variable: "--font-serif",
+});
 
 export const metadata: Metadata = {
-  title: "Legal Document Generator",
-  description: "Generate multilingual legal documents instantly",
+  title: "LegalDoc Assist | Digital Legal Documentation Service",
+  description: "Generate multilingual legal documents for professional drafting and registration preparation.",
 };
 
 export default function RootLayout({
@@ -14,26 +42,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
-      <body style={{ margin: 0, padding: 0 }}>
-        {/* 2. Wrap children in the Provider to fix the 'destructure property t' error */}
+    <html
+      lang="en"
+      className={`${notoSans.variable} ${notoDevanagari.variable} ${notoTelugu.variable} ${notoSerif.variable}`}
+    >
+      <body className={notoSans.className}>
+        <a href="#main-content" className="skip-link">
+          Skip to main content
+        </a>
         <LanguageProvider>
-          {/* RAW HIGH-QUALITY BACKGROUND LAYER */}
-          <div style={{ 
-            position: 'fixed', 
-            top: 0, 
-            left: 0, 
-            right: 0, 
-            bottom: 0, 
-            zIndex: -1,
-            backgroundImage: "url('/legal-bg.jpg')", 
-            backgroundSize: 'cover', 
-            backgroundPosition: 'center', 
-            backgroundRepeat: 'no-repeat'
-          }}></div>
-          
-          {/* Main Content Area */}
-          {children}
+          <div id="main-content">{children}</div>
         </LanguageProvider>
       </body>
     </html>

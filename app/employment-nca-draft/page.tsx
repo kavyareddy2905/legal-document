@@ -66,11 +66,11 @@ Witness 2:
   return (
     <div style={{ padding: '60px', background: 'white', minHeight: '100vh' }}>
       <div style={{ whiteSpace: 'pre-line', maxWidth: '850px', margin: '0 auto', fontSize: '18px', lineHeight: '2.2', textAlign: 'justify', fontFamily: 'serif' }}>
-        {finalBody || "Generating Final NCA Document..."}
+        {finalBody || "Generating document…"}
       </div>
-      <button onClick={() => window.print()} style={{ display: 'block', margin: '40px auto', padding: '15px 40px', backgroundColor: '#10b981', color: 'white', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>🖨️ Print Final NCA</button>
+      <button onClick={() => window.print()} style={{ display: 'block', margin: '40px auto', padding: '15px 40px', backgroundColor: '#1b7a4e', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>🖨️ Print Final NCA</button>
     </div>
   );
 }
 
-export default function NCADraft() { return <Suspense fallback={<div>Loading...</div>}><FinalContent /></Suspense>; }
+export default function NCADraft() { return <Suspense fallback={<div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>}><FinalContent /></Suspense>; }

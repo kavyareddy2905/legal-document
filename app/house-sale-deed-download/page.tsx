@@ -56,7 +56,7 @@ export default function HouseSaleDeedDownload() {
           <p>{current.body}</p>
         </div>
 
-        <button onClick={() => window.print()} style={{ marginTop: '50px', width: '100%', padding: '15px', backgroundColor: '#5cb85c', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
+        <button onClick={() => window.print()} style={{ marginTop: '50px', width: '100%', padding: '15px', backgroundColor: '#1b7a4e', color: 'white', border: 'none', borderRadius: '6px', fontWeight: 'bold', cursor: 'pointer' }}>
           Download as {lang} PDF
         </button>
       </div>

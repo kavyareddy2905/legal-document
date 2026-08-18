@@ -49,7 +49,7 @@ export default function AgreementOfSaleHouseForm() {
         margin: '0 auto', 
         backgroundColor: 'rgba(255, 255, 255, 0.96)', // Slight transparency for glass effect
         padding: '50px', 
-        borderRadius: '30px', 
+        borderRadius: '4px', 
         boxShadow: '0 20px 50px rgba(0,0,0,0.2)' 
       }}>
         
@@ -171,8 +171,8 @@ export default function AgreementOfSaleHouseForm() {
 }
 
 // STYLES MAINTAINED EXACTLY
-const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px', backgroundColor: '#fff' };
-const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#3b82f6', marginBottom: '8px', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
-const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '15px', outline: 'none' };
-const backBtnStyle = { padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white' };
-const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px' };
+const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '4px', backgroundColor: '#fff' };
+const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#0b1f3a', marginBottom: '8px', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
+const inputStyle = { width: '100%', padding: '14px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '15px', outline: 'none' };
+const backBtnStyle = { padding: '8px 15px', borderRadius: '4px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white' };
+const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px' };

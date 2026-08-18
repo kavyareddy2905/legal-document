@@ -11,11 +11,11 @@ export default function ReleaseDeedDraft() {
     if (savedData) setData(JSON.parse(savedData));
   }, []);
 
-  const actionBtn = { padding: '10px 20px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' };
+  const actionBtn = { padding: '10px 20px', backgroundColor: '#0f4c81', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' };
   const paperStyle: React.CSSProperties = { backgroundColor: 'white', width: '210mm', minHeight: '297mm', padding: '25mm', margin: '0 auto', boxShadow: '0 0 10px rgba(0,0,0,0.5)', fontFamily: 'serif' };
   const contentStyle: React.CSSProperties = { lineHeight: '2.2', textAlign: 'justify', fontSize: '15px', marginTop: '40px' };
 
-  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Release Data...</div>;
+  if (!data) return <div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>;
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#525659', padding: '40px 20px' }}>

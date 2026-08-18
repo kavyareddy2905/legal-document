@@ -61,12 +61,12 @@ export default function CancellationPlotPreview() {
     handleAutoTranslation();
   }, [lang]);
 
-  const backBtnStyle = { marginBottom: '20px', padding: '10px 15px', borderRadius: '8px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontWeight: 'bold' };
-  const proceedBtnStyle = { width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', marginTop: '30px' };
+  const backBtnStyle = { marginBottom: '20px', padding: '10px 15px', borderRadius: '4px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontWeight: 'bold' };
+  const proceedBtnStyle = { width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', border: 'none', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginTop: '30px' };
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9', padding: '40px' }}>
-      <div style={{ backgroundColor: 'white', padding: '60px', maxWidth: '900px', margin: '0 auto', borderRadius: '15px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: 'serif' }}>
+      <div style={{ backgroundColor: 'white', padding: '60px', maxWidth: '900px', margin: '0 auto', borderRadius: '4px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: 'serif' }}>
         
         {/* 5. ADD THE LANGUAGE SWITCHER */}
         <LanguageSwitcher />

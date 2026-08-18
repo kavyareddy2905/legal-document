@@ -126,8 +126,8 @@ export default function SPAHousePreview() {
   };
 
   const buttonStyle = { 
-    width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', 
-    border: 'none', borderRadius: '12px', fontSize: '18px', fontWeight: 'bold', 
+    width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', 
+    border: 'none', borderRadius: '4px', fontSize: '18px', fontWeight: 'bold', 
     cursor: 'pointer', marginTop: '30px' 
   };
 
@@ -149,21 +149,21 @@ export default function SPAHousePreview() {
         maxWidth: '900px', 
         width: '100%',
         margin: '0 auto', 
-        borderRadius: '20px', 
+        borderRadius: '4px', 
         boxShadow: '0 20px 50px rgba(0,0,0,0.2)', 
         fontFamily: 'serif' 
       }}>
         
         {/* Navigation & Tools Header */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <button onClick={() => router.push('/house-details')} style={{ padding: '10px 15px', borderRadius: '8px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#64748b', fontWeight: 'bold' }}>
+          <button onClick={() => router.push('/house-details')} style={{ padding: '10px 15px', borderRadius: '4px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', color: '#64748b', fontWeight: 'bold' }}>
             ← {t.backToSelection || "Back"}
           </button>
           
           <div style={{ display: 'flex', gap: '10px', alignItems: 'center' }}>
             <button 
               onClick={handleListen}
-              style={{ padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: isSpeaking ? '#ef4444' : '#f8fafc', color: isSpeaking ? 'white' : '#64748b', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 'bold' }}
+              style={{ padding: '8px 15px', borderRadius: '4px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: isSpeaking ? '#ef4444' : '#f8fafc', color: isSpeaking ? 'white' : '#64748b', display: 'flex', alignItems: 'center', gap: '5px', fontWeight: 'bold' }}
             >
               <Volume2 size={18} /> {isSpeaking ? "STOP" : (t.readAloud || "Listen")}
             </button>

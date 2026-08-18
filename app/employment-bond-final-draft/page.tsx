@@ -78,13 +78,13 @@ Name & Signature: ${f.witness2 || "N/A"}`;
     }
   }, [generate]);
 
-  if (!dataLoaded) return <div style={{padding: '50px', textAlign: 'center'}}>Loading data from form...</div>;
+  if (!dataLoaded) return <div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>;
 
   return (
     <div style={{ padding: '60px', background: '#f1f5f9', minHeight: '100vh' }}>
       <div className="no-print" style={{ maxWidth: '850px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' }}>
-        <button onClick={() => router.back()} style={{ padding: '10px 20px', cursor: 'pointer', borderRadius: '8px', border: '1px solid #ccc' }}>← Back to Form</button>
-        <button onClick={() => window.print()} style={{ padding: '10px 30px', backgroundColor: '#10b981', color: 'white', borderRadius: '8px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>🖨️ Print Final Bond</button>
+        <button onClick={() => router.back()} style={{ padding: '10px 20px', cursor: 'pointer', borderRadius: '4px', border: '1px solid #ccc' }}>← Back to Form</button>
+        <button onClick={() => window.print()} style={{ padding: '10px 30px', backgroundColor: '#1b7a4e', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}>🖨️ Print Final Bond</button>
       </div>
       
       <div style={{ backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', boxShadow: '0 10px 40px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif" }}>

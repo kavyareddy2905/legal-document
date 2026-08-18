@@ -1,30 +1,42 @@
-// No more API Keys needed! 
+export type SpeechController = {
+  pause: () => void;
+  resume: () => void;
+  currentTime: number;
+  onended: (() => void) | null;
+  onerror: (() => void) | null;
+  play: () => Promise<void>;
+};
 
-// 1. Hardcoded Translation Fallback
 export async function translateText(text: string, targetLang: string) {
-  // Since we are hardcoding templates in the components, 
+  // Since we are hardcoding templates in the components,
   // this function just returns the text to prevent errors.
-  return text; 
+  return text;
 }
 
-// 2. Free Browser-Native Text-to-Speech
-export async function speakText(text: string, langCode: string) {
+export async function speakText(text: string, langCode: string): Promise<SpeechController | null> {
   if (typeof window !== "undefined" && window.speechSynthesis) {
-    window.speechSynthesis.cancel(); // Stop any current voice
-    
+    window.speechSynthesis.cancel();
+
     const utterance = new SpeechSynthesisUtterance(text);
-    // Map to local system voices (Free and never expires)
-    const voiceMap: { [key: string]: string } = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
-    utterance.lang = voiceMap[langCode] || langCode; 
-    
-    window.speechSynthesis.speak(utterance);
-    
-    // Return a mock object to keep the "Stop" button logic working
-    return {
+    const voiceMap: { [key: string]: string } = { te: "te-IN", hi: "hi-IN", en: "en-IN" };
+    utterance.lang = voiceMap[langCode] || langCode;
+
+    const controller: SpeechController = {
       pause: () => window.speechSynthesis.pause(),
       resume: () => window.speechSynthesis.resume(),
-      currentTime: 0
+      currentTime: 0,
+      onended: null,
+      onerror: null,
+      play: async () => {
+        if (window.speechSynthesis.paused) window.speechSynthesis.resume();
+      },
     };
+
+    utterance.onend = () => controller.onended?.();
+    utterance.onerror = () => controller.onerror?.();
+    window.speechSynthesis.speak(utterance);
+
+    return controller;
   }
   return null;
 }

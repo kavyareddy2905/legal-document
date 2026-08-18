@@ -106,7 +106,7 @@ In witness whereof the parties have signed this Sale Deed.`;
     window.speechSynthesis.speak(utterance);
   };
 
-  if (!data) return <div style={{textAlign:'center', padding:'100px'}}>Loading...</div>;
+  if (!data) return <div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>;
 
   return (
     <div style={{ 
@@ -120,7 +120,7 @@ In witness whereof the parties have signed this Sale Deed.`;
       backgroundAttachment: 'fixed', 
       padding: '20px' 
     }}>
-      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.96)', padding: '40px', borderRadius: '24px', width: '95%', maxWidth: '1000px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}>
+      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.96)', padding: '40px', borderRadius: '4px', width: '95%', maxWidth: '1000px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}>
         
         <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
           <button onClick={() => router.back()} style={btnStyle}>← Edit Details</button>
@@ -128,7 +128,7 @@ In witness whereof the parties have signed this Sale Deed.`;
             <button onClick={handleToggleSpeech} style={{ ...btnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1', color: 'white', display: 'flex', alignItems: 'center', gap: '8px' }}>
               {isSpeaking ? <Square size={16}/> : <Volume2 size={16}/>} {isSpeaking ? 'Stop Reading' : 'Listen Draft'}
             </button>
-            <button onClick={() => window.print()} style={{ ...btnStyle, backgroundColor: '#10b981', color: 'white' }}>🖨️ Print PDF</button>
+            <button onClick={() => window.print()} style={{ ...btnStyle, backgroundColor: '#1b7a4e', color: 'white' }}>🖨️ Print PDF</button>
           </div>
         </div>
 
@@ -146,6 +146,6 @@ In witness whereof the parties have signed this Sale Deed.`;
   );
 }
 
-const docSheet = { backgroundColor: 'white', padding: '60px', border: '1px solid #e2e8f0', borderRadius: '8px' };
-const btnStyle = { padding: '10px 20px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: 'bold' as const, backgroundColor: '#cbd5e1' };
+const docSheet = { backgroundColor: 'white', padding: '60px', border: '1px solid #e2e8f0', borderRadius: '4px' };
+const btnStyle = { padding: '10px 20px', borderRadius: '4px', border: 'none', cursor: 'pointer', fontWeight: 'bold' as const, backgroundColor: '#cbd5e1' };
 const sigLine = { borderBottom: '1.5px solid black', width: '200px', marginBottom: '10px' };

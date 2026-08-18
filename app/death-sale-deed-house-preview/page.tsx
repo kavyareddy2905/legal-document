@@ -7,9 +7,9 @@ export default function DeathSaleDeedPreview() {
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9', padding: '40px' }}>
-      <div style={{ backgroundColor: 'white', padding: '60px', maxWidth: '900px', margin: '0 auto', borderRadius: '15px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: 'serif' }}>
+      <div style={{ backgroundColor: 'white', padding: '60px', maxWidth: '900px', margin: '0 auto', borderRadius: '4px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: 'serif' }}>
         
-        <button onClick={() => router.push('/house-details')} style={{ marginBottom: '20px', padding: '10px 15px', borderRadius: '8px', cursor: 'pointer' }}>
+        <button onClick={() => router.push('/house-details')} style={{ marginBottom: '20px', padding: '10px 15px', borderRadius: '4px', cursor: 'pointer' }}>
           ← Back to Selection
         </button>
 
@@ -45,7 +45,7 @@ export default function DeathSaleDeedPreview() {
           <p><strong>WITNESSES:</strong> 1.________________ 2.________________. SIGNATURE OF VENDOR[cite: 11].</p>
         </div>
 
-        <button onClick={() => router.push('/death-sale-deed-house-form')} style={{ width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', marginTop: '30px' }}>
+        <button onClick={() => router.push('/death-sale-deed-house-form')} style={{ width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', border: 'none', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginTop: '30px' }}>
           Proceed to Fill All Blanks →
         </button>
       </div>

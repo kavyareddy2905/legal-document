@@ -1,25 +1,47 @@
 "use client";
-import React, { createContext, useContext, useState, useEffect } from 'react';
-import { translations } from '../constants/translations';
+import React, { createContext, useCallback, useContext, useSyncExternalStore } from "react";
+import { translations } from "../constants/translations";
 
-const LanguageContext = createContext<any>(null);
+type Lang = keyof typeof translations;
+type TranslationSet = (typeof translations)["en"] & { back?: string };
+
+type LanguageContextValue = {
+  lang: Lang;
+  t: TranslationSet;
+  changeLanguage: (newLang: string) => void;
+};
+
+const LanguageContext = createContext<LanguageContextValue | null>(null);
+const listeners = new Set<() => void>();
+
+function emit() {
+  listeners.forEach((listener) => listener());
+}
+
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function getLang(): Lang {
+  if (typeof window === "undefined") return "en";
+  const saved = localStorage.getItem("appLanguage");
+  if (saved === "hi" || saved === "te") return saved;
+  return "en";
+}
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [lang, setLang] = useState('en');
+  const lang = useSyncExternalStore(subscribe, getLang, (): Lang => "en");
 
-  // Load language from storage on mount
-  useEffect(() => {
-    const saved = localStorage.getItem('appLanguage') || 'en';
-    setLang(saved);
+  const changeLanguage = useCallback((newLang: string) => {
+    const next: Lang = newLang === "hi" || newLang === "te" ? newLang : "en";
+    localStorage.setItem("appLanguage", next);
+    emit();
   }, []);
 
-  const changeLanguage = (newLang: string) => {
-    setLang(newLang);
-    localStorage.setItem('appLanguage', newLang);
-  };
-
-  // The 't' object contains all strings for the selected language
-  const t = translations[lang as keyof typeof translations] || translations.en;
+  const t = translations[lang];
 
   return (
     <LanguageContext.Provider value={{ lang, t, changeLanguage }}>
@@ -28,4 +50,10 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
-export const useLanguage = () => useContext(LanguageContext);
+export const useLanguage = () => {
+  const ctx = useContext(LanguageContext);
+  if (!ctx) {
+    throw new Error("useLanguage must be used within LanguageProvider");
+  }
+  return ctx;
+};

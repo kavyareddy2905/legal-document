@@ -2,14 +2,14 @@
 import React, { useEffect, useState, Suspense, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
-import { translateText, speakText } from '../utils/translator';
+import { translateText, speakText, type SpeechController } from '../utils/translator';
 
 function PreviewContent() {
   const router = useRouter();
   const { lang } = useLanguage();
   const [body, setBody] = useState("");
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<SpeechController | null>(null);
 
   useEffect(() => {
     // 100% WORD-FOR-WORD FROM PDF
@@ -67,14 +67,14 @@ Name & Signature: ________________`;
 
   return (
     <div style={{ padding: '40px', background: '#f1f5f9', minHeight: '100vh' }}>
-      <div style={{ maxWidth: '850px', margin: '0 auto', background: 'white', padding: '50px', borderRadius: '15px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
+      <div style={{ maxWidth: '850px', margin: '0 auto', background: 'white', padding: '50px', borderRadius: '4px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
         <h2 style={{ textAlign: 'center', marginBottom: '30px', fontWeight: 'bold' }}>SERVICE BOND PREVIEW</h2>
-        <div style={{ whiteSpace: 'pre-line', lineHeight: '2.0', fontSize: '18px', textAlign: 'justify', border: '1px solid #e2e8f0', padding: '40px', borderRadius: '10px' }}>
-          {body || "Loading Template..."}
+        <div style={{ whiteSpace: 'pre-line', lineHeight: '2.0', fontSize: '18px', textAlign: 'justify', border: '1px solid #e2e8f0', padding: '40px', borderRadius: '4px' }}>
+          {body || "Loading document…"}
         </div>
         <button 
           onClick={() => router.push('/employment-bond-form')} 
-          style={{ display: 'block', width: '100%', marginTop: '30px', padding: '15px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '10px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}
+          style={{ display: 'block', width: '100%', marginTop: '30px', padding: '15px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', cursor: 'pointer' }}
         >
           Proceed to Fill 17 Details →
         </button>
@@ -83,4 +83,4 @@ Name & Signature: ________________`;
   );
 }
 
-export default function BondPreview() { return <Suspense fallback={<div>Loading...</div>}><PreviewContent /></Suspense>; }
+export default function BondPreview() { return <Suspense fallback={<div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>}><PreviewContent /></Suspense>; }

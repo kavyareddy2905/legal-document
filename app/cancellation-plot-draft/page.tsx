@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 // IMPORT UTILITIES
 import { useLanguage } from '../context/LanguageContext';
-import { translateText, speakText } from '../utils/translator';
+import { translateText, speakText, type SpeechController } from '../utils/translator';
 
 interface RevocationData {
   execDay?: string; execMonth?: string; execYear?: string;
@@ -20,7 +20,7 @@ export default function CancellationPlotDraft() {
   const [data, setData] = useState<RevocationData | null>(null);
   const [translatedBody, setTranslatedBody] = useState("");
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const [currentAudio, setCurrentAudio] = useState<HTMLAudioElement | null>(null);
+  const [currentAudio, setCurrentAudio] = useState<SpeechController | null>(null);
 
   useEffect(() => {
     const saved = localStorage.getItem('cancellationPlotData');
@@ -81,9 +81,8 @@ export default function CancellationPlotDraft() {
     const voiceMap: { [key: string]: string } = { te: 'te-IN', hi: 'hi-IN', en: 'en-IN' };
     const audio = await speakText(translatedBody, voiceMap[lang] || 'en-IN');
     
-    if (audio instanceof HTMLAudioElement) {
+    if (audio) {
       setCurrentAudio(audio);
-      audio.play().catch(() => setIsSpeaking(false));
       audio.onended = () => {
         setIsSpeaking(false);
         setCurrentAudio(null);
@@ -93,7 +92,7 @@ export default function CancellationPlotDraft() {
     }
   };
 
-  if (!data) return <div style={{ padding: '100px', textAlign: 'center' }}>Loading Document...</div>;
+  if (!data) return <div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>;
 
   return (
     <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
@@ -103,7 +102,7 @@ export default function CancellationPlotDraft() {
           <button onClick={handleListen} style={{ ...navBtnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1' }}>
             {isSpeaking ? '🛑 Stop' : '🔊 Listen Draft'}
           </button>
-          <button onClick={() => window.print()} style={{ ...navBtnStyle, backgroundColor: '#3b82f6' }}>Print to PDF</button>
+          <button onClick={() => window.print()} style={{ ...navBtnStyle, backgroundColor: '#0f4c81' }}>Print to PDF</button>
         </div>
       </div>
 
@@ -130,7 +129,7 @@ export default function CancellationPlotDraft() {
 const navWrapper = { maxWidth: '850px', margin: '0 auto 20px auto', display: 'flex', justifyContent: 'space-between' };
 const documentSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', boxShadow: '0 10px 40px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif", color: '#000' };
 const legalBodyStyle = { lineHeight: '2.2', textAlign: 'justify' as const, fontSize: '18px' };
-const navBtnStyle = { padding: '12px 20px', borderRadius: '10px', border: 'none', color: 'white', backgroundColor: '#1e293b', cursor: 'pointer', fontWeight: 'bold' as const };
+const navBtnStyle = { padding: '12px 20px', borderRadius: '4px', border: 'none', color: 'white', backgroundColor: '#0b1f3a', cursor: 'pointer', fontWeight: 'bold' as const };
 const sigBlock = { textAlign: 'center' as const };
 const sigLine = { borderBottom: '2px solid black', width: '200px', marginBottom: '10px' };
 const headerStyle = { textAlign: 'center' as const, textDecoration: 'underline', fontWeight: 'bold', fontSize: '24px', marginBottom: '40px' };

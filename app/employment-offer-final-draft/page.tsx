@@ -3,7 +3,7 @@ import React, { useEffect, useState, Suspense, useCallback, useRef } from 'react
 import { useRouter } from 'next/navigation';
 // ADD THESE MISSING IMPORTS
 import { useLanguage } from '../context/LanguageContext'; 
-import { translateText, speakText } from '../utils/translator';
+import { translateText, speakText, type SpeechController } from '../utils/translator';
 
 interface OfferData {
   offerDate?: string;    empName?: string;         empAddress?: string;
@@ -20,7 +20,7 @@ function FinalDraftContent() {
   const [data, setData] = useState<OfferData | null>(null);
   const [finalBody, setFinalBody] = useState("");
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<SpeechController | null>(null);
 
   const generateFinalDocument = useCallback(async (f: OfferData) => {
     // WORD-TO-WORD WITH ALL 13 BLANKS
@@ -96,7 +96,7 @@ Date: ${f.acceptanceDate || "________________"}`;
     }
   };
 
-  if (!data) return <div style={{textAlign: 'center', padding: '50px'}}>Loading Final Draft...</div>;
+  if (!data) return <div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>;
 
   return (
     <div style={{ minHeight: '100vh', padding: '40px', backgroundColor: '#f1f5f9' }}>
@@ -113,7 +113,7 @@ Date: ${f.acceptanceDate || "________________"}`;
       </div>
       <div style={documentSheet}>
         <div style={{ whiteSpace: 'pre-line', lineHeight: '2.0', fontSize: '18px', textAlign: 'justify' }}>
-          {finalBody || "Preparing Final Document..."}
+          {finalBody || "Generating document…"}
         </div>
       </div>
     </div>
@@ -121,13 +121,13 @@ Date: ${f.acceptanceDate || "________________"}`;
 }
 
 export default function OfferFinalDraft() {
-  return <Suspense fallback={<div>Loading...</div>}><FinalDraftContent /></Suspense>;
+  return <Suspense fallback={<div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>}><FinalDraftContent /></Suspense>;
 }
 
 // CSS OBJECTS
 const navWrapper: React.CSSProperties = { display: 'flex', justifyContent: 'space-between', maxWidth: '850px', margin: '0 auto 20px auto' };
-const navBtn = { padding: '10px 20px', cursor: 'pointer', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: 'white', fontWeight: 'bold' };
-const listenBtn = { ...navBtn, backgroundColor: '#6366f1', color: 'white', border: 'none' };
+const navBtn = { padding: '10px 20px', cursor: 'pointer', borderRadius: '4px', border: '1px solid #cbd5e1', backgroundColor: 'white', fontWeight: 'bold' };
+const listenBtn = { ...navBtn, backgroundColor: '#0b1f3a', color: 'white', border: 'none' };
 const stopBtn = { ...navBtn, backgroundColor: '#ef4444', color: 'white', border: 'none' };
-const printBtn = { ...navBtn, backgroundColor: '#10b981', color: 'white', border: 'none' };
+const printBtn = { ...navBtn, backgroundColor: '#1b7a4e', color: 'white', border: 'none' };
 const documentSheet: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', boxShadow: '0 10px 40px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', serif" };
