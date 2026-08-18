@@ -18,7 +18,7 @@ export default function PartitionPlotDraft() {
     if (saved) setData(JSON.parse(saved));
   }, []);
 
-  if (!data) return <div style={{ textAlign: 'center', padding: '50px' }}>Loading Final Partition Draft...</div>;
+  if (!data) return <div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>;
 
   return (
     <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
@@ -62,4 +62,4 @@ export default function PartitionPlotDraft() {
 
 const docSheetStyle: React.CSSProperties = { backgroundColor: 'white', padding: '80px 60px', maxWidth: '850px', margin: '0 auto', fontFamily: "'Times New Roman', serif", boxShadow: '0 10px 40px rgba(0,0,0,0.2)' };
 const legalBodyStyle = { lineHeight: '2.0', textAlign: 'justify' as const, color: '#000', fontSize: '16px' };
-const printBtn = { marginTop: '40px', width: '100%', padding: '15px', backgroundColor: '#10b981', color: 'white', border: 'none', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold' };
+const printBtn = { marginTop: '40px', width: '100%', padding: '15px', backgroundColor: '#1b7a4e', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer', fontWeight: 'bold' };

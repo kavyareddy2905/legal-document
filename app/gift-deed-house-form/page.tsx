@@ -47,13 +47,13 @@ export default function GiftDeedHouseForm() {
         margin: '0 auto', 
         backgroundColor: 'rgba(255, 255, 255, 0.96)', // Glass effect for readability
         padding: '50px', 
-        borderRadius: '30px', 
+        borderRadius: '4px', 
         boxShadow: '0 20px 50px rgba(0,0,0,0.2)' 
       }}>
         
         {/* Header with Switcher */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <button onClick={() => router.back()} style={{ padding: '8px 15px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white', fontWeight: 'bold' }}>
+          <button onClick={() => router.back()} style={{ padding: '8px 15px', borderRadius: '4px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white', fontWeight: 'bold' }}>
             ← {t.backToSelection || "Back"}
           </button>
           <LanguageSwitcher />
@@ -162,7 +162,7 @@ export default function GiftDeedHouseForm() {
   );
 }
 
-const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '15px', backgroundColor: '#fff' };
-const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase' as const };
-const inputStyle = { width: '100%', padding: '14px', borderRadius: '10px', border: '1px solid #cbd5e1', outline: 'none' };
-const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.5)' };
+const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #f1f5f9', borderRadius: '4px', backgroundColor: '#fff' };
+const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#0b1f3a', textTransform: 'uppercase' as const };
+const inputStyle = { width: '100%', padding: '14px', borderRadius: '4px', border: '1px solid #cbd5e1', outline: 'none' };
+const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: 'none' };

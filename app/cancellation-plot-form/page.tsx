@@ -29,15 +29,15 @@ export default function CancellationPlotForm() {
     router.push('/cancellation-plot-draft');
   };
 
-  const sectionStyle = { padding: '20px', border: '1px solid #e2e8f0', borderRadius: '15px', backgroundColor: '#ffffff', marginBottom: '20px' };
-  const inputStyle = { width: '100%', padding: '12px', marginBottom: '10px', borderRadius: '8px', border: '1px solid #cbd5e1' };
-  const labelStyle = { color: '#3b82f6', fontWeight: 'bold', marginBottom: '10px', display: 'block', fontSize: '13px' };
+  const sectionStyle = { padding: '20px', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: '#ffffff', marginBottom: '20px' };
+  const inputStyle = { width: '100%', padding: '12px', marginBottom: '10px', borderRadius: '4px', border: '1px solid #cbd5e1' };
+  const labelStyle = { color: '#0b1f3a', fontWeight: 'bold', marginBottom: '10px', display: 'block', fontSize: '13px' };
 
   return (
     <div style={{ minHeight: '100vh', padding: '40px', position: 'relative' }}>
-      <div style={{ maxWidth: '1100px', margin: '0 auto', backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '40px', borderRadius: '24px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
+      <div style={{ maxWidth: '1100px', margin: '0 auto', backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '40px', borderRadius: '4px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '20px' }}>
-          <button onClick={() => router.back()} style={{ padding: '10px 20px', cursor: 'pointer', borderRadius: '8px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
+          <button onClick={() => router.back()} style={{ padding: '10px 20px', cursor: 'pointer', borderRadius: '4px', border: '1px solid #cbd5e1', backgroundColor: '#f8fafc', fontWeight: 'bold' }}>
             ← Back
           </button>
           <LanguageSwitcher />
@@ -86,7 +86,7 @@ export default function CancellationPlotForm() {
           </section>
         </div>
 
-        <button onClick={handleGenerate} style={{ width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', fontWeight: 'bold', border: 'none', cursor: 'pointer' }}>
+        <button onClick={handleGenerate} style={{ width: '100%', padding: '20px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', fontWeight: 'bold', border: 'none', cursor: 'pointer' }}>
           Generate Final Draft →
         </button>
       </div>

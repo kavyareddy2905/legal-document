@@ -6,14 +6,14 @@ export default function ReleaseDepositPreview() {
   const router = useRouter();
 
   const proceedBtnStyle = { 
-    width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', 
-    border: 'none', borderRadius: '12px', fontSize: '18px', fontWeight: 'bold', 
+    width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', 
+    border: 'none', borderRadius: '4px', fontSize: '18px', fontWeight: 'bold', 
     cursor: 'pointer', marginTop: '30px' 
   };
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#f1f5f9', padding: '40px' }}>
-      <div style={{ backgroundColor: 'white', padding: '60px', maxWidth: '900px', margin: '0 auto', borderRadius: '15px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: 'serif' }}>
+      <div style={{ backgroundColor: 'white', padding: '60px', maxWidth: '900px', margin: '0 auto', borderRadius: '4px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: 'serif' }}>
         
         <button onClick={() => router.push('/house-details')} style={backBtnStyle}>
           ← Back to Selection

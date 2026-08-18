@@ -1,80 +1,56 @@
 "use client";
-import React, { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import React, { useState } from "react";
+import { useRouter } from "next/navigation";
+import GovButton from "../components/ui/GovButton";
+import { Notice } from "../components/ui/DocumentPaper";
 
 export default function LoginPage() {
   const router = useRouter();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    
-    // Logic for authentication
     console.log("Logging in with:", email);
-
-    // CRITICAL: Store the email so the sidebar can display it dynamically
-    // This allows whoever logins to see their own Email ID
-    localStorage.setItem('userEmail', email);
-
-    // FIX: Redirect specifically to the Welcome Dashboard
-    router.push('/welcome');
+    localStorage.setItem("userEmail", email);
+    router.push("/welcome");
   };
 
   return (
-    <div style={{ 
-      minHeight: '100vh', 
-      display: 'flex', 
-      alignItems: 'center', 
-      justifyContent: 'center', 
-      backgroundImage: "url('/legal-bg.jpg')", 
-      backgroundSize: 'cover' 
-    }}>
-      <div style={{ 
-        backgroundColor: 'rgba(255, 255, 255, 0.95)', 
-        padding: '40px', 
-        borderRadius: '20px', 
-        boxShadow: '0 10px 25px rgba(0,0,0,0.2)', 
-        width: '100%', 
-        maxWidth: '400px' 
-      }}>
-        <h2 style={{ textAlign: 'center', color: '#1e293b', marginBottom: '30px' }}>LegalDoc Assist Login</h2>
+    <main className="gov-auth">
+      <div className="gov-panel" style={{ width: "100%", maxWidth: 440 }}>
+        <p className="gov-kicker">Workspace access</p>
+        <h1 className="gov-title">LegalDoc Assist login</h1>
+        <p className="gov-lede">Sign in to continue to your documentation dashboard.</p>
         <form onSubmit={handleLogin}>
-          <div style={{ marginBottom: '20px' }}>
-            <label style={{ display: 'block', marginBottom: '8px', color: '#334155' }}>Email Address</label>
-            <input 
-              type="email" 
-              required 
-              style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+          <div className="gov-field">
+            <label htmlFor="email">Email address <span className="gov-req">*</span></label>
+            <input
+              id="email"
+              type="email"
+              required
+              value={email}
               onChange={(e) => setEmail(e.target.value)}
+              autoComplete="email"
             />
           </div>
-          <div style={{ marginBottom: '30px' }}>
-            <label style={{ display: 'block', marginBottom: '8px', color: '#334155' }}>Password</label>
-            <input 
-              type="password" 
-              required 
-              style={{ width: '100%', padding: '12px', borderRadius: '8px', border: '1px solid #cbd5e1' }}
+          <div className="gov-field">
+            <label htmlFor="password">Password <span className="gov-req">*</span></label>
+            <input
+              id="password"
+              type="password"
+              required
+              value={password}
               onChange={(e) => setPassword(e.target.value)}
+              autoComplete="current-password"
             />
           </div>
-          <button 
-            type="submit" 
-            style={{ 
-              width: '100%', 
-              padding: '14px', 
-              backgroundColor: '#3b82f6', 
-              color: 'white', 
-              border: 'none', 
-              borderRadius: '8px', 
-              fontWeight: 'bold', 
-              cursor: 'pointer' 
-            }}
-          >
+          <GovButton type="submit" variant="primary" block>
             Login
-          </button>
+          </GovButton>
         </form>
+        <Notice>Use the email recorded for this workspace. Do not share login details.</Notice>
       </div>
-    </div>
+    </main>
   );
 }

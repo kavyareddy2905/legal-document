@@ -11,7 +11,7 @@ export default function DeathSaleDeedDraft() {
     if (savedData) setData(JSON.parse(savedData));
   }, []);
 
-  if (!data) return <div style={{ padding: '50px', textAlign: 'center' }}>Loading Legal Heir Sale Data...</div>;
+  if (!data) return <div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>;
 
   return (
     <div style={{ minHeight: '100vh', backgroundColor: '#525659', padding: '40px 20px' }}>
@@ -50,4 +50,4 @@ export default function DeathSaleDeedDraft() {
 
 const paperStyle = { backgroundColor: 'white', width: '210mm', minHeight: '297mm', padding: '25mm', margin: '0 auto', fontFamily: 'serif' };
 const contentStyle = { lineHeight: '2.0', textAlign: 'justify' as const, fontSize: '13px' };
-const actionBtn = { padding: '10px 20px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer' };
+const actionBtn = { padding: '10px 20px', backgroundColor: '#0f4c81', color: 'white', border: 'none', borderRadius: '4px', cursor: 'pointer' };

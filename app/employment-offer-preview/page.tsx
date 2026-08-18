@@ -2,14 +2,14 @@
 import React, { useEffect, useState, Suspense, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useLanguage } from '../context/LanguageContext';
-import { translateText, speakText } from '../utils/translator';
+import { translateText, speakText, type SpeechController } from '../utils/translator';
 
 function PreviewContent() {
   const router = useRouter();
   const { lang } = useLanguage();
   const [body, setBody] = useState("");
   const [isSpeaking, setIsSpeaking] = useState(false);
-  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const audioRef = useRef<SpeechController | null>(null);
 
   useEffect(() => {
     const loadTemplate = async () => {
@@ -80,23 +80,25 @@ Date: ________________ [cite: 32]`;
   };
 
   return (
-    <div style={{ minHeight: '100vh', padding: '40px', background: '#f1f5f9' }}>
-      <div style={boxS}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
-          <button onClick={() => router.back()} style={navBtn}>← Back</button>
-          <div style={{ display: 'flex', gap: '10px' }}>
+    <div className="gov-main">
+      <div className="gov-panel">
+        <div className="gov-toolbar">
+          <button type="button" className="gov-btn gov-btn--secondary" onClick={() => router.back()}>← Back</button>
+          <div className="gov-toolbar-actions">
             {!isSpeaking ? (
-              <button onClick={handleListen} style={listenBtn}>🔊 Listen Draft</button>
+              <button type="button" className="gov-btn gov-btn--listen" onClick={handleListen}>Listen draft</button>
             ) : (
-              <button onClick={handleStop} style={stopBtn}>🛑 Stop Speaking</button>
+              <button type="button" className="gov-btn gov-btn--danger" onClick={handleStop}>Stop speaking</button>
             )}
           </div>
         </div>
-        <h2 style={{ textAlign: 'center', marginBottom: '30px' }}>OFFER LETTER - PREVIEW</h2>
-        <div style={sheetS}>{body || "Loading Template..."}</div>
-        <button 
-          onClick={() => router.push('/employment-offer-form')} 
-          style={nextBtn}
+        <h2 className="gov-title" style={{ textAlign: "center" }}>OFFER LETTER - PREVIEW</h2>
+        <article className="gov-doc">{body || "Loading document…"}</article>
+        <button
+          type="button"
+          className="gov-btn gov-btn--primary gov-btn--block"
+          style={{ marginTop: 24 }}
+          onClick={() => router.push("/employment-offer-form")}
         >
           Proceed to Fill Details →
         </button>
@@ -105,12 +107,4 @@ Date: ________________ [cite: 32]`;
   );
 }
 
-export default function OfferPreview() { return <Suspense fallback={<div>Loading...</div>}><PreviewContent /></Suspense>; }
-
-// Styles with proper TypeScript typing to avoid additional errors
-const boxS: React.CSSProperties = { maxWidth: '850px', margin: '0 auto', background: 'white', padding: '50px', borderRadius: '15px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)' };
-const sheetS: React.CSSProperties = { whiteSpace: 'pre-line', lineHeight: '2.0', fontSize: '18px', textAlign: 'justify', border: '1px solid #e2e8f0', padding: '40px', borderRadius: '10px' };
-const navBtn: React.CSSProperties = { padding: '8px 16px', borderRadius: '8px', border: '1px solid #cbd5e1', cursor: 'pointer', backgroundColor: 'white' };
-const listenBtn: React.CSSProperties = { padding: '10px 20px', backgroundColor: '#6366f1', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' };
-const stopBtn: React.CSSProperties = { padding: '10px 20px', backgroundColor: '#ef4444', color: 'white', border: 'none', borderRadius: '8px', cursor: 'pointer', fontWeight: 'bold' };
-const nextBtn: React.CSSProperties = { display: 'block', width: '100%', marginTop: '30px', padding: '15px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '10px', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer' };
+export default function OfferPreview() { return <Suspense fallback={<div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>}><PreviewContent /></Suspense>; }

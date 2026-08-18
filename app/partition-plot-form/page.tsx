@@ -177,8 +177,8 @@ export default function PartitionPlotForm() {
 const formCardStyle = { maxWidth: '1100px', width: '100%', margin: '0 auto', padding: '50px', borderRadius: '25px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' };
 const titleStyle = { textAlign: 'center' as const, fontWeight: '900', fontSize: '26px', color: '#1e293b', marginBottom: '8px' };
 const subtitleStyle = { textAlign: 'center' as const, color: '#64748b', marginBottom: '40px' };
-const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #e2e8f0', borderRadius: '15px', backgroundColor: '#fff' };
-const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#3b82f6', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
-const inputStyle = { width: '100%', padding: '12px', borderRadius: '10px', border: '1px solid #cbd5e1', fontSize: '15px', outline: 'none' };
-const backBtnStyle = { padding: '10px 18px', borderRadius: '10px', border: '1px solid #e2e8f0', cursor: 'pointer', marginBottom: '20px', backgroundColor: '#fff', fontWeight: 'bold', color: '#64748b' };
-const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '15px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.5)' };
+const sectionStyle = { display: 'flex', flexDirection: 'column' as const, gap: '12px', padding: '20px', border: '1px solid #e2e8f0', borderRadius: '4px', backgroundColor: '#fff' };
+const sectionTitle = { fontSize: '13px', fontWeight: '800', color: '#0b1f3a', textTransform: 'uppercase' as const, letterSpacing: '0.5px' };
+const inputStyle = { width: '100%', padding: '12px', borderRadius: '4px', border: '1px solid #cbd5e1', fontSize: '15px', outline: 'none' };
+const backBtnStyle = { padding: '10px 18px', borderRadius: '4px', border: '1px solid #e2e8f0', cursor: 'pointer', marginBottom: '20px', backgroundColor: '#fff', fontWeight: 'bold', color: '#64748b' };
+const submitBtnStyle = { width: '100%', padding: '20px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer', marginTop: '40px', boxShadow: 'none' };

@@ -140,8 +140,8 @@ export default function DeathSaleDeedPreview() {
   );
 }
 
-const docSheetStyle: React.CSSProperties = { backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '60px', maxWidth: '900px', margin: '20px auto', borderRadius: '8px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', Times, serif" };
+const docSheetStyle: React.CSSProperties = { backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '60px', maxWidth: '900px', margin: '20px auto', borderRadius: '4px', boxShadow: '0 10px 30px rgba(0,0,0,0.1)', fontFamily: "'Times New Roman', Times, serif" };
 const headerStyle: React.CSSProperties = { textAlign: 'center', fontWeight: 'bold', textDecoration: 'underline', fontSize: '24px', marginBottom: '20px' };
 const legalTextStyle: React.CSSProperties = { lineHeight: '1.8', color: '#000', textAlign: 'justify', fontSize: '15px' };
-const backBtnStyle: React.CSSProperties = { marginBottom: '20px', padding: '10px 20px', borderRadius: '8px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontWeight: 'bold', color: '#64748b' };
-const proceedBtnStyle: React.CSSProperties = { width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', marginTop: '40px' };
+const backBtnStyle: React.CSSProperties = { marginBottom: '20px', padding: '10px 20px', borderRadius: '4px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontWeight: 'bold', color: '#64748b' };
+const proceedBtnStyle: React.CSSProperties = { width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', border: 'none', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginTop: '40px' };

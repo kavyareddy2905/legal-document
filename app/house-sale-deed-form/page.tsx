@@ -33,19 +33,20 @@ export default function HouseSaleDeedForm() {
   };
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', padding: '20px' }}>
-      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '30px', borderRadius: '32px', width: '100%', maxWidth: '1200px', boxShadow: '0 20px 70px rgba(0,0,0,0.2)' }}>
+    <div className="gov-main gov-main--wide">
+      <div className="gov-panel">
         
         {/* NAVIGATION HEADER WITH BACK BUTTON & SWITCHER */}
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
+        <div className="gov-toolbar">
           <button 
+            type="button"
+            className="gov-btn gov-btn--secondary"
             onClick={() => router.push('/house-sale-deed-info')} 
-            style={{ border: 'none', background: 'none', color: '#3b82f6', cursor: 'pointer', fontWeight: 'bold', fontSize: '14px', display: 'flex', alignItems: 'center', gap: '5px' }}
           >
             ← {t.backToSelection || "Back to Preview"}
           </button>
           
-          <h1 style={{ textAlign: 'center', color: '#1e293b', fontSize: '26px', fontWeight: '800' }}>
+          <h1 className="gov-title" style={{ margin: 0, fontSize: '1.35rem' }}>
             {lang === 'te' ? 'పత్రం ఖాళీలను పూరించండి' : lang === 'hi' ? 'दस्तावेज़ रिक्त स्थान भरें' : 'Complete All Document Blanks'}
           </h1>
 
@@ -103,8 +104,8 @@ export default function HouseSaleDeedForm() {
         </div>
 
         {/* SECTION 4: PROPERTY DESCRIPTION */}
-        <div style={{ ...sectionBox, marginTop: '15px', backgroundColor: '#f0f9ff' }}>
-          <h3 style={{ ...sectionTitle, color: '#0369a1' }}>
+        <div style={{ ...sectionBox, marginTop: '15px' }}>
+          <h3 style={sectionTitle}>
             {lang === 'te' ? '4. ఆస్తి వివరణ మరియు కొలతలు' : lang === 'hi' ? '4. संपत्ति विवरण और माप' : '4. Property Description & Measurements'}
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
@@ -128,8 +129,8 @@ export default function HouseSaleDeedForm() {
         </div>
 
         {/* SECTION 5: BOUNDARIES & ANNEXURE */}
-        <div style={{ ...sectionBox, marginTop: '15px', backgroundColor: '#fdf4ff' }}>
-          <h3 style={{ ...sectionTitle, color: '#86198f' }}>
+        <div style={{ ...sectionBox, marginTop: '15px' }}>
+          <h3 style={sectionTitle}>
             {lang === 'te' ? '5. సరిహద్దులు మరియు అనెక్సర్' : lang === 'hi' ? '5. सीमाएं और एनेक्सचर' : '5. Boundaries & Annexure-IA'}
           </h3>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: '10px' }}>
@@ -145,7 +146,7 @@ export default function HouseSaleDeedForm() {
           </div>
         </div>
 
-        <button onClick={() => router.push('/house-sale-deed-draft')} style={submitBtn}>
+        <button type="button" className="gov-btn gov-btn--primary gov-btn--block" onClick={() => router.push('/house-sale-deed-draft')}>
           {lang === 'te' ? 'పూర్తి డ్రాఫ్ట్‌ను రూపొందించండి' : lang === 'hi' ? 'अंतिम ड्राफ्ट तैयार करें' : 'Generate Final Complete Draft'}
         </button>
       </div>
@@ -153,9 +154,8 @@ export default function HouseSaleDeedForm() {
   );
 }
 
-const sectionBox = { padding: '15px', backgroundColor: '#f8fafc', borderRadius: '12px', border: '1px solid #e2e8f0' };
-const sectionTitle = { fontSize: '15px', color: '#3b82f6', marginBottom: '10px', fontWeight: 'bold' };
-const labelStyle = { fontSize: '12px', color: '#64748b', fontWeight: '600', marginBottom: '4px', display: 'block' };
+const sectionBox = { padding: '15px', backgroundColor: '#f7f9fb', borderRadius: '4px', border: '1px solid #cfd6de' };
+const sectionTitle = { fontSize: '15px', color: '#0b1f3a', marginBottom: '10px', fontWeight: 700 };
+const labelStyle = { fontSize: '12px', color: '#4a5568', fontWeight: 600, marginBottom: '4px', display: 'block' };
 const inputGroup = { marginBottom: '5px' };
-const inputStyle = { width: '100%', padding: '10px', borderRadius: '8px', border: '1px solid #cbd5e1', outline: 'none', fontSize: '13px' };
-const submitBtn = { width: '100%', padding: '15px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '12px', fontSize: '18px', fontWeight: 'bold', cursor: 'pointer', marginTop: '15px' };
+const inputStyle = { width: '100%', padding: '10px 12px', borderRadius: '4px', border: '1px solid #8a9bb0', outline: 'none', fontSize: '16px', minHeight: 44 };

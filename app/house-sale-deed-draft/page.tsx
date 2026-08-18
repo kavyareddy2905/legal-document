@@ -174,31 +174,29 @@ c) Municipal Tax: Rs.${getVal(f.municipalTax)}/-
     }
   };
 
-  if (!data) return <div style={{textAlign:'center', padding:'100px'}}>Loading...</div>;
+  if (!data) return <div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>;
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', backgroundPosition: 'center', padding: '20px' }}>
-      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.95)', padding: '40px', borderRadius: '24px', width: '95%', maxWidth: '1000px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}>
-        
-        <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '20px' }}>
-          <button onClick={() => router.back()} style={btnStyle}>← Back</button>
-          <div style={{ display: 'flex', gap: '10px' }}>
-            <button onClick={handleToggleSpeech} style={{ ...btnStyle, backgroundColor: isSpeaking ? '#ef4444' : '#6366f1' }}>
-              {isSpeaking ? '🛑 Stop' : '🔊 Listen'}
+    <div className="gov-main">
+      <div className="gov-panel">
+        <div className="no-print gov-toolbar">
+          <button type="button" className="gov-btn gov-btn--secondary" onClick={() => router.back()}>← Back</button>
+          <div className="gov-toolbar-actions">
+            <button
+              type="button"
+              className={isSpeaking ? "gov-btn gov-btn--danger" : "gov-btn gov-btn--listen"}
+              onClick={handleToggleSpeech}
+              aria-pressed={isSpeaking}
+            >
+              {isSpeaking ? "Stop reading" : "Listen"}
             </button>
-            <button onClick={() => window.print()} style={{ ...btnStyle, backgroundColor: '#10b981' }}>🖨️ Print PDF</button>
+            <button type="button" className="gov-btn gov-btn--success" onClick={() => window.print()}>Print PDF</button>
           </div>
         </div>
-
-        <div style={docSheet}>
-          <div style={{ whiteSpace: 'pre-line', textAlign: 'justify', fontSize: '18px', lineHeight: '2.2', color: '#1e293b' }}>
-            {generateContent(data, lang)}
-          </div>
-        </div>
+        <article className="gov-doc" aria-label="Generated sale deed">
+          {generateContent(data, lang)}
+        </article>
       </div>
     </div>
   );
 }
-
-const docSheet = { backgroundColor: 'white', padding: '60px', border: '1px solid #e2e8f0', borderRadius: '12px', fontFamily: 'serif' };
-const btnStyle = { padding: '10px 20px', borderRadius: '8px', border: 'none', cursor: 'pointer', fontWeight: 'bold' as const, color: 'white', backgroundColor: '#1e293b' };

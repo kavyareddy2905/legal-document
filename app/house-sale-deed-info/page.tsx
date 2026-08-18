@@ -186,28 +186,25 @@ export default function HouseSaleDeedInfo() {
   }, [lang]);
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', backgroundImage: "url('/legal-bg.jpg')", backgroundSize: 'cover', padding: '20px' }}>
-      <div style={{ backgroundColor: 'rgba(255, 255, 255, 0.98)', padding: '40px', borderRadius: '24px', width: '95%', maxWidth: '1100px', boxShadow: '0 20px 50px rgba(0,0,0,0.2)' }}>
-        
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '30px' }}>
-          <button onClick={() => router.push('/house-details')} style={btnBack}>
+    <div className="gov-main">
+      <div className="gov-panel">
+        <div className="gov-toolbar">
+          <button type="button" className="gov-btn gov-btn--secondary" onClick={() => router.push('/house-details')}>
             ← {t.backToSelection || "Back"}
           </button>
           <LanguageSwitcher />
         </div>
 
-        <h1 style={{ textAlign: 'center', color: '#1e293b', fontSize: '28px', marginBottom: '30px', fontWeight: '800' }}>
+        <h1 className="gov-title" style={{ textAlign: 'center' }}>
           {lang === 'te' ? 'విక్రయ పత్రం (ఇల్లు) - ప్రివ్యూ' : lang === 'hi' ? 'बिक्री विलेख (घर) - पूर्वावलोकन' : 'SALE DEED (HOUSE) - PREVIEW'}
         </h1>
 
-        <div style={previewBox}>
-          <div style={{ maxWidth: '850px', margin: '0 auto' }}>
-            {content}
-          </div>
-        </div>
+        <article className="gov-doc" aria-label="Sale deed preview">
+          {content}
+        </article>
 
-        <div style={{ marginTop: '30px', textAlign: 'center' }}>
-          <button onClick={() => router.push('/house-sale-deed-form')} style={btnContinue}>
+        <div style={{ marginTop: 24 }}>
+          <button type="button" className="gov-btn gov-btn--primary gov-btn--block" onClick={() => router.push('/house-sale-deed-form')}>
             {t.proceedToForm || "Continue to Fill Details"} →
           </button>
         </div>
@@ -215,39 +212,3 @@ export default function HouseSaleDeedInfo() {
     </div>
   );
 }
-
-const previewBox = { 
-  backgroundColor: 'white', 
-  border: '1px solid #e2e8f0', 
-  padding: '60px', 
-  height: '550px', 
-  overflowY: 'auto' as const, 
-  borderRadius: '12px', 
-  lineHeight: '2.0', 
-  color: '#334155', 
-  fontSize: '17px', 
-  textAlign: 'justify' as const, 
-  fontFamily: 'serif', 
-  whiteSpace: 'pre-line' as const 
-};
-
-const btnBack = { 
-  padding: '10px 20px', 
-  backgroundColor: '#f1f5f9', 
-  color: '#475569', 
-  border: 'none', 
-  borderRadius: '8px', 
-  cursor: 'pointer', 
-  fontWeight: '600' as const 
-};
-
-const btnContinue = { 
-  padding: '15px 40px', 
-  backgroundColor: '#3b82f6', 
-  color: 'white', 
-  border: 'none', 
-  borderRadius: '12px', 
-  fontSize: '18px', 
-  fontWeight: 'bold' as const, 
-  cursor: 'pointer' 
-};

@@ -152,7 +152,7 @@ export default function GiftPlotPreview() {
         maxWidth: '900px', 
         width: '100%',
         margin: '0 auto', 
-        borderRadius: '15px', 
+        borderRadius: '4px', 
         boxShadow: '0 20px 50px rgba(0,0,0,0.2)', 
         fontFamily: 'serif', 
         position: 'relative' 
@@ -189,5 +189,5 @@ export default function GiftPlotPreview() {
   );
 }
 
-const backBtnStyle = { padding: '8px 15px', borderRadius: '8px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontWeight: 'bold' };
-const proceedBtnStyle = { width: '100%', padding: '18px', backgroundColor: '#3b82f6', color: 'white', border: 'none', borderRadius: '12px', fontWeight: 'bold', cursor: 'pointer', marginTop: '30px', boxShadow: '0 4px 14px 0 rgba(59, 130, 246, 0.5)' };
+const backBtnStyle = { padding: '8px 15px', borderRadius: '4px', cursor: 'pointer', backgroundColor: '#f8fafc', border: '1px solid #cbd5e1', fontWeight: 'bold' };
+const proceedBtnStyle = { width: '100%', padding: '18px', backgroundColor: '#0f4c81', color: 'white', border: 'none', borderRadius: '4px', fontWeight: 'bold', cursor: 'pointer', marginTop: '30px', boxShadow: 'none' };

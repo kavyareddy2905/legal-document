@@ -25,14 +25,14 @@ function BondFormFields() {
           <input 
             key={key} 
             placeholder={key.toUpperCase().replace(/([A-Z])/g, ' $1').trim()} 
-            style={{ padding: '15px', borderRadius: '10px', border: '1px solid #e2e8f0', fontSize: '14px' }} 
+            style={{ padding: '15px', borderRadius: '4px', border: '1px solid #e2e8f0', fontSize: '14px' }} 
             onChange={e => setF({...f, [key]: e.target.value})} 
           />
         ))}
       </div>
       <button 
         onClick={handleNext} 
-        style={{ display: 'block', margin: '40px auto 0', padding: '18px 60px', backgroundColor: '#3b82f6', color: 'white', borderRadius: '12px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer' }}
+        style={{ display: 'block', margin: '40px auto 0', padding: '18px 60px', backgroundColor: '#0f4c81', color: 'white', borderRadius: '4px', border: 'none', fontWeight: 'bold', fontSize: '18px', cursor: 'pointer' }}
       >
         Generate Final Bond Draft →
       </button>
@@ -40,4 +40,4 @@ function BondFormFields() {
   );
 }
 
-export default function BondForm() { return <Suspense fallback={<div>Loading...</div>}><BondFormFields /></Suspense>; }
+export default function BondForm() { return <Suspense fallback={<div className="gov-loading" role="status"><div className="gov-spinner" aria-hidden="true" /><p>Loading document…</p></div>}><BondFormFields /></Suspense>; }
